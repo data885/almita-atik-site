@@ -141,52 +141,84 @@
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="burger" aria-hidden="true"></span><span class="sr-only">القائمة</span></button>
     <nav id="site-nav" class="nav" aria-label="القائمة الرئيسية">
-      <a href="../specifications/">المواصفات</a><a href="../consultancy/">الاستشارات</a><a href="../implementation/">التنفيذ</a><a href="../erp/">ERP</a><a href="../sectors/">القطاعات</a><a href="../guides/">الدليل</a><a class="btn" href="./" aria-current="page">تقييم أوّلي</a>
+      <a href="../specifications/">المواصفات</a><a href="../consultancy/">الاستشارات</a><a href="../implementation/">التنفيذ</a><a href="../erp/">ERP</a><a href="../sectors/">القطاعات</a><a href="../guides/">الدليل</a><a class="btn" href="./" aria-current="page">اطلب عرضًا</a>
       <div class="lang" role="group" aria-label="اللغة"><a href="../../on-degerlendirme/" hreflang="tr" lang="tr">TR</a><a href="../../en/assessment/" hreflang="en" lang="en">EN</a><a href="./" hreflang="ar" lang="ar" aria-current="true">AR</a><a href="../../ru/assessment/" hreflang="ru" lang="ru">RU</a></div>
     </nav>
   </div>
 </header>
 <main id="icerik">
-<header class="page-hero"><div class="wrap"><nav class="crumbs" aria-label="مسار الصفحة"><ol><li><a href="../">الرئيسية</a></li><li aria-current="page">تقييم أوّلي</li></ol></nav>
-      <p class="kicker">TODO</p><h1>تقييم أوّلي مجاني</h1>
-      <p class="lede">نوع المنشأة والحجم والوثائق المتوفرة والحاجة. لا نعد بمدة للرد.</p></div></header>
+<header class="page-hero">
+      <div class="page-hero-bg"><picture><source type="image/avif" srcset="../../assets/img/photos/city-640.avif 640w, ../../assets/img/photos/city-1280.avif 1280w, ../../assets/img/photos/city-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="../../assets/img/photos/city-640.webp 640w, ../../assets/img/photos/city-1280.webp 1280w, ../../assets/img/photos/city-1920.webp 1920w" sizes="100vw"><img src="../../assets/img/photos/city-1280.webp" alt="أفق مدينة مع أشجار" width="1280" height="720" decoding="async" fetchpriority="high"></picture></div>
+      <div class="wrap page-hero-inner"><nav class="crumbs" aria-label="مسار الصفحة"><ol><li><a href="../">الرئيسية</a></li><li aria-current="page">تقييم أوّلي</li></ol></nav>
+        <p class="kicker">TODO</p>
+        <h1>تقييم أوّلي مجاني</h1>
+        <p class="lede">نوع المنشأة والحجم والوثائق المتوفرة والحاجة. لا نعد بمدة للرد.</p>
+      </div>
+    </header>
     <div class="wrap contact-grid"><div class="panel"><!-- TODO(owner): Confirm the wording of the free preliminary assessment and these fields before publication. Do not add a response-time promise. -->
         <p class="todo" data-contact-todo tabindex="-1"><strong>TODO.</strong> النموذج غير مربوط بصندوق. CONTACT_EMAIL أو FORMSPREE_ID في assets/js/site.js. سيؤكد المالك عبارة التقييم المجاني. لم تُكتب مدة رد.</p>
-        <form data-contact-form action="#" method="post">
+        <form data-contact-form data-steps action="#" method="post">
           <input type="hidden" name="_subject" value="Almita — on degerlendirme">
           <p class="hp"><label>Website</label><input name="_gotcha" tabindex="-1" autocomplete="off"></p>
-          <div class="form-grid">
-            <div><label for="ad">الاسم</label><input id="ad" name="ad" autocomplete="name" required></div>
-            <div><label for="eposta">البريد</label><input id="eposta" name="eposta" type="email" autocomplete="email" required></div>
-            <div class="full"><label for="tesis">نوع المنشأة</label>
-              <select id="tesis" name="tesis" required>
-                <option value="">اختَر</option>
-                <option>منشأة</option>
-                <option>OSB</option>
-                <option>بلدية</option>
-                <option>مجمّع</option>
-                <option>مستشفى</option>
-                <option>فندق</option>
-                <option>مدرسة أو جامعة</option>
-                <option>موقع بناء</option>
-                <option>مركز أو مكتب</option>
-              </select></div>
-            <div class="full"><label for="sayi">عدد العاملين أو المساكن</label><input id="sayi" name="sayi" inputmode="numeric"></div>
-            <div class="full"><label for="belge">الوثائق الموجودة</label>
-              <textarea id="belge" name="belge" placeholder="خطة نفايات، شهادة صفر نفايات، إقرارات سابقة، لا شيء، لا أعلم"></textarea></div>
-            <fieldset class="full"><legend>الحاجة</legend>
-              <div class="choice">
-                <label><input type="checkbox" name="ihtiyac" value="sartname"> مواصفة</label>
-                <label><input type="checkbox" name="ihtiyac" value="danismanlik"> استشارة</label>
-                <label><input type="checkbox" name="ihtiyac" value="uygulama"> تنفيذ</label>
-                <label><input type="checkbox" name="ihtiyac" value="yazilim"> برنامج</label>
-              </div></fieldset>
+          <div class="progress" aria-hidden="true"><span data-progress></span></div>
+          <p class="step-label" data-step-label></p>
+          <fieldset data-step="1">
+            <legend>1. الجهة</legend>
+            <div class="form-grid">
+              <div class="full"><label for="kurum">الشركة أو الجهة</label><input id="kurum" name="kurum" autocomplete="organization" required></div>
+              <div class="full"><label for="sektor">القطاع</label>
+                <select id="sektor" name="sektor" required>
+                  <option value="">اختَر</option>
+                  <option>صناعة</option>
+                  <option>بلدية</option>
+                  <option>فندق أو مستشفى</option>
+                  <option>مجمّع أو مركز أو مكتب</option>
+                  <option>موقع أو مدرسة</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset data-step="2" hidden>
+            <legend>2. النطاق</legend>
+            <div class="form-grid">
+              <div><label for="tesis-sayi">عدد المنشآت</label><input id="tesis-sayi" name="tesis_sayisi" inputmode="numeric" required></div>
+              <div><label for="sayi">العاملون أو المساكن</label><input id="sayi" name="sayi" inputmode="numeric"></div>
+              <fieldset class="full"><legend>الحاجة</legend>
+                <div class="choice">
+                  <label><input type="checkbox" name="ihtiyac" value="sartname"> مواصفة</label>
+                  <label><input type="checkbox" name="ihtiyac" value="danismanlik"> استشارة</label>
+                  <label><input type="checkbox" name="ihtiyac" value="uygulama"> تنفيذ</label>
+                  <label><input type="checkbox" name="ihtiyac" value="yazilim"> برنامج</label>
+                </div>
+              </fieldset>
+              <div class="full"><label for="belge">الوثائق الموجودة</label><textarea id="belge" name="belge"></textarea></div>
+            </div>
+          </fieldset>
+          <fieldset data-step="3" hidden>
+            <legend>3. الوقت والاتصال</legend>
+            <div class="form-grid">
+              <div class="full"><label for="zaman">متى</label>
+                <select id="zaman" name="zaman" required>
+                  <option value="">اختَر</option>
+                  <option>هذا الربع</option>
+                  <option>هذا العام</option>
+                  <option>موعد المناقصة محدد</option>
+                  <option>لا تاريخ بعد</option>
+                </select>
+              </div>
+              <div><label for="ad">الاسم</label><input id="ad" name="ad" autocomplete="name" required></div>
+              <div><label for="eposta">البريد</label><input id="eposta" name="eposta" type="email" autocomplete="email" required></div>
+            </div>
+          </fieldset>
+          <div class="step-nav">
+            <button class="btn btn-line" type="button" data-back>رجوع</button>
+            <button class="btn" type="button" data-next>التالي</button>
+            <button class="btn" type="submit" data-send hidden>إرسال</button>
           </div>
           <p class="fine">مجاني. لم تُكتب مدة رد.</p>
-          <button class="btn" type="submit">إرسال</button>
           <p class="form-status" data-form-status role="status" data-todo="النموذج غير مربوط ببريد أو بنموذج Formspree بعد. أكمل حقول TODO في assets/js/site.js."></p>
         </form>
-        <noscript><p class="todo">TODO: النموذج يحتاج إلى جافاسكربت. عنوان البريد غير منشور بعد.</p></noscript></div>
+                <noscript><p class="todo">TODO: النموذج يحتاج إلى جافاسكربت. عنوان البريد غير منشور بعد.</p></noscript></div>
       <aside class="placeholder-card"><h2>WhatsApp</h2><p>TODO</p>
       <p class="fine">TODO: رقم واتساب غير مضبوط. يُضاف في WHATSAPP_E164 داخل assets/js/site.js.</p>
       <p class="fine">في الملاحظة الأولى يكفي نوع المنشأة والحاجة.</p></aside>
@@ -208,6 +240,10 @@
   </div>
   <div class="wrap legal"><p>© <span data-year>2026</span> ألمیتا دانیشمانلك. مالك العلامة مرسل ألكان.</p><p>تُرك البريد والهاتف والعنوان التفصيلي فارغًا عمدًا.</p></div>
 </footer>
+<div class="sticky-cta">
+  <a class="btn" href="./">اطلب عرضًا</a>
+  <a class="btn btn-line" href="../contact/">تحدث مع مختص</a>
+</div>
 <a class="wa wa--todo" data-whatsapp href="../contact/" title="TODO: رقم واتساب غير مضبوط. يُضاف في WHATSAPP_E164 داخل assets/js/site.js." aria-label="TODO: رقم واتساب غير مضبوط. يُضاف في WHATSAPP_E164 داخل assets/js/site.js." data-ready-label="راسلنا عبر واتساب"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#fff" d="M5 6.5A3.5 3.5 0 0 1 8.5 3h7A3.5 3.5 0 0 1 19 6.5v6a3.5 3.5 0 0 1-3.5 3.5H10l-3.2 2.4c-.55.42-1.3-.02-1.3-.7V16A3.5 3.5 0 0 1 5 12.5v-6z"/></svg></a>
 <script src="../../assets/js/site.js" defer></script>
 </body>

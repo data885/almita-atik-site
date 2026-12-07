@@ -147,7 +147,9 @@ UI = {
     "nav": T("Ana menü", "Primary", "القائمة الرئيسية", "Основное меню"),
     "lang": T("Dil", "Language", "اللغة", "Язык"),
     "contact": T("İletişim", "Contact", "اتصال", "Контакты"),
-    "assess": T("Ön değerlendirme", "Preliminary assessment", "تقييم أوّلي", "Предварительная оценка"),
+    "assess": T("Teklif iste", "Request a proposal", "اطلب عرضًا", "Запросить предложение"),
+    "cta_long": T("Teklif / Ön değerlendirme iste", "Request a proposal", "اطلب عرضًا / تقييمًا", "Запросить предложение"),
+    "cta_expert": T("Uzmanla görüş", "Talk to a specialist", "تحدث مع مختص", "Поговорить со специалистом"),
     "services": T("Hizmetler", "Services", "الخدمات", "Услуги"),
     "company": T("Kurumsal", "Company", "الشركة", "Компания"),
     "home": T("Ana sayfa", "Home", "الرئيسية", "Главная"),
@@ -379,7 +381,11 @@ def footer(lang, current) -> str:
     <div><h2>{esc(UI["company"][lang])}</h2><ul>__COMPANY__</ul></div>
   </div>
   <div class="wrap legal"><p>© <span data-year>2026</span> {esc(UI["rights"][lang])}</p><p>{esc(UI["placeholder_note"][lang])}</p></div>
-</footer>"""
+</footer>
+<div class="sticky-cta">
+  <a class="btn" href="{esc(rel_link(current, path(lang, "assess")))}">{esc(UI["assess"][lang])}</a>
+  <a class="btn btn-line" href="{esc(rel_link(current, path(lang, "contact")))}">{esc(UI["cta_expert"][lang])}</a>
+</div>"""
 
 
 def whatsapp(lang, current) -> str:

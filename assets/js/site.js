@@ -54,6 +54,37 @@
   var emailReady = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(CONTACT_EMAIL);
   var formspreeReady = /^[A-Za-z0-9]+$/.test(FORMSPREE_ID);
 
+  document.querySelectorAll("form[data-steps]").forEach(function (form) {
+    var steps = Array.prototype.slice.call(form.querySelectorAll("[data-step]"));
+    var index = 0;
+    var bar = form.querySelector("[data-progress]");
+    var label = form.querySelector("[data-step-label]");
+    var next = form.querySelector("[data-next]");
+    var back = form.querySelector("[data-back]");
+    var send = form.querySelector("[data-send]");
+    function show() {
+      steps.forEach(function (step, i) { step.hidden = i !== index; });
+      if (bar) bar.style.width = ((index + 1) / steps.length * 100) + "%";
+      if (label) label.textContent = (index + 1) + " / " + steps.length;
+      if (back) back.hidden = index === 0;
+      if (next) next.hidden = index === steps.length - 1;
+      if (send) send.hidden = index !== steps.length - 1;
+    }
+    function valid() {
+      var fields = steps[index].querySelectorAll("input, select, textarea");
+      for (var i = 0; i < fields.length; i++) {
+        if (!fields[i].checkValidity()) {
+          fields[i].reportValidity();
+          return false;
+        }
+      }
+      return true;
+    }
+    if (next) next.addEventListener("click", function () { if (valid()) { index += 1; show(); } });
+    if (back) back.addEventListener("click", function () { index = Math.max(0, index - 1); show(); });
+    show();
+  });
+
   document.querySelectorAll("[data-contact-form]").forEach(function (form) {
     var banner = form.parentElement.querySelector("[data-contact-todo]") || document.querySelector("[data-contact-todo]");
     if (formspreeReady) {

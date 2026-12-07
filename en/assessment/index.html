@@ -141,52 +141,84 @@
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="burger" aria-hidden="true"></span><span class="sr-only">Menu</span></button>
     <nav id="site-nav" class="nav" aria-label="Primary">
-      <a href="../specifications/">Specifications</a><a href="../consultancy/">Consultancy</a><a href="../implementation/">Delivery</a><a href="../erp/">ERP</a><a href="../sectors/">Sectors</a><a href="../guides/">Guides</a><a class="btn" href="./" aria-current="page">Preliminary assessment</a>
+      <a href="../specifications/">Specifications</a><a href="../consultancy/">Consultancy</a><a href="../implementation/">Delivery</a><a href="../erp/">ERP</a><a href="../sectors/">Sectors</a><a href="../guides/">Guides</a><a class="btn" href="./" aria-current="page">Request a proposal</a>
       <div class="lang" role="group" aria-label="Language"><a href="../../on-degerlendirme/" hreflang="tr" lang="tr">TR</a><a href="./" hreflang="en" lang="en" aria-current="true">EN</a><a href="../../ar/assessment/" hreflang="ar" lang="ar">AR</a><a href="../../ru/assessment/" hreflang="ru" lang="ru">RU</a></div>
     </nav>
   </div>
 </header>
 <main id="icerik">
-<header class="page-hero"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li aria-current="page">Assessment</li></ol></nav>
-      <p class="kicker">TODO</p><h1>Free preliminary assessment</h1>
-      <p class="lede">Type of site, size, documents you have, and the need. We do not promise a response time.</p></div></header>
+<header class="page-hero">
+      <div class="page-hero-bg"><picture><source type="image/avif" srcset="../../assets/img/photos/city-640.avif 640w, ../../assets/img/photos/city-1280.avif 1280w, ../../assets/img/photos/city-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="../../assets/img/photos/city-640.webp 640w, ../../assets/img/photos/city-1280.webp 1280w, ../../assets/img/photos/city-1920.webp 1920w" sizes="100vw"><img src="../../assets/img/photos/city-1280.webp" alt="A city skyline with trees" width="1280" height="720" decoding="async" fetchpriority="high"></picture></div>
+      <div class="wrap page-hero-inner"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li aria-current="page">Assessment</li></ol></nav>
+        <p class="kicker">TODO</p>
+        <h1>Free preliminary assessment</h1>
+        <p class="lede">Type of site, size, documents you have, and the need. We do not promise a response time.</p>
+      </div>
+    </header>
     <div class="wrap contact-grid"><div class="panel"><!-- TODO(owner): Confirm the wording of the free preliminary assessment and these fields before publication. Do not add a response-time promise. -->
         <p class="todo" data-contact-todo tabindex="-1"><strong>TODO.</strong> The form is not connected to an inbox. CONTACT_EMAIL or FORMSPREE_ID is in assets/js/site.js. The owner will confirm the words “free preliminary assessment”. No response time is stated.</p>
-        <form data-contact-form action="#" method="post">
+        <form data-contact-form data-steps action="#" method="post">
           <input type="hidden" name="_subject" value="Almita — on degerlendirme">
           <p class="hp"><label>Website</label><input name="_gotcha" tabindex="-1" autocomplete="off"></p>
-          <div class="form-grid">
-            <div><label for="ad">Name</label><input id="ad" name="ad" autocomplete="name" required></div>
-            <div><label for="eposta">Email</label><input id="eposta" name="eposta" type="email" autocomplete="email" required></div>
-            <div class="full"><label for="tesis">Type of site</label>
-              <select id="tesis" name="tesis" required>
-                <option value="">Choose</option>
-                <option>Business</option>
-                <option>OSB</option>
-                <option>Municipality</option>
-                <option>Estate</option>
-                <option>Hospital</option>
-                <option>Hotel</option>
-                <option>School or university</option>
-                <option>Construction site</option>
-                <option>Mall or office</option>
-              </select></div>
-            <div class="full"><label for="sayi">Headcount or number of dwellings</label><input id="sayi" name="sayi" inputmode="numeric"></div>
-            <div class="full"><label for="belge">Documents you already have</label>
-              <textarea id="belge" name="belge" placeholder="Waste plan, zero-waste certificate, past declarations, none, unknown"></textarea></div>
-            <fieldset class="full"><legend>Need</legend>
-              <div class="choice">
-                <label><input type="checkbox" name="ihtiyac" value="sartname"> Specification</label>
-                <label><input type="checkbox" name="ihtiyac" value="danismanlik"> Consultancy</label>
-                <label><input type="checkbox" name="ihtiyac" value="uygulama"> Delivery</label>
-                <label><input type="checkbox" name="ihtiyac" value="yazilim"> Software</label>
-              </div></fieldset>
+          <div class="progress" aria-hidden="true"><span data-progress></span></div>
+          <p class="step-label" data-step-label></p>
+          <fieldset data-step="1">
+            <legend>1. Organisation</legend>
+            <div class="form-grid">
+              <div class="full"><label for="kurum">Company</label><input id="kurum" name="kurum" autocomplete="organization" required></div>
+              <div class="full"><label for="sektor">Sector</label>
+                <select id="sektor" name="sektor" required>
+                  <option value="">Choose</option>
+                  <option>Industry / OSB</option>
+                  <option>Municipality</option>
+                  <option>Hotel or hospital</option>
+                  <option>Estate, mall or office</option>
+                  <option>Construction or school</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset data-step="2" hidden>
+            <legend>2. Scope</legend>
+            <div class="form-grid">
+              <div><label for="tesis-sayi">Number of sites</label><input id="tesis-sayi" name="tesis_sayisi" inputmode="numeric" required></div>
+              <div><label for="sayi">Headcount or dwellings</label><input id="sayi" name="sayi" inputmode="numeric"></div>
+              <fieldset class="full"><legend>Need</legend>
+                <div class="choice">
+                  <label><input type="checkbox" name="ihtiyac" value="sartname"> Specification</label>
+                  <label><input type="checkbox" name="ihtiyac" value="danismanlik"> Consultancy</label>
+                  <label><input type="checkbox" name="ihtiyac" value="uygulama"> Delivery</label>
+                  <label><input type="checkbox" name="ihtiyac" value="yazilim"> Software</label>
+                </div>
+              </fieldset>
+              <div class="full"><label for="belge">Documents on hand</label><textarea id="belge" name="belge"></textarea></div>
+            </div>
+          </fieldset>
+          <fieldset data-step="3" hidden>
+            <legend>3. Timing and contact</legend>
+            <div class="form-grid">
+              <div class="full"><label for="zaman">When</label>
+                <select id="zaman" name="zaman" required>
+                  <option value="">Choose</option>
+                  <option>This quarter</option>
+                  <option>This year</option>
+                  <option>Tender date is set</option>
+                  <option>No date yet</option>
+                </select>
+              </div>
+              <div><label for="ad">Name</label><input id="ad" name="ad" autocomplete="name" required></div>
+              <div><label for="eposta">Email</label><input id="eposta" name="eposta" type="email" autocomplete="email" required></div>
+            </div>
+          </fieldset>
+          <div class="step-nav">
+            <button class="btn btn-line" type="button" data-back>Back</button>
+            <button class="btn" type="button" data-next>Next</button>
+            <button class="btn" type="submit" data-send hidden>Send</button>
           </div>
           <p class="fine">It is free. No response time is stated.</p>
-          <button class="btn" type="submit">Send</button>
           <p class="form-status" data-form-status role="status" data-todo="The form is not connected to an email address or a Formspree form yet. Fill in the TODO values in assets/js/site.js."></p>
         </form>
-        <noscript><p class="todo">TODO: The form needs JavaScript. An email address is not published yet either.</p></noscript></div>
+                <noscript><p class="todo">TODO: The form needs JavaScript. An email address is not published yet either.</p></noscript></div>
       <aside class="placeholder-card"><h2>WhatsApp</h2><p>TODO</p>
       <p class="fine">TODO: WhatsApp number is not set. Add WHATSAPP_E164 in assets/js/site.js.</p>
       <p class="fine">In a first note, the type of site and the need are enough.</p></aside>
@@ -208,6 +240,10 @@
   </div>
   <div class="wrap legal"><p>© <span data-year>2026</span> Almita Danışmanlık. The brand is owned by Mürsel Alkan.</p><p>Email, phone and street address are intentionally blank.</p></div>
 </footer>
+<div class="sticky-cta">
+  <a class="btn" href="./">Request a proposal</a>
+  <a class="btn btn-line" href="../contact/">Talk to a specialist</a>
+</div>
 <a class="wa wa--todo" data-whatsapp href="../contact/" title="TODO: WhatsApp number is not set. Add WHATSAPP_E164 in assets/js/site.js." aria-label="TODO: WhatsApp number is not set. Add WHATSAPP_E164 in assets/js/site.js." data-ready-label="Message us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#fff" d="M5 6.5A3.5 3.5 0 0 1 8.5 3h7A3.5 3.5 0 0 1 19 6.5v6a3.5 3.5 0 0 1-3.5 3.5H10l-3.2 2.4c-.55.42-1.3-.02-1.3-.7V16A3.5 3.5 0 0 1 5 12.5v-6z"/></svg></a>
 <script src="../../assets/js/site.js" defer></script>
 </body>

@@ -1,7 +1,7 @@
 """Home, services, sectors, ESG."""
 
-from engine import HERO, T, esc
-from shared import L, aside, finish, hero
+from engine import T, esc
+from shared import L, SECTOR_PHOTO, aside, finish, hero, picture
 
 COMPANY = {
     "about": T("Hakkımızda", "About", "من نحن", "О нас"),
@@ -24,10 +24,10 @@ def home():
         "Выстраиваем управление отходами: от спецификации до учёта.",
     )
     lede = T(
-        "Almita Atık Yönetimi, Almita Danışmanlık’ın atık yönetimi markasıdır. Sahibi Mürsel Alkan’dır. Belediye, OSB, sanayi, hastane, otel, okul, site ve şantiye işlerinde aynı hattı kullanırız.",
-        "Almita Atık Yönetimi is the waste brand of Almita Danışmanlık (Almita Consulting), owned by Mürsel Alkan. Municipalities, industrial zones, plants, hospitals, hotels, schools, estates and construction sites use the same line of work.",
-        "ألمیتا لإدارة النفايات هي علامة ألمیتا دانیشمانلك (Almita Consulting)، ومالكها مرسل ألكان. نستخدم الخط نفسه مع البلديات والمناطق الصناعية والمصانع والمستشفيات والفنادق والمدارس والمجمّعات والمواقع الإنشائية.",
-        "Almita Atık Yönetimi — марка отходов компании Almita Danışmanlık (Almita Consulting). Владелец — Мурсел Алкан. Один и тот же контур для муниципалитетов, ОСБ, заводов, больниц, отелей, школ, жилых комплексов и строек.",
+        "Almita Atık Yönetimi, Almita Danışmanlık’ın atık yönetimi markasıdır. Belediye, OSB, sanayi, hastane, otel, okul, site ve şantiye işlerinde aynı hattı kullanırız.",
+        "Almita Atık Yönetimi is the waste brand of Almita Danışmanlık (Almita Consulting). Municipalities, industrial zones, plants, hospitals, hotels, schools, estates and construction sites use the same line of work.",
+        "ألمیتا لإدارة النفايات هي علامة ألمیتا دانیشمانلك (Almita Consulting). نستخدم الخط نفسه مع البلديات والمناطق الصناعية والمصانع والمستشفيات والفنادق والمدارس والمجمّعات والمواقع الإنشائية.",
+        "Almita Atık Yönetimi — марка отходов компании Almita Danışmanlık (Almita Consulting). Один и тот же контур для муниципалитетов, ОСБ, заводов, больниц, отелей, школ, жилых комплексов и строек.",
     )
     position = T(
         "Şartnamesini yazıyoruz, sistemini kuruyoruz, sahada uyguluyoruz, ERP ile izliyoruz.",
@@ -77,10 +77,16 @@ def home():
              T("Kayıt, beyan taslağı, depolama süresi ve lisans kapsamı Almita ERP’de.", "Records, a declaration draft, storage time and licence scope in Almita ERP.", "السجلات ومسودة الإقرار ومدة التخزين ونطاق الترخيص في ERP.", "Записи, черновик декларации, срок хранения и объём лицензии в ERP."),
              "erp", T("Modülü aç", "Open the module", "افتح الوحدة", "К модулю")),
         ]
+        icons = {
+            "spec": '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 5h11l6 6v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M18 5v6h6M11 17h10M11 22h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+            "consult": '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 10v7l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+            "impl": '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26V14l10-7 10 7v12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 26v-7h6v7" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+            "erp": '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="6" width="22" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 22v4M23 22v4M8 26h16M9 14h4v5H9zM15 11h4v8h-4zM21 16h3v3h-3z" fill="currentColor"/></svg>',
+        }
         rail = []
         for idx, title, text, key, more in rails:
             rail.append(
-                f'<li><a href="{L(lang, current, key)}"><span class="card-index">{idx}</span><strong>{esc(title[lang])}</strong><span>{esc(text[lang])}</span><span class="fine">{esc(more[lang])}</span></a></li>'
+                f'<li><a class="icon-card" href="{L(lang, current, key)}"><span class="ico">{icons[key]}</span><span class="card-index">{idx}</span><strong>{esc(title[lang])}</strong><span>{esc(text[lang])}</span><span class="text-link">{esc(more[lang])}</span></a></li>'
             )
         lis = []
         for i, (title, text) in enumerate(zip(steps, step_text), start=1):
@@ -89,15 +95,53 @@ def home():
         for title, text in reasons:
             cards.append(f'<article class="reason"><h3>{esc(title[lang])}</h3><p>{esc(text[lang])}</p></article>')
         sectors = T("Sektörler", "Sectors", "القطاعات", "Отрасли")
+        tiles = []
+        for sid, title, *_rest in (
+            ("sanayi", T("Sanayi ve OSB", "Industry and OSB", "الصناعة", "Промышленность")),
+            ("otel", T("Otel", "Hotels", "فنادق", "Отели")),
+            ("hastane", T("Hastane", "Hospitals", "مستشفيات", "Больницы")),
+            ("okul", T("Okul", "Schools", "مدارس", "Школы")),
+            ("site", T("Site", "Estates", "مجمّعات", "Комплексы")),
+            ("belediye", T("Belediye", "Municipalities", "بلديات", "Муниципалитеты")),
+            ("santiye", T("Şantiye", "Construction", "مواقع بناء", "Стройки")),
+            ("avm", T("AVM ve ofis", "Malls and offices", "مراكز ومكاتب", "ТЦ и офисы")),
+        ):
+            photo = SECTOR_PHOTO[sid]
+            tiles.append(
+                f'<li><a href="{L(lang, current, "sectors")}#{sid}">{picture(current, photo, "", sizes="(max-width:700px) 100vw, 25vw")}<span>{esc(title[lang])}</span></a></li>'
+            )
         return f"""
-    <section class="hero"><div class="wrap hero-grid"><div>
+    <section class="hero-photo">
+      {picture(current, "bales", T("Geri kazanım tesisinde balyalanmış karton", "Baled cardboard at a recovery facility", "كرتون مكبوس في منشأة استرجاع", "Кипы картона на установке переработки")[lang], eager=True)}
+      <div class="wrap hero-photo-copy">
       <p class="kicker">Almita Danışmanlık · İstanbul</p>
       <h1>{esc(h1[lang])}</h1>
       <p class="position">{esc(position[lang])}</p>
       <p class="lede">{esc(lede[lang])}</p>
-      <div class="actions"><a class="btn" href="{L(lang, current, "assess")}">{esc(T("Ücretsiz ön değerlendirme", "Free preliminary assessment", "تقييم أوّلي مجاني", "Бесплатная предварительная оценка")[lang])}</a>
-      <a class="btn btn-ghost" href="{L(lang, current, "spec")}">{esc(T("Şartname hizmeti", "Specification service", "خدمة المواصفات", "Услуга спецификаций")[lang])}</a></div>
-    </div>{HERO}</div></section>
+      <ul class="value-row">
+        <li>{esc(T("Uyum", "Compliance", "امتثال", "Соответствие")[lang])}</li>
+        <li>{esc(T("Riskin azalması", "Lower risk", "خفض المخاطر", "Ниже риск")[lang])}</li>
+        <li>{esc(T("Maliyet kontrolü", "Cost control", "ضبط التكلفة", "Контроль затрат")[lang])}</li>
+        <li>{esc(T("Denetime hazır dosya", "Audit-ready file", "ملف جاهز للتدقيق", "Досье к проверке")[lang])}</li>
+      </ul>
+      <div class="actions"><a class="btn" href="{L(lang, current, "assess")}">{esc(T("Teklif / Ön değerlendirme iste", "Request a proposal", "اطلب عرضًا أو تقييمًا", "Запросить предложение")[lang])}</a>
+      <a class="btn btn-ghost" href="{L(lang, current, "contact")}">{esc(T("Uzmanla görüş", "Talk to a specialist", "تحدث مع مختص", "Поговорить со специалистом")[lang])}</a></div>
+      </div>
+    </section>
+    <section class="trust-band" aria-label="TODO">
+      <div class="wrap">
+        <p class="todo-inline"><strong>TODO.</strong> {esc(T("Referans logoları, ölçülmüş sonuçlar ve sertifikalar doğrulanmadan yayınlanmaz.", "Logos, measured results and certificates are not published until they are verified.", "لا تُنشر الشعارات والنتائج المقاسة والشهادات قبل التحقق.", "Логотипы, измеренные результаты и сертификаты не публикуются до проверки.")[lang])}</p>
+        <ul class="logo-wall">
+          <li>TODO</li><li>TODO</li><li>TODO</li><li>TODO</li><li>TODO</li><li>TODO</li>
+        </ul>
+        <ul class="stat-band">
+          <li><strong>TODO</strong><span>{esc(T("Tamamlanan şartname", "Specifications delivered", "مواصفات مُسلَّمة", "Сданные спецификации")[lang])}</span></li>
+          <li><strong>TODO</strong><span>{esc(T("İzlenen tesis", "Sites monitored", "منشآت متابعة", "Площадки на контроле")[lang])}</span></li>
+          <li><strong>TODO</strong><span>{esc(T("Denetim dosyası", "Audit files", "ملفات تدقيق", "Досье к проверке")[lang])}</span></li>
+          <li><strong>TODO</strong><span>{esc(T("Sertifika", "Certificates", "شهادات", "Сертификаты")[lang])}</span></li>
+        </ul>
+      </div>
+    </section>
     <section class="section" id="hat"><div class="wrap">
       <div class="section-head"><p class="section-kicker">01</p><h2>{esc(T("Dört iş, tek hat", "Four kinds of work, one line", "أربعة أعمال، خط واحد", "Четыре работы, одна линия")[lang])}</h2>
       <p>{esc(T("Şartname danışmanlığa, danışmanlık sahaya, saha kayda bağlanır.", "The specification feeds the consultancy, the consultancy feeds the site, and the site feeds the record.", "المواصفة تغذي الاستشارة، والاستشارة تغذي الموقع، والموقع يغذي السجل.", "Спецификация питает консалтинг, консалтинг — площадку, площадка — учёт.")[lang])}</p></div>
@@ -110,13 +154,41 @@ def home():
     <section class="section" id="surec"><div class="wrap">
       <div class="section-head"><p class="section-kicker">03</p><h2>{esc(T("Nasıl çalışıyoruz", "How we work", "كيف نعمل", "Как мы работаем")[lang])}</h2>
       <p>{esc(T("Her iş altı adımın hepsini kullanmaz. İhale dosyası şartnamede kalabilir.", "Not every job uses all six steps. A tender file may stop at the specification.", "ليس كل عمل يستخدم الخطوات الست. قد يتوقف ملف المناقصة عند المواصفة.", "Не каждая работа проходит все шесть шагов. Тендерное досье может остановиться на спецификации.")[lang])}</p></div>
-      <ol class="steps">{''.join(lis)}</ol>
+      <ol class="steps timeline">{''.join(lis)}</ol>
     </div></section>
     <section class="section section-alt"><div class="wrap">
       <div class="section-head"><p class="section-kicker">04</p><h2>{esc(sectors[lang])}</h2>
       <p>{esc(T("Müşteri listesi yayınlamıyoruz. Aşağıdakiler hizmeti kurduğumuz kurum türleridir.", "We do not publish a client list. These are the kinds of organisations the work is built for.", "لا ننشر قائمة عملاء. هذه أنواع الجهات التي بُني لها العمل.", "Список клиентов мы не публикуем. Ниже типы организаций, для которых собрана услуга.")[lang])}</p></div>
+      <ul class="persona-row">
+        <li><a href="{L(lang, current, "sectors")}#sanayi">{esc(T("Sanayi / OSB", "Industry / OSB", "صناعة / منطقة منظمة", "Промышленность / ОСБ")[lang])}</a></li>
+        <li><a href="{L(lang, current, "sectors")}#belediye">{esc(T("Belediye", "Municipality", "بلدية", "Муниципалитет")[lang])}</a></li>
+        <li><a href="{L(lang, current, "sectors")}#otel">{esc(T("Otel ve hastane", "Hotel and hospital", "فندق ومستشفى", "Отель и больница")[lang])}</a></li>
+        <li><a href="{L(lang, current, "sectors")}#avm">{esc(T("Site ve AVM", "Estate and mall", "مجمّع ومركز تجاري", "Комплекс и ТЦ")[lang])}</a></li>
+      </ul>
+      <ul class="sector-tiles">{''.join(tiles)}</ul>
       <p><a class="btn" href="{L(lang, current, "sectors")}">{esc(sectors[lang])}</a></p>
     </div></section>
+    <section class="section" id="model">
+      <div class="wrap">
+        <div class="section-head"><p class="section-kicker">05</p><h2>{esc(T("Nasıl satın alınır", "How you buy", "كيف تشتري", "Как заказывают")[lang])}</h2>
+        <p>{esc(T("Üç çalışma biçimi. İhale dosyası da, yıllık izleme de, saha kurulumu da aynı hatta oturur.", "Three ways to engage. A tender file, a yearly watch, and a site installation sit on the same line.", "ثلاث طرق للعمل. ملف المناقصة والمتابعة السنوية وتركيب الموقع على الخط نفسه.", "Три формата. Тендерное досье, годовое сопровождение и монтаж на площадке — на одной линии.")[lang])}</p></div>
+        <div class="model-grid">
+          <article><h3>{esc(T("Proje bazlı", "By project", "حسب المشروع", "По проекту")[lang])}</h3><p>{esc(T("Tek şartname, tek plan veya tek kurulum. Çıktı: metin, kapsam özeti ve tur notları.", "One specification, one plan, or one installation. You receive the text, a scope summary and review notes.", "مواصفة واحدة أو خطة أو تركيب. تستلم النص وملخص النطاق وملاحظات الجولة.", "Одна спецификация, один план или один монтаж. На выходе текст, сводка объёма и заметки.")[lang])}</p></article>
+          <article><h3>{esc(T("Yıllık danışmanlık", "Yearly consultancy", "استشارة سنوية", "Годовой консалтинг")[lang])}</h3><p>{esc(T("Beyan penceresi, depolama süresi ve sıfır atık dosyası yıl boyunca izlenir. Resmî beyanı tesis girer.", "The declaration window, storage clock and zero-waste file are watched through the year. The facility files the official declaration.", "تُتابع نافذة الإقرار ومدة التخزين وملف صفر نفايات طوال السنة. المنشأة تدخل الإقرار الرسمي.", "Окно декларации, срок хранения и досье «ноль отходов» ведём весь год. Официальную декларацию подаёт площадка.")[lang])}</p></article>
+          <article><h3>{esc(T("Anahtar teslim", "Turnkey", "تنفيذ متكامل", "Под ключ")[lang])}</h3><p>{esc(T("Toplama düzeni, eğitim ve lisanslı firma koordinasyonu. Taşıma lisansı bizde değildir.", "Collection layout, training and coordination of licensed firms. We do not hold the transport licence.", "ترتيب الجمع والتدريب وتنسيق الشركات المرخّصة. ترخيص النقل ليس لدينا.", "Схема сбора, обучение и координация лицензиатов. Лицензии на перевозку у нас нет.")[lang])}</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="section section-alt" id="kaynak">
+      <div class="wrap">
+        <div class="section-head"><p class="section-kicker">06</p><h2>{esc(T("Satın alma dosyasına kaynak", "Material for the procurement file", "مادة لملف الشراء", "Материал для закупочного досье")[lang])}</h2></div>
+        <div class="resource-grid">
+          <a href="{L(lang, current, "guide")}"><h3>{esc(T("Rehber", "Guides", "الدليل", "Справочник")[lang])}</h3><p>{esc(T("Şartname, beyan, geçici depolama ve sıfır atık seviyeleri.", "Specification, declaration, temporary storage and zero-waste levels.", "المواصفة والإقرار والتخزين ومستويات صفر نفايات.", "Спецификация, декларация, хранение и уровни «ноль отходов».")[lang])}</p></a>
+          <a href="{L(lang, current, "lists")}"><h3>{esc(T("Kontrol listeleri", "Checklists", "قوائم التحقق", "Списки")[lang])}</h3><p>{esc(T("Depolama alanı ve şartname kontrolü. PDF henüz yok.", "Storage area and specification checks. PDFs are not uploaded yet.", "فحص التخزين والمواصفة. ملفات PDF ليست هنا بعد.", "Проверка хранения и спецификации. PDF ещё нет.")[lang])}</p></a>
+          <a href="{L(lang, current, "faq")}"><h3>{esc(T("Sık sorulan sorular", "FAQ", "أسئلة شائعة", "Вопросы")[lang])}</h3><p>{esc(T("Belgeyi kim verir, taşımayı kim yapar, ERP ne yapmaz.", "Who issues the certificate, who transports, what the ERP does not do.", "من يصدر الشهادة ومن ينقل وماذا لا يفعل ERP.", "Кто выдаёт сертификат, кто возит, чего ERP не делает.")[lang])}</p></a>
+        </div>
+      </div>
+    </section>
     {finish(lang, current)}"""
 
     return dict(key="home", kind="page", title=T(
@@ -165,6 +237,11 @@ def spec():
         ]
         return f"""{hero(page, lang, current, T("Hizmet", "Service", "خدمة", "Услуга")[lang], lede[lang])}
     <div class="wrap layout"><article class="prose">
+      <div class="pso">
+        <article><h2>{esc(T("Sorun", "Problem", "المشكلة", "Проблема")[lang])}</h2><p>{esc(T("Atık işi ihale dosyasında belirsiz kalırsa teklifler aynı işi fiyatlamaz.", "If the waste job stays vague in the tender file, bids do not price the same work.", "إن بقي عمل النفايات غامضًا في ملف المناقصة فالعروض لا تسعّر العمل نفسه.", "Если работа по отходам в тендере размыта, заявки оценивают не одну работу.")[lang])}</p></article>
+        <article><h2>{esc(T("Çözüm", "Solution", "الحل", "Решение")[lang])}</h2><p>{esc(T("Kod, sıklık, lisans ve ölçülebilir rapor aynı teknik şartnamede yazılır.", "Code, frequency, licence and a measurable report are written in one technical specification.", "يُكتب الرمز والوتيرة والترخيص والتقرير القابل للقياس في مواصفة فنية واحدة.", "Код, частота, лицензия и измеримый отчёт пишутся в одной спецификации.")[lang])}</p></article>
+        <article><h2>{esc(T("Sonuç", "Outcome", "النتيجة", "Результат")[lang])}</h2><p>{esc(T("Satın alma karşılaştırabilir. Kayıt, şartnamedeki kriterle aynı dili konuşur.", "Procurement can compare. The record uses the same language as the criteria in the specification.", "يستطيع الشراء المقارنة. السجل يتكلم لغة معايير المواصفة.", "Закупка может сравнивать. Запись говорит на языке критериев спецификации.")[lang])}</p></article>
+      </div>
       <p>{esc(T("Şartname, idarenin veya tesisin işi nasıl tarif ettiğidir. Eksik kapsam eksik teklif ve sonradan uyuşmazlık doğurur.", "The specification is how the authority or the plant describes the job. A thin scope produces thin bids and later disputes.", "المواصفة هي وصف الجهة أو المنشأة للعمل. النطاق الناقص يُنتج عروضًا ناقصة وخلافًا لاحقًا.", "Спецификация — это то, как заказчик описывает работу. Узкий объём даёт узкие заявки и поздние споры.")[lang])}</p>
       <h2 id="kim">{esc(T("Kimler için", "Who it is for", "لمن", "Для кого")[lang])}</h2>
       <ul>{''.join(f'<li>{esc(x[lang])}</li>' for x in who)}</ul>
@@ -211,6 +288,11 @@ def consult():
     def body(lang, current, page):
         return f"""{hero(page, lang, current, T("Hizmet", "Service", "خدمة", "Услуга")[lang], lede[lang])}
     <div class="wrap layout"><article class="prose">
+      <div class="pso">
+        <article><h2>{esc(T("Sorun", "Problem", "المشكلة", "Проблема")[lang])}</h2><p>{esc(T("Beyan, depolama süresi ve sıfır atık dosyası dağınık kalırsa denetimde cevap gecikir.", "If the declaration, the storage clock and the zero-waste file stay scattered, an audit waits for answers.", "إن بقيت الإقرارات ومدة التخزين وملف صفر نفايات مبعثرة تأخر الجواب في التدقيق.", "Если декларация, срок хранения и досье разъехались, проверка ждёт ответов.")[lang])}</p></article>
+        <article><h2>{esc(T("Çözüm", "Solution", "الحل", "Решение")[lang])}</h2><p>{esc(T("Plan, inceleme ve eğitim tesisin kendi atığına göre yazılır. Belgeyi biz vermeyiz.", "The plan, the review and the training are written for the site’s own waste. We do not issue the certificate.", "تُكتب الخطة والفحص والتدريب لنفاية المنشأة. لا نصدر الشهادة.", "План, осмотр и обучение пишем под отходы площадки. Сертификат не выдаём.")[lang])}</p></article>
+        <article><h2>{esc(T("Sonuç", "Outcome", "النتيجة", "Результат")[lang])}</h2><p>{esc(T("Yükümlülük görünür olur. Resmî başvuruyu tesis, yetkili idareye kendi hesabından yapar.", "The duty becomes visible. The facility files the official application from its own account.", "يصبح الواجب ظاهرًا. تقدّم المنشأة الطلب الرسمي من حسابها.", "Обязанность становится видимой. Официальную заявку площадка подаёт со своего счёта.")[lang])}</p></article>
+      </div>
       <h2 id="plan">{esc(T("Atık yönetim planı", "Waste management plan", "خطة إدارة النفايات", "План управления отходами")[lang])}</h2>
       <p>{esc(T("Kaynakta ayrıştırma, geçici depolama, lisanslı teslim ve kayıt düzenini tesise göre yazarız. Plan, şartname varsa onunla aynı terimleri kullanır.", "We write source separation, temporary storage, licensed handover and the record pattern for that site. If a specification exists, the plan uses its terms.", "نكتب الفرز من المصدر والتخزين المؤقت والتسليم المرخّص ونمط السجل لتلك المنشأة. إن وُجدت مواصفة استخدمنا مصطلحاتها.", "Пишем раздельный сбор, временное хранение, лицензированную сдачу и порядок записей под площадку. Если спецификация есть, план берёт её термины.")[lang])}</p>
       <h2 id="beyan">{esc(T("Beyan ve geçici depolama", "Declarations and temporary storage", "الإقرار والتخزين المؤقت", "Декларации и временное хранение")[lang])}</h2>
@@ -251,6 +333,11 @@ def impl():
     def body(lang, current, page):
         return f"""{hero(page, lang, current, T("Hizmet", "Service", "خدمة", "Услуга")[lang], lede[lang])}
     <div class="wrap layout"><article class="prose">
+      <div class="pso">
+        <article><h2>{esc(T("Sorun", "Problem", "المشكلة", "Проблема")[lang])}</h2><p>{esc(T("Plan rafta kalırsa toplama noktaları ve teslim ritmi kurulmaz.", "If the plan stays on a shelf, collection points and the handover rhythm are never built.", "إن بقيت الخطة على الرف لا تُبنى نقاط الجمع ولا إيقاع التسليم.", "Если план остаётся на полке, точки сбора и ритм сдачи не появляются.")[lang])}</p></article>
+        <article><h2>{esc(T("Çözüm", "Solution", "الحل", "Решение")[lang])}</h2><p>{esc(T("Yerleşim, eğitim ve lisanslı firma koordinasyonu aynı ekipte yürür.", "Layout, training and coordination of licensed firms run with the same team.", "الترتيب والتدريب وتنسيق الشركات المرخّصة تسير مع الفريق نفسه.", "Схема, обучение и координация лицензиатов идут одной командой.")[lang])}</p></article>
+        <article><h2>{esc(T("Sonuç", "Outcome", "النتيجة", "Результат")[lang])}</h2><p>{esc(T("Saha ile kayıt aynı atığı anlatır. Taşıma yetkisi lisanslı firmada kalır.", "The yard and the record describe the same waste. The authority to transport stays with the licensed firm.", "الساحة والسجل يصفان النفاية نفسها. صلاحية النقل تبقى عند الشركة المرخّصة.", "Площадка и запись описывают один отход. Право перевозить остаётся у лицензиата.")[lang])}</p></article>
+      </div>
       <h2 id="kur">{esc(T("Sahada kurduklarımız", "What we install", "ما نركّبه", "Что ставим")[lang])}</h2>
       <ul>
         <li>{esc(T("Toplama noktaları ve ayrıştırma akışı", "Collection points and the sorting flow", "نقاط الجمع وتدفّق الفرز", "Точки сбора и поток сортировки")[lang])}</li>
@@ -321,6 +408,14 @@ def erp():
         return f"""{hero(page, lang, current, "crmalmita.com", lede[lang])}
     <div class="wrap layout"><article class="prose">
       <p>{esc(T("Modül, şartname ve saha işinin yerine geçmez. O işler belgede ve yerinde yürür. Modül, ölçüyü tek yerde tutar.", "The module does not replace the specification or the site work. Those happen in the document and on the ground. The module keeps the measure in one place.", "لا تغني الوحدة عن المواصفة ولا عن عمل الموقع. هذان يجريان في الوثيقة وعلى الأرض. الوحدة تُبقي المقياس في مكان واحد.", "Модуль не заменяет спецификацию и работу на площадке. Они идут в документе и на земле. Модуль держит меру в одном месте.")[lang])}</p>
+      <div class="dash" aria-label="{esc(T("Örnek arayüz, gerçek tesis verisi değildir", "Example interface, not live facility data", "واجهة مثال وليست بيانات منشأة حقيقية", "Пример интерфейса, не данные реальной площадки")[lang])}">
+        <p class="dash-kicker">{esc(T("Örnek arayüz · gerçek tesis verisi değildir", "Example interface · not live facility data", "واجهة مثال · ليست بيانات منشأة حقيقية", "Пример интерфейса · не данные реальной площадки")[lang])}</p>
+        <div class="dash-grid">
+          <article><p>{esc(T("Geçici depolama", "Temporary storage", "تخزين مؤقت", "Временное хранение")[lang])}</p><strong>42 {esc(T("gün", "days", "يومًا", "дн.")[lang])}</strong><p>{esc(T("Tehlikeli parti · FIFO", "Hazardous lot · FIFO", "دفعة خطرة · FIFO", "Опасная партия · FIFO")[lang])}</p><div class="meter" role="presentation"><span style="width:72%"></span></div></article>
+          <article><p>{esc(T("Lisans kapsamı", "Licence scope", "نطاق الترخيص", "Объём лицензии")[lang])}</p><strong>{esc(T("Eşleşti", "Matched", "مطابق", "Совпало")[lang])}</strong><p>{esc(T("Örnek kod · örnek işlem", "Example code · example operation", "رمز مثال · عملية مثال", "Пример кода · пример операции")[lang])}</p><p class="dash-ok">{esc(T("Kapsam içi", "Inside scope", "ضمن النطاق", "В объёме")[lang])}</p></article>
+          <article><p>{esc(T("Beyan durumu", "Declaration status", "حالة الإقرار", "Статус декларации")[lang])}</p><strong>{esc(T("Taslak", "Draft", "مسودة", "Черновик")[lang])}</strong><p>{esc(T("Önceki yıl · henüz girilmedi", "Previous year · not filed yet", "السنة السابقة · لم يُدخل بعد", "Прошлый год · ещё не подано")[lang])}</p></article>
+        </div>
+      </div>
       <h2 id="core">{esc(T("Çekirdek", "Core", "النواة", "Ядро")[lang])}</h2>
       <ul>{''.join(f'<li><span class="tag">{esc(T("Çekirdek", "Core", "نواة", "Ядро")[lang])}</span>{esc(item[lang])}</li>' for item in core)}</ul>
       <h2 id="later">{esc(T("Sonraki faz", "A later phase", "مرحلة لاحقة", "Следующая фаза")[lang])}</h2>
@@ -330,9 +425,10 @@ def erp():
       <div class="table-wrap"><table><caption>{esc(T("Karşılaştırma niteliklidir; ölçülmüş bir yüzde yoktur.", "The comparison is qualitative. There is no measured percentage.", "المقارنة وصفية. لا توجد نسبة مقيسة.", "Сравнение качественное. Измеренного процента нет.")[lang])}</caption>
         <thead><tr><th>{esc(T("Konu", "Topic", "الموضوع", "Тема")[lang])}</th><th>Excel</th><th>Almita ERP</th></tr></thead>
         <tbody>{trs}</tbody></table></div>
-      <h2 id="shots">{esc(T("Ekranlar", "Screens", "الشاشات", "Экраны")[lang])}</h2>
+      <h2 id="shots">{esc(T("Ürün ekranları", "Product screens", "شاشات المنتج", "Экраны продукта")[lang])}</h2>
+      <p class="fine">{esc(T("TODO: crmalmita.com ürün ekran görüntüleri eklenecek. Yukarıdaki panel örnektir.", "TODO: product screenshots from crmalmita.com will be added. The panel above is an example.", "TODO: ستُضاف لقطات المنتج من crmalmita.com. اللوحة أعلاه مثال.", "TODO: скриншоты продукта с crmalmita.com будут добавлены. Панель выше — пример.")[lang])}</p>
       <div class="shot-grid">{shot}</div>
-      <p><a class="btn" href="https://crmalmita.com" rel="noopener noreferrer">{esc(T("Demo için crmalmita.com", "Demo at crmalmita.com", "عرض على crmalmita.com", "Демо на crmalmita.com")[lang])}</a></p>
+      <p><a class="btn" href="https://crmalmita.com" rel="noopener noreferrer">{esc(T("Demo talep et", "Request a demo", "اطلب عرضًا تجريبيًا", "Запросить демо")[lang])}</a></p>
     </article>
     {aside(lang, '<ol><li><a href="#core">' + esc(T("Çekirdek", "Core", "النواة", "Ядро")[lang]) + '</a></li><li><a href="#later">' + esc(T("Sonraki faz", "Later phase", "مرحلة لاحقة", "Следующая фаза")[lang]) + '</a></li><li><a href="#excel">' + esc(T("Karşılaştırma", "Comparison", "مقارنة", "Сравнение")[lang]) + '</a></li><li><a href="#shots">' + esc(T("Ekranlar", "Screens", "الشاشات", "Экраны")[lang]) + '</a></li></ol>', "https://crmalmita.com", "crmalmita.com")}
     </div>{finish(lang, current)}"""
@@ -393,7 +489,8 @@ def sectors():
     def body(lang, current, page):
         blocks = []
         for sid, title, wastes, duties, help_ in rows:
-            blocks.append(f"""<section id="{sid}"><h2>{esc(title[lang])}</h2>
+            photo = SECTOR_PHOTO[sid]
+            blocks.append(f"""<section id="{sid}" class="sector-block">{picture(current, photo, title[lang], sizes="(max-width:800px) 100vw, 720px")}<h2>{esc(title[lang])}</h2>
         <p><strong>{esc(T("Tipik atık", "Typical waste", "نفايات معتادة", "Типичные отходы")[lang])}.</strong> {esc(wastes[lang])}</p>
         <p><strong>{esc(T("Yükümlülük", "Duties", "الواجب", "Обязанность")[lang])}.</strong> {esc(duties[lang])}</p>
         <p><strong>{esc(T("Bizim hat", "Our line", "خطّنا", "Наша линия")[lang])}.</strong> {esc(help_[lang])}</p></section>""")

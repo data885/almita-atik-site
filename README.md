@@ -85,4 +85,19 @@ All of these are marked `TODO` in the page or in `assets/js/site.js`. Nothing wa
 
 ## Fonts
 
-Newsreader, Source Sans 3 and Source Serif 4 (Cyrillic headings) are self-hosted under the SIL Open Font License. License texts for Newsreader and Source Sans 3 are in `assets/fonts/`. Source Serif 4 is copyright 2014–2021 Adobe, with Reserved Font Name “Source”. Arabic text uses the Noto Naskh Arabic / Noto Sans Arabic fonts already on the device, then Geeza Pro, Segoe UI or Tahoma, so the page does not download a second full Arabic font. See [the OFL](https://scripts.sil.org/OFL).
+Inter (Latin, Latin-ext subset, Cyrillic) and IBM Plex Sans Arabic are self-hosted. Inter is under the SIL Open Font License. IBM Plex Sans Arabic is copyright IBM, SIL Open Font License, with Reserved Font Name “IBM Plex”. Arabic text falls back to Noto Naskh Arabic, Noto Sans Arabic, Geeza Pro or Tahoma if the webfont is not used.
+
+Photographs are from Unsplash (free to use under the [Unsplash License](https://unsplash.com/license)). Credit by photo id:
+
+- `1532996122724-e3c354a0b15b` sorting bins
+- `1528323273322-d81458248d40` baled cardboard
+- `1611284446314-60a58ac0deb9` recovery facility
+- `1581091226825-a6a2a5aee158` production line
+- `1504328345606-18bbc8c9d7d1` industrial work
+- `1541888946425-d81bb19240f5` construction
+- `1519494026892-80bbd2d6fd0d` hospital
+- `1566073771259-6a8506099945` hotel
+- `1562774053-701939374585` campus
+- `1545324418-cc1a3fa10c00` housing
+- `1486406146926-c627a92ad1ab` offices
+- `1480714378408-67cf0d13bc1b` city

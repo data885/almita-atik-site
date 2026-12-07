@@ -152,17 +152,30 @@
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="burger" aria-hidden="true"></span><span class="sr-only">القائمة</span></button>
     <nav id="site-nav" class="nav" aria-label="القائمة الرئيسية">
-      <a href="../specifications/">المواصفات</a><a href="../consultancy/">الاستشارات</a><a href="../implementation/">التنفيذ</a><a href="./" aria-current="page">ERP</a><a href="../sectors/">القطاعات</a><a href="../guides/">الدليل</a><a class="btn" href="../assessment/">تقييم أوّلي</a>
+      <a href="../specifications/">المواصفات</a><a href="../consultancy/">الاستشارات</a><a href="../implementation/">التنفيذ</a><a href="./" aria-current="page">ERP</a><a href="../sectors/">القطاعات</a><a href="../guides/">الدليل</a><a class="btn" href="../assessment/">اطلب عرضًا</a>
       <div class="lang" role="group" aria-label="اللغة"><a href="../../erp/" hreflang="tr" lang="tr">TR</a><a href="../../en/erp/" hreflang="en" lang="en">EN</a><a href="./" hreflang="ar" lang="ar" aria-current="true">AR</a><a href="../../ru/erp/" hreflang="ru" lang="ru">RU</a></div>
     </nav>
   </div>
 </header>
 <main id="icerik">
-<header class="page-hero"><div class="wrap"><nav class="crumbs" aria-label="مسار الصفحة"><ol><li><a href="../">الرئيسية</a></li><li aria-current="page">وحدة ERP</li></ol></nav>
-      <p class="kicker">crmalmita.com</p><h1>وحدة النفايات في Almita ERP</h1>
-      <p class="lede">السجلات ومسودة الإقرار ومدة التخزين ونطاق الترخيص والمسارات في وحدة واحدة. المنتج على crmalmita.com. ما يلي يستند إلى مواصفة تشرين الثاني/نوفمبر 2026.</p></div></header>
+<header class="page-hero">
+      <div class="page-hero-bg"><picture><source type="image/avif" srcset="../../assets/img/photos/plant-640.avif 640w, ../../assets/img/photos/plant-1280.avif 1280w, ../../assets/img/photos/plant-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="../../assets/img/photos/plant-640.webp 640w, ../../assets/img/photos/plant-1280.webp 1280w, ../../assets/img/photos/plant-1920.webp 1920w" sizes="100vw"><img src="../../assets/img/photos/plant-1280.webp" alt="مهندسة على خط إنتاج" width="1280" height="720" decoding="async" fetchpriority="high"></picture></div>
+      <div class="wrap page-hero-inner"><nav class="crumbs" aria-label="مسار الصفحة"><ol><li><a href="../">الرئيسية</a></li><li aria-current="page">وحدة ERP</li></ol></nav>
+        <p class="kicker">crmalmita.com</p>
+        <h1>وحدة النفايات في Almita ERP</h1>
+        <p class="lede">السجلات ومسودة الإقرار ومدة التخزين ونطاق الترخيص والمسارات في وحدة واحدة. المنتج على crmalmita.com. ما يلي يستند إلى مواصفة تشرين الثاني/نوفمبر 2026.</p>
+      </div>
+    </header>
     <div class="wrap layout"><article class="prose">
       <p>لا تغني الوحدة عن المواصفة ولا عن عمل الموقع. هذان يجريان في الوثيقة وعلى الأرض. الوحدة تُبقي المقياس في مكان واحد.</p>
+      <div class="dash" aria-label="واجهة مثال وليست بيانات منشأة حقيقية">
+        <p class="dash-kicker">واجهة مثال · ليست بيانات منشأة حقيقية</p>
+        <div class="dash-grid">
+          <article><p>تخزين مؤقت</p><strong>42 يومًا</strong><p>دفعة خطرة · FIFO</p><div class="meter" role="presentation"><span style="width:72%"></span></div></article>
+          <article><p>نطاق الترخيص</p><strong>مطابق</strong><p>رمز مثال · عملية مثال</p><p class="dash-ok">ضمن النطاق</p></article>
+          <article><p>حالة الإقرار</p><strong>مسودة</strong><p>السنة السابقة · لم يُدخل بعد</p></article>
+        </div>
+      </div>
       <h2 id="core">النواة</h2>
       <ul><li><span class="tag">نواة</span>عدّ تنازلي للتخزين المؤقت: 180 يومًا للخطِر وسنة لغير الخطِر؛ تظهر الدفعة الأقدم أولًا.</li><li><span class="tag">نواة</span>نطاق الترخيص: إن خلا ترخيص المستلم من الرمز والعملية تُعلَّم الشحنة.</li><li><span class="tag">نواة</span>رقم UATF ومطابقة ملف CSV من MoTAT. لا تكتب الوحدة في النظام الرسمي وحدها.</li><li><span class="tag">نواة</span>مسودة إقرار وتقويم التزامات.</li><li><span class="tag">نواة</span>سجل الحاويات وQR ونسبة الامتلاء اليدوية؛ خطة جمع ومسار أساسيان.</li></ul>
       <h2 id="later">مرحلة لاحقة</h2>
@@ -172,13 +185,14 @@
       <div class="table-wrap"><table><caption>المقارنة وصفية. لا توجد نسبة مقيسة.</caption>
         <thead><tr><th>الموضوع</th><th>Excel</th><th>Almita ERP</th></tr></thead>
         <tbody><tr><th scope='row'>السجل</th><td>يتوزع على ملفات وجداول.</td><td>تدفّق واحد ودفعة واحدة.</td></tr><tr><th scope='row'>المدة</th><td>تُتابع يدويًا وتفوت.</td><td>عدّ من تاريخ الدخول.</td></tr><tr><th scope='row'>الترخيص</th><td>يبقى في ملحق العقد.</td><td>يفحص الرمز والعملية في النطاق.</td></tr><tr><th scope='row'>UATF</th><td>تُطابق بالبريد.</td><td>مطابقة CSV وقائمة الفروق.</td></tr><tr><th scope='row'>التقرير</th><td>يُبنى من جديد كل فترة.</td><td>كشف من السجل نفسه.</td></tr></tbody></table></div>
-      <h2 id="shots">الشاشات</h2>
+      <h2 id="shots">شاشات المنتج</h2>
+      <p class="fine">TODO: ستُضاف لقطات المنتج من crmalmita.com. اللوحة أعلاه مثال.</p>
       <div class="shot-grid"><figure class="shot"><strong>TODO</strong><p>عدّ التخزين المؤقت</p><figcaption class="fine">TODO: ستُضاف لقطة من crmalmita.com.</figcaption></figure><figure class="shot"><strong>TODO</strong><p>نطاق الترخيص</p><figcaption class="fine">TODO: ستُضاف لقطة من crmalmita.com.</figcaption></figure><figure class="shot"><strong>TODO</strong><p>مسودة الإقرار</p><figcaption class="fine">TODO: ستُضاف لقطة من crmalmita.com.</figcaption></figure></div>
-      <p><a class="btn" href="https://crmalmita.com" rel="noopener noreferrer">عرض على crmalmita.com</a></p>
+      <p><a class="btn" href="https://crmalmita.com" rel="noopener noreferrer">اطلب عرضًا تجريبيًا</a></p>
     </article>
     <aside class="aside"><h2>في هذه الصفحة</h2><ol><li><a href="#core">النواة</a></li><li><a href="#later">مرحلة لاحقة</a></li><li><a href="#excel">مقارنة</a></li><li><a href="#shots">الشاشات</a></li></ol>
       <a class="btn" href="https://crmalmita.com">crmalmita.com</a></aside>
-    </div><section class="cta"><div class="wrap"><h2>لنحدّد النطاق معًا</h2><p>التقييم الأوّلي مجاني. لا نعد بمدة للرد.</p><div class="actions"><a class="btn btn-light" href="../assessment/">تقييم أوّلي</a><a class="btn btn-on-dark" href="../contact/">اتصال</a></div></div></section>
+    </div><section class="cta"><div class="wrap"><h2>لنحدّد النطاق معًا</h2><p>التقييم الأوّلي مجاني. لا نعد بمدة للرد.</p><div class="actions"><a class="btn btn-light" href="../assessment/">اطلب عرضًا</a><a class="btn btn-on-dark" href="../contact/">اتصال</a></div></div></section>
 </main>
 <footer class="site-footer">
   <div class="wrap footer-grid">
@@ -196,6 +210,10 @@
   </div>
   <div class="wrap legal"><p>© <span data-year>2026</span> ألمیتا دانیشمانلك. مالك العلامة مرسل ألكان.</p><p>تُرك البريد والهاتف والعنوان التفصيلي فارغًا عمدًا.</p></div>
 </footer>
+<div class="sticky-cta">
+  <a class="btn" href="../assessment/">اطلب عرضًا</a>
+  <a class="btn btn-line" href="../contact/">تحدث مع مختص</a>
+</div>
 <a class="wa wa--todo" data-whatsapp href="../contact/" title="TODO: رقم واتساب غير مضبوط. يُضاف في WHATSAPP_E164 داخل assets/js/site.js." aria-label="TODO: رقم واتساب غير مضبوط. يُضاف في WHATSAPP_E164 داخل assets/js/site.js." data-ready-label="راسلنا عبر واتساب"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#fff" d="M5 6.5A3.5 3.5 0 0 1 8.5 3h7A3.5 3.5 0 0 1 19 6.5v6a3.5 3.5 0 0 1-3.5 3.5H10l-3.2 2.4c-.55.42-1.3-.02-1.3-.7V16A3.5 3.5 0 0 1 5 12.5v-6z"/></svg></a>
 <script src="../../assets/js/site.js" defer></script>
 </body>

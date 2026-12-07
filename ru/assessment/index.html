@@ -141,52 +141,84 @@
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="burger" aria-hidden="true"></span><span class="sr-only">Меню</span></button>
     <nav id="site-nav" class="nav" aria-label="Основное меню">
-      <a href="../specifications/">Спецификации</a><a href="../consultancy/">Консалтинг</a><a href="../implementation/">Внедрение</a><a href="../erp/">ERP</a><a href="../sectors/">Отрасли</a><a href="../guides/">Справочник</a><a class="btn" href="./" aria-current="page">Предварительная оценка</a>
+      <a href="../specifications/">Спецификации</a><a href="../consultancy/">Консалтинг</a><a href="../implementation/">Внедрение</a><a href="../erp/">ERP</a><a href="../sectors/">Отрасли</a><a href="../guides/">Справочник</a><a class="btn" href="./" aria-current="page">Запросить предложение</a>
       <div class="lang" role="group" aria-label="Язык"><a href="../../on-degerlendirme/" hreflang="tr" lang="tr">TR</a><a href="../../en/assessment/" hreflang="en" lang="en">EN</a><a href="../../ar/assessment/" hreflang="ar" lang="ar">AR</a><a href="./" hreflang="ru" lang="ru" aria-current="true">RU</a></div>
     </nav>
   </div>
 </header>
 <main id="icerik">
-<header class="page-hero"><div class="wrap"><nav class="crumbs" aria-label="Навигация"><ol><li><a href="../">Главная</a></li><li aria-current="page">Оценка</li></ol></nav>
-      <p class="kicker">TODO</p><h1>Бесплатная предварительная оценка</h1>
-      <p class="lede">Тип площадки, размер, какие документы есть, и задача. Срок ответа не обещаем.</p></div></header>
+<header class="page-hero">
+      <div class="page-hero-bg"><picture><source type="image/avif" srcset="../../assets/img/photos/city-640.avif 640w, ../../assets/img/photos/city-1280.avif 1280w, ../../assets/img/photos/city-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="../../assets/img/photos/city-640.webp 640w, ../../assets/img/photos/city-1280.webp 1280w, ../../assets/img/photos/city-1920.webp 1920w" sizes="100vw"><img src="../../assets/img/photos/city-1280.webp" alt="Городской силуэт с деревьями" width="1280" height="720" decoding="async" fetchpriority="high"></picture></div>
+      <div class="wrap page-hero-inner"><nav class="crumbs" aria-label="Навигация"><ol><li><a href="../">Главная</a></li><li aria-current="page">Оценка</li></ol></nav>
+        <p class="kicker">TODO</p>
+        <h1>Бесплатная предварительная оценка</h1>
+        <p class="lede">Тип площадки, размер, какие документы есть, и задача. Срок ответа не обещаем.</p>
+      </div>
+    </header>
     <div class="wrap contact-grid"><div class="panel"><!-- TODO(owner): Confirm the wording of the free preliminary assessment and these fields before publication. Do not add a response-time promise. -->
         <p class="todo" data-contact-todo tabindex="-1"><strong>TODO.</strong> Форма не привязана к ящику. CONTACT_EMAIL или FORMSPREE_ID — в assets/js/site.js. Владелец подтвердит формулировку бесплатной оценки. Срок ответа не указан.</p>
-        <form data-contact-form action="#" method="post">
+        <form data-contact-form data-steps action="#" method="post">
           <input type="hidden" name="_subject" value="Almita — on degerlendirme">
           <p class="hp"><label>Website</label><input name="_gotcha" tabindex="-1" autocomplete="off"></p>
-          <div class="form-grid">
-            <div><label for="ad">Имя</label><input id="ad" name="ad" autocomplete="name" required></div>
-            <div><label for="eposta">Эл. почта</label><input id="eposta" name="eposta" type="email" autocomplete="email" required></div>
-            <div class="full"><label for="tesis">Тип площадки</label>
-              <select id="tesis" name="tesis" required>
-                <option value="">Выберите</option>
-                <option>Предприятие</option>
-                <option>OSB</option>
-                <option>Муниципалитет</option>
-                <option>Комплекс</option>
-                <option>Больница</option>
-                <option>Отель</option>
-                <option>Школа или университет</option>
-                <option>Стройка</option>
-                <option>ТЦ или офис</option>
-              </select></div>
-            <div class="full"><label for="sayi">Численность или число жилищ</label><input id="sayi" name="sayi" inputmode="numeric"></div>
-            <div class="full"><label for="belge">Какие документы уже есть</label>
-              <textarea id="belge" name="belge" placeholder="План отходов, сертификат, прошлые декларации, нет, не знаю"></textarea></div>
-            <fieldset class="full"><legend>Задача</legend>
-              <div class="choice">
-                <label><input type="checkbox" name="ihtiyac" value="sartname"> Спецификация</label>
-                <label><input type="checkbox" name="ihtiyac" value="danismanlik"> Консалтинг</label>
-                <label><input type="checkbox" name="ihtiyac" value="uygulama"> Внедрение</label>
-                <label><input type="checkbox" name="ihtiyac" value="yazilim"> Программа</label>
-              </div></fieldset>
+          <div class="progress" aria-hidden="true"><span data-progress></span></div>
+          <p class="step-label" data-step-label></p>
+          <fieldset data-step="1">
+            <legend>1. Организация</legend>
+            <div class="form-grid">
+              <div class="full"><label for="kurum">Компания</label><input id="kurum" name="kurum" autocomplete="organization" required></div>
+              <div class="full"><label for="sektor">Отрасль</label>
+                <select id="sektor" name="sektor" required>
+                  <option value="">Выберите</option>
+                  <option>Промышленность</option>
+                  <option>Муниципалитет</option>
+                  <option>Отель или больница</option>
+                  <option>Комплекс, ТЦ или офис</option>
+                  <option>Стройка или школа</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset data-step="2" hidden>
+            <legend>2. Объём</legend>
+            <div class="form-grid">
+              <div><label for="tesis-sayi">Число площадок</label><input id="tesis-sayi" name="tesis_sayisi" inputmode="numeric" required></div>
+              <div><label for="sayi">Численность или жилища</label><input id="sayi" name="sayi" inputmode="numeric"></div>
+              <fieldset class="full"><legend>Задача</legend>
+                <div class="choice">
+                  <label><input type="checkbox" name="ihtiyac" value="sartname"> Спецификация</label>
+                  <label><input type="checkbox" name="ihtiyac" value="danismanlik"> Консалтинг</label>
+                  <label><input type="checkbox" name="ihtiyac" value="uygulama"> Внедрение</label>
+                  <label><input type="checkbox" name="ihtiyac" value="yazilim"> Программа</label>
+                </div>
+              </fieldset>
+              <div class="full"><label for="belge">Документы на руках</label><textarea id="belge" name="belge"></textarea></div>
+            </div>
+          </fieldset>
+          <fieldset data-step="3" hidden>
+            <legend>3. Срок и контакт</legend>
+            <div class="form-grid">
+              <div class="full"><label for="zaman">Когда</label>
+                <select id="zaman" name="zaman" required>
+                  <option value="">Выберите</option>
+                  <option>Этот квартал</option>
+                  <option>Этот год</option>
+                  <option>Дата тендера известна</option>
+                  <option>Даты ещё нет</option>
+                </select>
+              </div>
+              <div><label for="ad">Имя</label><input id="ad" name="ad" autocomplete="name" required></div>
+              <div><label for="eposta">Эл. почта</label><input id="eposta" name="eposta" type="email" autocomplete="email" required></div>
+            </div>
+          </fieldset>
+          <div class="step-nav">
+            <button class="btn btn-line" type="button" data-back>Назад</button>
+            <button class="btn" type="button" data-next>Далее</button>
+            <button class="btn" type="submit" data-send hidden>Отправить</button>
           </div>
           <p class="fine">Бесплатно. Срок ответа не указан.</p>
-          <button class="btn" type="submit">Отправить</button>
           <p class="form-status" data-form-status role="status" data-todo="Форма ещё не привязана к почте или Formspree. Заполните TODO в assets/js/site.js."></p>
         </form>
-        <noscript><p class="todo">TODO: форме нужен JavaScript. Адрес почты тоже ещё не опубликован.</p></noscript></div>
+                <noscript><p class="todo">TODO: форме нужен JavaScript. Адрес почты тоже ещё не опубликован.</p></noscript></div>
       <aside class="placeholder-card"><h2>WhatsApp</h2><p>TODO</p>
       <p class="fine">TODO: номер WhatsApp не задан. Укажите WHATSAPP_E164 в assets/js/site.js.</p>
       <p class="fine">В первой записке достаточно типа площадки и задачи.</p></aside>
@@ -208,6 +240,10 @@
   </div>
   <div class="wrap legal"><p>© <span data-year>2026</span> Almita Danışmanlık. Владелец марки — Мурсел Алкан.</p><p>Почта, телефон и улица намеренно не заполнены.</p></div>
 </footer>
+<div class="sticky-cta">
+  <a class="btn" href="./">Запросить предложение</a>
+  <a class="btn btn-line" href="../contact/">Поговорить со специалистом</a>
+</div>
 <a class="wa wa--todo" data-whatsapp href="../contact/" title="TODO: номер WhatsApp не задан. Укажите WHATSAPP_E164 в assets/js/site.js." aria-label="TODO: номер WhatsApp не задан. Укажите WHATSAPP_E164 в assets/js/site.js." data-ready-label="Написать в WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#fff" d="M5 6.5A3.5 3.5 0 0 1 8.5 3h7A3.5 3.5 0 0 1 19 6.5v6a3.5 3.5 0 0 1-3.5 3.5H10l-3.2 2.4c-.55.42-1.3-.02-1.3-.7V16A3.5 3.5 0 0 1 5 12.5v-6z"/></svg></a>
 <script src="../../assets/js/site.js" defer></script>
 </body>

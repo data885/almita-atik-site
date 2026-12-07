@@ -152,17 +152,30 @@
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="burger" aria-hidden="true"></span><span class="sr-only">Меню</span></button>
     <nav id="site-nav" class="nav" aria-label="Основное меню">
-      <a href="../specifications/">Спецификации</a><a href="../consultancy/">Консалтинг</a><a href="../implementation/">Внедрение</a><a href="./" aria-current="page">ERP</a><a href="../sectors/">Отрасли</a><a href="../guides/">Справочник</a><a class="btn" href="../assessment/">Предварительная оценка</a>
+      <a href="../specifications/">Спецификации</a><a href="../consultancy/">Консалтинг</a><a href="../implementation/">Внедрение</a><a href="./" aria-current="page">ERP</a><a href="../sectors/">Отрасли</a><a href="../guides/">Справочник</a><a class="btn" href="../assessment/">Запросить предложение</a>
       <div class="lang" role="group" aria-label="Язык"><a href="../../erp/" hreflang="tr" lang="tr">TR</a><a href="../../en/erp/" hreflang="en" lang="en">EN</a><a href="../../ar/erp/" hreflang="ar" lang="ar">AR</a><a href="./" hreflang="ru" lang="ru" aria-current="true">RU</a></div>
     </nav>
   </div>
 </header>
 <main id="icerik">
-<header class="page-hero"><div class="wrap"><nav class="crumbs" aria-label="Навигация"><ol><li><a href="../">Главная</a></li><li aria-current="page">Модуль ERP</li></ol></nav>
-      <p class="kicker">crmalmita.com</p><h1>Модуль отходов Almita ERP</h1>
-      <p class="lede">Записи, черновик декларации, срок хранения, объём лицензии и маршруты — в одном модуле. Продукт на crmalmita.com. Ниже — по экспертной спецификации ноября 2026.</p></div></header>
+<header class="page-hero">
+      <div class="page-hero-bg"><picture><source type="image/avif" srcset="../../assets/img/photos/plant-640.avif 640w, ../../assets/img/photos/plant-1280.avif 1280w, ../../assets/img/photos/plant-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="../../assets/img/photos/plant-640.webp 640w, ../../assets/img/photos/plant-1280.webp 1280w, ../../assets/img/photos/plant-1920.webp 1920w" sizes="100vw"><img src="../../assets/img/photos/plant-1280.webp" alt="Инженер на производственной линии" width="1280" height="720" decoding="async" fetchpriority="high"></picture></div>
+      <div class="wrap page-hero-inner"><nav class="crumbs" aria-label="Навигация"><ol><li><a href="../">Главная</a></li><li aria-current="page">Модуль ERP</li></ol></nav>
+        <p class="kicker">crmalmita.com</p>
+        <h1>Модуль отходов Almita ERP</h1>
+        <p class="lede">Записи, черновик декларации, срок хранения, объём лицензии и маршруты — в одном модуле. Продукт на crmalmita.com. Ниже — по экспертной спецификации ноября 2026.</p>
+      </div>
+    </header>
     <div class="wrap layout"><article class="prose">
       <p>Модуль не заменяет спецификацию и работу на площадке. Они идут в документе и на земле. Модуль держит меру в одном месте.</p>
+      <div class="dash" aria-label="Пример интерфейса, не данные реальной площадки">
+        <p class="dash-kicker">Пример интерфейса · не данные реальной площадки</p>
+        <div class="dash-grid">
+          <article><p>Временное хранение</p><strong>42 дн.</strong><p>Опасная партия · FIFO</p><div class="meter" role="presentation"><span style="width:72%"></span></div></article>
+          <article><p>Объём лицензии</p><strong>Совпало</strong><p>Пример кода · пример операции</p><p class="dash-ok">В объёме</p></article>
+          <article><p>Статус декларации</p><strong>Черновик</strong><p>Прошлый год · ещё не подано</p></article>
+        </div>
+      </div>
       <h2 id="core">Ядро</h2>
       <ul><li><span class="tag">Ядро</span>Обратный отсчёт хранения: 180 дней для опасных, год для неопасных; старая партия видна первой.</li><li><span class="tag">Ядро</span>Объём лицензии: если в лицензии получателя нет кода и операции, отгрузка помечается.</li><li><span class="tag">Ядро</span>Номер UATF и сверка CSV из MoTAT. Сам в официальную систему модуль не пишет.</li><li><span class="tag">Ядро</span>Черновик декларации и календарь обязанностей.</li><li><span class="tag">Ядро</span>Учёт контейнеров, QR и ручной уровень заполнения; базовый план сбора и маршрут.</li></ul>
       <h2 id="later">Следующая фаза</h2>
@@ -172,13 +185,14 @@
       <div class="table-wrap"><table><caption>Сравнение качественное. Измеренного процента нет.</caption>
         <thead><tr><th>Тема</th><th>Excel</th><th>Almita ERP</th></tr></thead>
         <tbody><tr><th scope='row'>Запись</th><td>Разъезжается по файлам и таблицам.</td><td>Один поток и одна партия.</td></tr><tr><th scope='row'>Срок</th><td>Считают вручную и пропускают.</td><td>Отсчёт от даты поступления.</td></tr><tr><th scope='row'>Лицензия</th><td>Остаётся в приложении к договору.</td><td>Сверяет код и операцию с объёмом.</td></tr><tr><th scope='row'>UATF</th><td>Сверяют письмами.</td><td>Сверка CSV и список расхождений.</td></tr><tr><th scope='row'>Отчёт</th><td>Каждый период собирают заново.</td><td>Выгрузка из той же записи.</td></tr></tbody></table></div>
-      <h2 id="shots">Экраны</h2>
+      <h2 id="shots">Экраны продукта</h2>
+      <p class="fine">TODO: скриншоты продукта с crmalmita.com будут добавлены. Панель выше — пример.</p>
       <div class="shot-grid"><figure class="shot"><strong>TODO</strong><p>Отсчёт временного хранения</p><figcaption class="fine">TODO: скриншот crmalmita.com будет добавлен.</figcaption></figure><figure class="shot"><strong>TODO</strong><p>Объём лицензии</p><figcaption class="fine">TODO: скриншот crmalmita.com будет добавлен.</figcaption></figure><figure class="shot"><strong>TODO</strong><p>Черновик декларации</p><figcaption class="fine">TODO: скриншот crmalmita.com будет добавлен.</figcaption></figure></div>
-      <p><a class="btn" href="https://crmalmita.com" rel="noopener noreferrer">Демо на crmalmita.com</a></p>
+      <p><a class="btn" href="https://crmalmita.com" rel="noopener noreferrer">Запросить демо</a></p>
     </article>
     <aside class="aside"><h2>На странице</h2><ol><li><a href="#core">Ядро</a></li><li><a href="#later">Следующая фаза</a></li><li><a href="#excel">Сравнение</a></li><li><a href="#shots">Экраны</a></li></ol>
       <a class="btn" href="https://crmalmita.com">crmalmita.com</a></aside>
-    </div><section class="cta"><div class="wrap"><h2>Разберём объём вместе</h2><p>Предварительная оценка бесплатна. Срок ответа мы не обещаем.</p><div class="actions"><a class="btn btn-light" href="../assessment/">Предварительная оценка</a><a class="btn btn-on-dark" href="../contact/">Контакты</a></div></div></section>
+    </div><section class="cta"><div class="wrap"><h2>Разберём объём вместе</h2><p>Предварительная оценка бесплатна. Срок ответа мы не обещаем.</p><div class="actions"><a class="btn btn-light" href="../assessment/">Запросить предложение</a><a class="btn btn-on-dark" href="../contact/">Контакты</a></div></div></section>
 </main>
 <footer class="site-footer">
   <div class="wrap footer-grid">
@@ -196,6 +210,10 @@
   </div>
   <div class="wrap legal"><p>© <span data-year>2026</span> Almita Danışmanlık. Владелец марки — Мурсел Алкан.</p><p>Почта, телефон и улица намеренно не заполнены.</p></div>
 </footer>
+<div class="sticky-cta">
+  <a class="btn" href="../assessment/">Запросить предложение</a>
+  <a class="btn btn-line" href="../contact/">Поговорить со специалистом</a>
+</div>
 <a class="wa wa--todo" data-whatsapp href="../contact/" title="TODO: номер WhatsApp не задан. Укажите WHATSAPP_E164 в assets/js/site.js." aria-label="TODO: номер WhatsApp не задан. Укажите WHATSAPP_E164 в assets/js/site.js." data-ready-label="Написать в WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#fff" d="M5 6.5A3.5 3.5 0 0 1 8.5 3h7A3.5 3.5 0 0 1 19 6.5v6a3.5 3.5 0 0 1-3.5 3.5H10l-3.2 2.4c-.55.42-1.3-.02-1.3-.7V16A3.5 3.5 0 0 1 5 12.5v-6z"/></svg></a>
 <script src="../../assets/js/site.js" defer></script>
 </body>

@@ -423,41 +423,68 @@ def form_fields(lang, kind):
     if kind == "assess":
         return f"""<!-- TODO(owner): Confirm the wording of the free preliminary assessment and these fields before publication. Do not add a response-time promise. -->
         <p class="todo" data-contact-todo tabindex="-1"><strong>TODO.</strong> {esc(T("Form bir alıcıya bağlı değil. CONTACT_EMAIL veya FORMSPREE_ID, assets/js/site.js içindedir. Ücretsiz ön değerlendirme ifadesini sahibi onaylayacak. Yanıt süresi yazılmadı.", "The form is not connected to an inbox. CONTACT_EMAIL or FORMSPREE_ID is in assets/js/site.js. The owner will confirm the words “free preliminary assessment”. No response time is stated.", "النموذج غير مربوط بصندوق. CONTACT_EMAIL أو FORMSPREE_ID في assets/js/site.js. سيؤكد المالك عبارة التقييم المجاني. لم تُكتب مدة رد.", "Форма не привязана к ящику. CONTACT_EMAIL или FORMSPREE_ID — в assets/js/site.js. Владелец подтвердит формулировку бесплатной оценки. Срок ответа не указан.")[lang])}</p>
-        <form data-contact-form action="#" method="post">
+        <form data-contact-form data-steps action="#" method="post">
           <input type="hidden" name="_subject" value="Almita — on degerlendirme">
           <p class="hp"><label>Website</label><input name="_gotcha" tabindex="-1" autocomplete="off"></p>
-          <div class="form-grid">
-            <div><label for="ad">{esc(T("Ad soyad", "Name", "الاسم", "Имя")[lang])}</label><input id="ad" name="ad" autocomplete="name" required></div>
-            <div><label for="eposta">{esc(T("E-posta", "Email", "البريد", "Эл. почта")[lang])}</label><input id="eposta" name="eposta" type="email" autocomplete="email" required></div>
-            <div class="full"><label for="tesis">{esc(T("Tesis türü", "Type of site", "نوع المنشأة", "Тип площадки")[lang])}</label>
-              <select id="tesis" name="tesis" required>
-                <option value="">{esc(T("Seçin", "Choose", "اختَر", "Выберите")[lang])}</option>
-                <option>{esc(T("İşletme", "Business", "منشأة", "Предприятие")[lang])}</option>
-                <option>OSB</option>
-                <option>{esc(T("Belediye", "Municipality", "بلدية", "Муниципалитет")[lang])}</option>
-                <option>{esc(T("Site yönetimi", "Estate", "مجمّع", "Комплекс")[lang])}</option>
-                <option>{esc(T("Hastane", "Hospital", "مستشفى", "Больница")[lang])}</option>
-                <option>{esc(T("Otel", "Hotel", "فندق", "Отель")[lang])}</option>
-                <option>{esc(T("Okul veya üniversite", "School or university", "مدرسة أو جامعة", "Школа или университет")[lang])}</option>
-                <option>{esc(T("Şantiye", "Construction site", "موقع بناء", "Стройка")[lang])}</option>
-                <option>{esc(T("AVM veya ofis", "Mall or office", "مركز أو مكتب", "ТЦ или офис")[lang])}</option>
-              </select></div>
-            <div class="full"><label for="sayi">{esc(T("Çalışan veya konut sayısı", "Headcount or number of dwellings", "عدد العاملين أو المساكن", "Численность или число жилищ")[lang])}</label><input id="sayi" name="sayi" inputmode="numeric"></div>
-            <div class="full"><label for="belge">{esc(T("Mevcut belgeler", "Documents you already have", "الوثائق الموجودة", "Какие документы уже есть")[lang])}</label>
-              <textarea id="belge" name="belge" placeholder="{esc(T("Atık planı, sıfır atık belgesi, geçmiş beyan, yok, bilmiyorum", "Waste plan, zero-waste certificate, past declarations, none, unknown", "خطة نفايات، شهادة صفر نفايات، إقرارات سابقة، لا شيء، لا أعلم", "План отходов, сертификат, прошлые декларации, нет, не знаю")[lang])}"></textarea></div>
-            <fieldset class="full"><legend>{esc(T("İhtiyaç", "Need", "الحاجة", "Задача")[lang])}</legend>
-              <div class="choice">
-                <label><input type="checkbox" name="ihtiyac" value="sartname"> {esc(T("Şartname", "Specification", "مواصفة", "Спецификация")[lang])}</label>
-                <label><input type="checkbox" name="ihtiyac" value="danismanlik"> {esc(T("Danışmanlık", "Consultancy", "استشارة", "Консалтинг")[lang])}</label>
-                <label><input type="checkbox" name="ihtiyac" value="uygulama"> {esc(T("Uygulama", "Delivery", "تنفيذ", "Внедрение")[lang])}</label>
-                <label><input type="checkbox" name="ihtiyac" value="yazilim"> {esc(T("Yazılım", "Software", "برنامج", "Программа")[lang])}</label>
-              </div></fieldset>
+          <div class="progress" aria-hidden="true"><span data-progress></span></div>
+          <p class="step-label" data-step-label></p>
+          <fieldset data-step="1">
+            <legend>{esc(T("1. Kurum", "1. Organisation", "1. الجهة", "1. Организация")[lang])}</legend>
+            <div class="form-grid">
+              <div class="full"><label for="kurum">{esc(T("Şirket veya kurum", "Company", "الشركة أو الجهة", "Компания")[lang])}</label><input id="kurum" name="kurum" autocomplete="organization" required></div>
+              <div class="full"><label for="sektor">{esc(T("Sektör", "Sector", "القطاع", "Отрасль")[lang])}</label>
+                <select id="sektor" name="sektor" required>
+                  <option value="">{esc(T("Seçin", "Choose", "اختَر", "Выберите")[lang])}</option>
+                  <option>{esc(T("Sanayi / OSB", "Industry / OSB", "صناعة", "Промышленность")[lang])}</option>
+                  <option>{esc(T("Belediye", "Municipality", "بلدية", "Муниципалитет")[lang])}</option>
+                  <option>{esc(T("Otel veya hastane", "Hotel or hospital", "فندق أو مستشفى", "Отель или больница")[lang])}</option>
+                  <option>{esc(T("Site, AVM veya ofis", "Estate, mall or office", "مجمّع أو مركز أو مكتب", "Комплекс, ТЦ или офис")[lang])}</option>
+                  <option>{esc(T("Şantiye veya okul", "Construction or school", "موقع أو مدرسة", "Стройка или школа")[lang])}</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset data-step="2" hidden>
+            <legend>{esc(T("2. Kapsam", "2. Scope", "2. النطاق", "2. Объём")[lang])}</legend>
+            <div class="form-grid">
+              <div><label for="tesis-sayi">{esc(T("Tesis sayısı", "Number of sites", "عدد المنشآت", "Число площадок")[lang])}</label><input id="tesis-sayi" name="tesis_sayisi" inputmode="numeric" required></div>
+              <div><label for="sayi">{esc(T("Çalışan veya konut", "Headcount or dwellings", "العاملون أو المساكن", "Численность или жилища")[lang])}</label><input id="sayi" name="sayi" inputmode="numeric"></div>
+              <fieldset class="full"><legend>{esc(T("İhtiyaç", "Need", "الحاجة", "Задача")[lang])}</legend>
+                <div class="choice">
+                  <label><input type="checkbox" name="ihtiyac" value="sartname"> {esc(T("Şartname", "Specification", "مواصفة", "Спецификация")[lang])}</label>
+                  <label><input type="checkbox" name="ihtiyac" value="danismanlik"> {esc(T("Danışmanlık", "Consultancy", "استشارة", "Консалтинг")[lang])}</label>
+                  <label><input type="checkbox" name="ihtiyac" value="uygulama"> {esc(T("Uygulama", "Delivery", "تنفيذ", "Внедрение")[lang])}</label>
+                  <label><input type="checkbox" name="ihtiyac" value="yazilim"> {esc(T("Yazılım", "Software", "برنامج", "Программа")[lang])}</label>
+                </div>
+              </fieldset>
+              <div class="full"><label for="belge">{esc(T("Mevcut belgeler", "Documents on hand", "الوثائق الموجودة", "Документы на руках")[lang])}</label><textarea id="belge" name="belge"></textarea></div>
+            </div>
+          </fieldset>
+          <fieldset data-step="3" hidden>
+            <legend>{esc(T("3. Zaman ve iletişim", "3. Timing and contact", "3. الوقت والاتصال", "3. Срок и контакт")[lang])}</legend>
+            <div class="form-grid">
+              <div class="full"><label for="zaman">{esc(T("Ne zaman", "When", "متى", "Когда")[lang])}</label>
+                <select id="zaman" name="zaman" required>
+                  <option value="">{esc(T("Seçin", "Choose", "اختَر", "Выберите")[lang])}</option>
+                  <option>{esc(T("Bu çeyrek", "This quarter", "هذا الربع", "Этот квартал")[lang])}</option>
+                  <option>{esc(T("Bu yıl", "This year", "هذا العام", "Этот год")[lang])}</option>
+                  <option>{esc(T("İhale tarihi belli", "Tender date is set", "موعد المناقصة محدد", "Дата тендера известна")[lang])}</option>
+                  <option>{esc(T("Henüz tarih yok", "No date yet", "لا تاريخ بعد", "Даты ещё нет")[lang])}</option>
+                </select>
+              </div>
+              <div><label for="ad">{esc(T("Ad soyad", "Name", "الاسم", "Имя")[lang])}</label><input id="ad" name="ad" autocomplete="name" required></div>
+              <div><label for="eposta">{esc(T("E-posta", "Email", "البريد", "Эл. почта")[lang])}</label><input id="eposta" name="eposta" type="email" autocomplete="email" required></div>
+            </div>
+          </fieldset>
+          <div class="step-nav">
+            <button class="btn btn-line" type="button" data-back>{esc(T("Geri", "Back", "رجوع", "Назад")[lang])}</button>
+            <button class="btn" type="button" data-next>{esc(T("İleri", "Next", "التالي", "Далее")[lang])}</button>
+            <button class="btn" type="submit" data-send hidden>{esc(UI["send"][lang])}</button>
           </div>
           <p class="fine">{esc(T("Ücretsizdir. Bir yanıt süresi yazılmamıştır.", "It is free. No response time is stated.", "مجاني. لم تُكتب مدة رد.", "Бесплатно. Срок ответа не указан.")[lang])}</p>
-          <button class="btn" type="submit">{esc(UI["send"][lang])}</button>
           <p class="form-status" data-form-status role="status" data-todo="{esc(UI["form_todo"][lang])}"></p>
         </form>
-        <noscript><p class="todo">{esc(UI["noscript"][lang])}</p></noscript>"""
+                <noscript><p class="todo">{esc(UI["noscript"][lang])}</p></noscript>"""
     return f"""<p class="todo" data-contact-todo tabindex="-1"><strong>TODO.</strong> {esc(T("İletişim formu alıcıya bağlı değil. E-posta, telefon ve adres yer tutucudur.", "The contact form is not connected. Email, phone and address are placeholders.", "نموذج الاتصال غير مربوط. البريد والهاتف والعنوان عناصر نائبة.", "Форма контакта не привязана. Почта, телефон и адрес — заполнители.")[lang])}</p>
         <form data-contact-form action="#" method="post">
           <input type="hidden" name="_subject" value="Almita — iletisim">
