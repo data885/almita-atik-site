@@ -59,7 +59,7 @@ def home():
         (T("Lisansın yerini tutmayız", "We do not stand in for a licence", "لا نحلّ محل الترخيص", "Мы не подменяем лицензию"),
          T("Toplama, taşıma ve geri kazanım, lisansı olan firmalarla yürür. Biz kapsamı, düzeni ve koordinasyonu kurarız.", "Collection, transport and recovery run through licensed firms. We set the scope, the layout and the coordination.", "الجمع والنقل والاسترجاع تجري عبر شركات مرخّصة. نحن نضع النطاق والترتيب والتنسيق.", "Сбор, перевозка и переработка идут через лицензированные фирмы. Мы задаём объём, схему и координацию.")),
         (T("Kayıt ayrı bir araçtır", "The record is a separate tool", "السجل أداة مستقلة", "Учёт — отдельный инструмент"),
-         T("Almita ERP modülü danışmanlığın veya resmî beyanın yerine geçmez. Aynı terimi dijitalde tutar.", "The Almita ERP module does not replace the consultancy or the official filing. It keeps the same terms in one record.", "وحدة ERP لا تغني عن الاستشارة ولا عن الإقرار الرسمي. تُبقي المصطلح نفسه في سجل واحد.", "Модуль ERP не заменяет консультацию и официальную подачу. Он держит те же термины в одной записи.")),
+         T("Kayıtlar tek yerde durur ve şartnamedeki terimlerle aynı dili konuşur.", "Records stay in one place and use the same terms as the specification.", "تبقى السجلات في مكان واحد وتتكلم لغة المواصفة نفسها.", "Записи лежат в одном месте и говорят на языке спецификации.")),
     ]
 
     def body(lang, current, page):
@@ -112,12 +112,10 @@ def home():
             )
         return f"""
     <section class="hero-photo">
-      {picture(current, "bales", T("Geri kazanım tesisinde balyalanmış karton", "Baled cardboard at a recovery facility", "كرتون مكبوس في منشأة استرجاع", "Кипы картона на установке переработки")[lang], eager=True)}
+      <div class="hero-bg">{picture(current, "bales", T("Geri kazanım tesisinde balyalanmış karton", "Baled cardboard at a recovery facility", "كرتون مكبوس في منشأة استرجاع", "Кипы картона на установке переработки")[lang], eager=True)}</div>
       <div class="wrap hero-photo-copy">
-      <p class="kicker">Almita Danışmanlık · İstanbul</p>
       <h1>{esc(h1[lang])}</h1>
       <p class="position">{esc(position[lang])}</p>
-      <p class="lede">{esc(lede[lang])}</p>
       <ul class="value-row">
         <li>{esc(T("Uyum", "Compliance", "امتثال", "Соответствие")[lang])}</li>
         <li>{esc(T("Riskin azalması", "Lower risk", "خفض المخاطر", "Ниже риск")[lang])}</li>
@@ -144,7 +142,7 @@ def home():
     </section>
     <section class="section" id="hat"><div class="wrap">
       <div class="section-head"><p class="section-kicker">01</p><h2>{esc(T("Dört iş, tek hat", "Four kinds of work, one line", "أربعة أعمال، خط واحد", "Четыре работы, одна линия")[lang])}</h2>
-      <p>{esc(T("Şartname danışmanlığa, danışmanlık sahaya, saha kayda bağlanır.", "The specification feeds the consultancy, the consultancy feeds the site, and the site feeds the record.", "المواصفة تغذي الاستشارة، والاستشارة تغذي الموقع، والموقع يغذي السجل.", "Спецификация питает консалтинг, консалтинг — площадку, площадка — учёт.")[lang])}</p></div>
+      <p>{esc(lede[lang])}</p></div>
       <ol class="rail">{''.join(rail)}</ol>
     </div></section>
     <section class="section section-alt" id="neden"><div class="wrap">
@@ -258,7 +256,7 @@ def spec():
       <p class="fine">{esc(T("Bu liste gerçek bir ihale dosyası değildir. Başlıkların sırasını gösterir.", "This list is not a real tender file. It shows the order of headings.", "هذه القائمة ليست ملف مناقصة حقيقيًا. تُظهر ترتيب العناوين.", "Это не реальное тендерное досье. Показан порядок разделов.")[lang])}</p>
       <ol class="toc">{items}</ol>
       <h2 id="erp">{esc(T("Kriter ölçülebilir olsun", "Make the criteria measurable", "لتكن المعايير قابلة للقياس", "Чтобы критерии измерялись")[lang])}</h2>
-      <p>{esc(T("Şartnamedeki performans ve raporlama kriterlerini, Almita ERP atık modülünün tuttuğu alanlarla aynı dilde yazarız: toplama sıklığı, eksik tur, karışım, teslim miktarı, beyan dönemi. Böylece sözleşme metni ile kayıt birbirini yalanlamaz. Modül resmî beyanın yerine geçmez; ölçüyü görünür kılar.", "We write the performance and reporting criteria in the same language as the fields in the Almita ERP waste module: collection frequency, missed rounds, contamination, handed-over quantity, declaration period. The contract and the record then describe the same thing. The module does not replace the official filing; it makes the measure visible.", "نكتب معايير الأداء والتقارير بلغة الحقول نفسها في وحدة نفايات ERP: وتيرة الجمع والجولات الناقصة والخلط وكمية التسليم وفترة الإقرار. عندها يصف العقد والسجل الشيء نفسه. الوحدة لا تحلّ محل الإقرار الرسمي؛ تُظهر المقياس.", "Критерии исполнения и отчётности пишем на языке полей модуля отходов ERP: частота сбора, пропущенные рейсы, смешение, сданное количество, период декларации. Договор и запись тогда говорят об одном. Модуль не заменяет официальную подачу; он делает меру видимой.")[lang])}</p>
+      <p>{esc(T("Şartnamedeki performans ve raporlama kriterlerini, Almita ERP atık modülünün tuttuğu alanlarla aynı dilde yazarız: toplama sıklığı, eksik tur, karışım, teslim miktarı, beyan dönemi. Böylece sözleşme metni ile kayıt aynı ölçüyü gösterir. Beyanı tesis, Bakanlık ekranına kendi hesabından girer.", "We write the performance and reporting criteria in the same language as the fields in the Almita ERP waste module: collection frequency, missed rounds, contamination, handed-over quantity, declaration period. The contract and the record then show the same measure. The facility files the declaration from its own account on the Ministry screen.", "نكتب معايير الأداء والتقارير بلغة الحقول نفسها في وحدة نفايات ERP: وتيرة الجمع والجولات الناقصة والخلط وكمية التسليم وفترة الإقرار. عندها يُظهر العقد والسجل المقياس نفسه. تدخل المنشأة الإقرار من حسابها في شاشة الوزارة.", "Критерии исполнения и отчётности пишем на языке полей модуля отходов ERP: частота сбора, пропущенные рейсы, смешение, сданное количество, период декларации. Договор и запись тогда показывают одну меру. Декларацию площадка вносит со своего счёта на экране министерства.")[lang])}</p>
       <div class="note"><p>{esc(T("İdari şartname, sözleşme taslağı ve hukuk incelemesi idarenin kendi biriminin işidir. Biz teknik şartnameyi hazırlarız. Bu sayfa hukuki mütalaa değildir.", "The administrative specification, the draft contract and the legal review belong to the authority’s own team. We prepare the technical specification. This page is not a legal opinion.", "المواصفة الإدارية ومسودة العقد والمراجعة القانونية من عمل فريق الجهة. نحن نُعد المواصفة الفنية. هذه الصفحة ليست رأيًا قانونيًا.", "Административная спецификация, проект договора и юридическая проверка — дело команды заказчика. Мы готовим техническую спецификацию. Эта страница не юридическое заключение.")[lang])}</p></div>
       <h2>{esc(T("İlgili", "Related", "ذات صلة", "Связанное")[lang])}</h2>
       <p><a href="{L(lang, current, "consult")}">{esc(T("Danışmanlık", "Consultancy", "الاستشارات", "Консалтинг")[lang])}</a> · <a href="{L(lang, current, "erp")}">ERP</a> · <a href="{L(lang, current, "guide_spec")}">{esc(T("Rehber yazı", "Guide", "مقال الدليل", "Статья")[lang])}</a></p>
@@ -366,29 +364,37 @@ def impl():
 def erp():
     h1 = T("Almita ERP Atık Yönetimi Modülü", "Almita ERP waste module", "وحدة النفايات في Almita ERP", "Модуль отходов Almita ERP")
     lede = T(
-        "Kayıt, beyan taslağı, depolama süresi, lisans kapsamı ve rota tek modülde durur. Ürün crmalmita.com adresindedir. Aşağısı Kasım 2026 uzman spesifikasyonuna dayanır.",
-        "Records, a declaration draft, storage time, licence scope and routes sit in one module. The product is at crmalmita.com. What follows is based on the November 2026 specialist specification.",
-        "السجلات ومسودة الإقرار ومدة التخزين ونطاق الترخيص والمسارات في وحدة واحدة. المنتج على crmalmita.com. ما يلي يستند إلى مواصفة تشرين الثاني/نوفمبر 2026.",
-        "Записи, черновик декларации, срок хранения, объём лицензии и маршруты — в одном модуле. Продукт на crmalmita.com. Ниже — по экспертной спецификации ноября 2026.",
+        "Depolama süresini, lisans kapsamını ve beyan taslağını tek ekranda görün. Demo crmalmita.com adresinden istenir.",
+        "See storage time, licence scope and the declaration draft on one screen. Request a demo at crmalmita.com.",
+        "شاهدوا مدة التخزين ونطاق الترخيص ومسودة الإقرار في شاشة واحدة. يُطلب العرض من crmalmita.com.",
+        "Срок хранения, объём лицензии и черновик декларации — на одном экране. Демо запрашивают на crmalmita.com.",
     )
     core = [
-        T("Geçici depolama geri sayımı: tehlikeli atıkta 180 gün, tehlikesizde bir yıl; eski parti önce görünür.", "Temporary-storage countdown: 180 days for hazardous waste, one year for non-hazardous; the oldest lot shows first.", "عدّ تنازلي للتخزين المؤقت: 180 يومًا للخطِر وسنة لغير الخطِر؛ تظهر الدفعة الأقدم أولًا.", "Обратный отсчёт хранения: 180 дней для опасных, год для неопасных; старая партия видна первой."),
-        T("Lisans kapsamı: alıcının lisansında kod ve işlem yoksa sevk uyarılır.", "Licence scope: if the receiver’s licence lacks the code and the operation, the shipment is flagged.", "نطاق الترخيص: إن خلا ترخيص المستلم من الرمز والعملية تُعلَّم الشحنة.", "Объём лицензии: если в лицензии получателя нет кода и операции, отгрузка помечается."),
-        T("UATF numarası ve MoTAT CSV mutabakatı. Modül resmî sisteme kendiliğinden yazmaz.", "A UATF number and MoTAT CSV reconciliation. The module does not write into the official system by itself.", "رقم UATF ومطابقة ملف CSV من MoTAT. لا تكتب الوحدة في النظام الرسمي وحدها.", "Номер UATF и сверка CSV из MoTAT. Сам в официальную систему модуль не пишет."),
-        T("Beyan taslağı ve yükümlülük takvimi.", "A declaration draft and an obligation calendar.", "مسودة إقرار وتقويم التزامات.", "Черновик декларации и календарь обязанностей."),
-        T("Konteyner kaydı, QR ve elle doluluk; temel toplama planı ve rota.", "Container records, QR and a manual fill level; a basic collection plan and route.", "سجل الحاويات وQR ونسبة الامتلاء اليدوية؛ خطة جمع ومسار أساسيان.", "Учёт контейнеров, QR и ручной уровень заполнения; базовый план сбора и маршрут."),
+        (T("Depolama süresi", "Storage clock", "مدة التخزين", "Срок хранения"),
+         T("Tehlikeli atıkta 180 gün, tehlikesizde bir yıl geri sayılır. En eski parti önce görünür.", "Hazardous waste counts down 180 days, non-hazardous waste one year. The oldest lot shows first.", "يُعدّ 180 يومًا للخطِر وسنة لغير الخطِر. تظهر الدفعة الأقدم أولًا.", "Опасные отходы — 180 дней, неопасные — год. Старая партия видна первой.")),
+        (T("Lisans kapsamı", "Licence scope", "نطاق الترخيص", "Объём лицензии"),
+         T("Alıcının lisansında kod veya işlem yoksa sevkiyat işaretlenir.", "A shipment is flagged when the receiver’s licence lacks the code or the operation.", "تُعلَّم الشحنة إن خلا ترخيص المستلم من الرمز أو العملية.", "Отгрузка помечается, если в лицензии получателя нет кода или операции.")),
+        (T("UATF ve MoTAT", "UATF and MoTAT", "UATF وMoTAT", "UATF и MoTAT"),
+         T("UATF numarası ile MoTAT dökümü yan yana gelir. Beyanı Bakanlık ekranına siz girersiniz.", "The UATF number sits beside the MoTAT export. You file the declaration on the Ministry screen.", "يأتي رقم UATF بجانب كشف MoTAT. أنتم تدخلون الإقرار في شاشة الوزارة.", "Номер UATF стоит рядом с выгрузкой MoTAT. Декларацию в экран министерства вносите вы.")),
+        (T("Beyan ve takvim", "Declaration and calendar", "الإقرار والتقويم", "Декларация и календарь"),
+         T("Yıllık beyan taslağı ve yükümlülük tarihleri aynı listede durur.", "The annual declaration draft and the obligation dates stay on one list.", "مسودة الإقرار السنوي وتواريخ الالتزام في قائمة واحدة.", "Черновик годовой декларации и даты обязанностей — в одном списке.")),
+        (T("Konteyner ve rota", "Containers and routes", "الحاويات والمسارات", "Контейнеры и маршруты"),
+         T("Kap kaydı, QR ve doluluk; toplama planı ve günlük rota.", "Bin records, a QR code and fill level; the collection plan and the day’s route.", "سجل الحاوية وQR ونسبة الامتلاء؛ خطة الجمع ومسار اليوم.", "Учёт бака, QR и заполнение; план сбора и маршрут дня.")),
     ]
     later = [
-        T("ESG raporu: GRI 306, ESRS E5 ve Scope 3 kategori 5 tabloları.", "ESG report: GRI 306, ESRS E5 and Scope 3 category 5 tables.", "تقرير ESG: جداول GRI 306 وESRS E5 والفئة 5 من النطاق 3.", "Отчёт ESG: таблицы GRI 306, ESRS E5 и Scope 3 категория 5."),
-        T("Sensörle doluluk, dinamik rota, kantar ve hakediş.", "Sensor fill-levels, dynamic routes, a weighbridge and progress payments.", "امتلاء بالمستشعر ومسار ديناميكي وقبّان ومستخلصات.", "Уровень с датчика, динамический маршрут, весы и акты."),
-        T("Sıfır atık aylık özeti, ambalaj ve GEKAP dökümü.", "A monthly zero-waste summary, packaging and a GEKAP breakdown.", "ملخص شهري لصفر نفايات وتغليف وتفصيل GEKAP.", "Месячная сводка «ноль отходов», упаковка и расшифровка GEKAP."),
+        (T("ESG tablosu", "ESG table", "جدول ESG", "Таблица ESG"),
+         T("GRI 306, ESRS E5 ve Scope 3 kategori 5 için atık kırılımı.", "Waste splits for GRI 306, ESRS E5 and Scope 3 category 5.", "تقسيم النفايات لـ GRI 306 وESRS E5 والفئة 5 من النطاق 3.", "Разрезы отходов для GRI 306, ESRS E5 и Scope 3 категории 5.")),
+        (T("Saha verisi", "Field data", "بيانات الميدان", "Полевые данные"),
+         T("Sensör doluluğu, dinamik rota, kantar ve hakediş.", "Sensor fill level, a dynamic route, the weighbridge and progress payments.", "امتلاء المستشعر والمسار الديناميكي والقبّان والمستخلص.", "Заполнение с датчика, динамический маршрут, весы и акты.")),
+        (T("Sıfır atık ve GEKAP", "Zero waste and GEKAP", "صفر نفايات وGEKAP", "Ноль отходов и GEKAP"),
+         T("Aylık sıfır atık özeti, ambalaj ve GEKAP dökümü.", "A monthly zero-waste summary, packaging and the GEKAP breakdown.", "ملخص شهري لصفر نفايات والتغليف وتفصيل GEKAP.", "Месячная сводка «ноль отходов», упаковка и расшифровка GEKAP.")),
     ]
     rows = [
         (T("Kayıt", "Record", "السجل", "Запись"), T("Dosya ve tablolara dağılır.", "Spread across files and sheets.", "يتوزع على ملفات وجداول.", "Разъезжается по файлам и таблицам."), T("Tek atık akışı ve parti.", "One waste stream and lot.", "تدفّق واحد ودفعة واحدة.", "Один поток и одна партия.")),
         (T("Süre", "Time", "المدة", "Срок"), T("Elle takip edilir, kaçar.", "Tracked by hand, and missed.", "تُتابع يدويًا وتفوت.", "Считают вручную и пропускают."), T("Giriş tarihinden geri sayım.", "A countdown from the entry date.", "عدّ من تاريخ الدخول.", "Отсчёт от даты поступления.")),
         (T("Lisans", "Licence", "الترخيص", "Лицензия"), T("Sözleşme ekinde kalır.", "Stays in a contract annex.", "يبقى في ملحق العقد.", "Остаётся в приложении к договору."), T("Kod ve işlem kapsamda mı diye bakar.", "Checks the code and the operation against the scope.", "يفحص الرمز والعملية في النطاق.", "Сверяет код и операцию с объёмом.")),
         (T("UATF", "UATF", "UATF", "UATF"), T("E-posta ile eşleştirilir.", "Matched by email.", "تُطابق بالبريد.", "Сверяют письмами."), T("CSV mutabakatı ve fark listesi.", "CSV reconciliation and a list of gaps.", "مطابقة CSV وقائمة الفروق.", "Сверка CSV и список расхождений.")),
-        (T("Rapor", "Report", "التقرير", "Отчёт"), T("Her dönem yeniden kurulur.", "Rebuilt every period.", "يُبنى من جديد كل فترة.", "Каждый период собирают заново."), T("Aynı kayıttan döküm.", "A extract from the same record.", "كشف من السجل نفسه.", "Выгрузка из той же записи.")),
+        (T("Rapor", "Report", "التقرير", "Отчёт"), T("Her dönem yeniden kurulur.", "Rebuilt every period.", "يُبنى من جديد كل فترة.", "Каждый период собирают заново."), T("Aynı kayıttan döküm.", "An extract from the same record.", "كشف من السجل نفسه.", "Выгрузка из той же записи.")),
     ]
 
     def body(lang, current, page):
@@ -407,7 +413,7 @@ def erp():
         )
         return f"""{hero(page, lang, current, "crmalmita.com", lede[lang])}
     <div class="wrap layout"><article class="prose">
-      <p>{esc(T("Modül, şartname ve saha işinin yerine geçmez. O işler belgede ve yerinde yürür. Modül, ölçüyü tek yerde tutar.", "The module does not replace the specification or the site work. Those happen in the document and on the ground. The module keeps the measure in one place.", "لا تغني الوحدة عن المواصفة ولا عن عمل الموقع. هذان يجريان في الوثيقة وعلى الأرض. الوحدة تُبقي المقياس في مكان واحد.", "Модуль не заменяет спецификацию и работу на площадке. Они идут в документе и на земле. Модуль держит меру в одном месте.")[lang])}</p>
+      <p>{esc(T("Depolama günü, lisans eşleşmesi ve beyan taslağı dağılmış tabloların yerine tek panelde durur.", "Storage days, the licence match and the declaration draft sit on one panel instead of scattered sheets.", "أيام التخزين ومطابقة الترخيص ومسودة الإقرار في لوحة واحدة بدل الجداول المبعثرة.", "Дни хранения, совпадение лицензии и черновик декларации — на одной панели вместо разрозненных таблиц.")[lang])}</p>
       <div class="dash" aria-label="{esc(T("Örnek arayüz, gerçek tesis verisi değildir", "Example interface, not live facility data", "واجهة مثال وليست بيانات منشأة حقيقية", "Пример интерфейса, не данные реальной площадки")[lang])}">
         <p class="dash-kicker">{esc(T("Örnek arayüz · gerçek tesis verisi değildir", "Example interface · not live facility data", "واجهة مثال · ليست بيانات منشأة حقيقية", "Пример интерфейса · не данные реальной площадки")[lang])}</p>
         <div class="dash-grid">
@@ -416,11 +422,11 @@ def erp():
           <article><p>{esc(T("Beyan durumu", "Declaration status", "حالة الإقرار", "Статус декларации")[lang])}</p><strong>{esc(T("Taslak", "Draft", "مسودة", "Черновик")[lang])}</strong><p>{esc(T("Önceki yıl · henüz girilmedi", "Previous year · not filed yet", "السنة السابقة · لم يُدخل بعد", "Прошлый год · ещё не подано")[lang])}</p></article>
         </div>
       </div>
-      <h2 id="core">{esc(T("Çekirdek", "Core", "النواة", "Ядро")[lang])}</h2>
-      <ul>{''.join(f'<li><span class="tag">{esc(T("Çekirdek", "Core", "نواة", "Ядро")[lang])}</span>{esc(item[lang])}</li>' for item in core)}</ul>
-      <h2 id="later">{esc(T("Sonraki faz", "A later phase", "مرحلة لاحقة", "Следующая фаза")[lang])}</h2>
-      <p>{esc(T("Spesifikasyon bunları sonraki faza koyar. Bugün çekirdek gibi sunulmaz.", "The specification places these in a later phase. They are not presented as the core today.", "تضع المواصفة هذه في مرحلة لاحقة. لا تُعرض اليوم كأنها النواة.", "Спецификация относит это к следующей фазе. Сегодня это не подаётся как ядро.")[lang])}</p>
-      <ul>{''.join(f'<li><span class="tag">{esc(T("Sonra", "Later", "لاحقًا", "Позже")[lang])}</span>{esc(item[lang])}</li>' for item in later)}</ul>
+      <h2 id="core">{esc(T("Bugün ekranda", "On the screen today", "على الشاشة اليوم", "На экране сегодня")[lang])}</h2>
+      <div class="feature-grid">{feature_cards(core, CORE_ICONS, lang)}</div>
+      <h2 id="later">{esc(T("Sıradaki sürüm", "Next release", "الإصدار التالي", "Следующая версия")[lang])}</h2>
+      <p>{esc(T("Bu başlıklar yol haritasında. Demo bugünkü ekran içindir.", "These items are on the roadmap. The demo is of the screen available today.", "هذه العناوين في خارطة الطريق. العرض لشاشة اليوم.", "Эти пункты в дорожной карте. Демо — экран, который есть сегодня.")[lang])}</p>
+      <div class="feature-grid">{feature_cards(later, LATER_ICONS, lang)}</div>
       <h2 id="excel">{esc(T("Excel ile / Almita ERP ile", "With a spreadsheet / with Almita ERP", "بجدول / بـ Almita ERP", "В таблице / в Almita ERP")[lang])}</h2>
       <div class="table-wrap"><table><caption>{esc(T("Karşılaştırma niteliklidir; ölçülmüş bir yüzde yoktur.", "The comparison is qualitative. There is no measured percentage.", "المقارنة وصفية. لا توجد نسبة مقيسة.", "Сравнение качественное. Измеренного процента нет.")[lang])}</caption>
         <thead><tr><th>{esc(T("Konu", "Topic", "الموضوع", "Тема")[lang])}</th><th>Excel</th><th>Almita ERP</th></tr></thead>
@@ -430,7 +436,7 @@ def erp():
       <div class="shot-grid">{shot}</div>
       <p><a class="btn" href="https://crmalmita.com" rel="noopener noreferrer">{esc(T("Demo talep et", "Request a demo", "اطلب عرضًا تجريبيًا", "Запросить демо")[lang])}</a></p>
     </article>
-    {aside(lang, '<ol><li><a href="#core">' + esc(T("Çekirdek", "Core", "النواة", "Ядро")[lang]) + '</a></li><li><a href="#later">' + esc(T("Sonraki faz", "Later phase", "مرحلة لاحقة", "Следующая фаза")[lang]) + '</a></li><li><a href="#excel">' + esc(T("Karşılaştırma", "Comparison", "مقارنة", "Сравнение")[lang]) + '</a></li><li><a href="#shots">' + esc(T("Ekranlar", "Screens", "الشاشات", "Экраны")[lang]) + '</a></li></ol>', "https://crmalmita.com", "crmalmita.com")}
+    {aside(lang, '<ol><li><a href="#core">' + esc(T("Bugün ekranda", "On screen today", "على الشاشة اليوم", "На экране сегодня")[lang]) + '</a></li><li><a href="#later">' + esc(T("Sıradaki sürüm", "Next release", "الإصدار التالي", "Следующая версия")[lang]) + '</a></li><li><a href="#excel">' + esc(T("Karşılaştırma", "Comparison", "مقارنة", "Сравнение")[lang]) + '</a></li><li><a href="#shots">' + esc(T("Ekranlar", "Screens", "الشاشات", "Экраны")[lang]) + '</a></li></ol>', "https://crmalmita.com", "crmalmita.com")}
     </div>{finish(lang, current)}"""
 
     return dict(key="erp", kind="software", h1=h1, crumb=T("ERP modülü", "ERP module", "وحدة ERP", "Модуль ERP"),
@@ -441,6 +447,30 @@ def erp():
                     "عدّ التخزين ونطاق الترخيص ومطابقة UATF/MoTAT وتقويم الالتزامات والحاويات والمسارات. العرض: crmalmita.com.",
                     "Отсчёт хранения, объём лицензии, сверка UATF/MoTAT, календарь, контейнеры и маршруты. Демо: crmalmita.com.",
                 ), body=body)
+
+
+
+CORE_ICONS = [
+    '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 10v7l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    '<svg viewBox="0 0 32 32"><path d="M8 15V8h6l2 3h8v12H8z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20h16" stroke="currentColor" stroke-width="2"/></svg>',
+    '<svg viewBox="0 0 32 32"><path d="M7 8h18v12H7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 24h10M16 20v4M10 12h5M10 16h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    '<svg viewBox="0 0 32 32"><rect x="6" y="7" width="20" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 12h20M12 7v5" stroke="currentColor" stroke-width="2"/></svg>',
+    '<svg viewBox="0 0 32 32"><path d="M6 22c4-8 6-8 10 0s6 8 10 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="11" cy="12" r="2.2" fill="currentColor"/><circle cx="21" cy="12" r="2.2" fill="currentColor"/></svg>',
+]
+LATER_ICONS = [
+    '<svg viewBox="0 0 32 32"><path d="M6 24V10l10-5 10 5v14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 24v-6h8v6" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+    '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="3" fill="currentColor"/><path d="M16 6v3M16 23v3M6 16h3M23 16h3M8.5 8.5l2 2M21.5 21.5l2 2M23.5 8.5l-2 2M10.5 21.5l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    '<svg viewBox="0 0 32 32"><path d="M8 22c2-6 4-9 8-9s6 3 8 9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 6v7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+]
+
+def feature_cards(items, icons, lang):
+    parts = []
+    for (title, text), icon in zip(items, icons):
+        parts.append(
+            f'<article class="feature-card"><span class="ico" aria-hidden="true">{icon}</span>'
+            f'<h3>{esc(title[lang])}</h3><p>{esc(text[lang])}</p></article>'
+        )
+    return "".join(parts)
 
 
 def sectors():
@@ -488,12 +518,14 @@ def sectors():
 
     def body(lang, current, page):
         blocks = []
+        first = True
         for sid, title, wastes, duties, help_ in rows:
             photo = SECTOR_PHOTO[sid]
-            blocks.append(f"""<section id="{sid}" class="sector-block">{picture(current, photo, title[lang], sizes="(max-width:800px) 100vw, 720px")}<h2>{esc(title[lang])}</h2>
+            blocks.append(f"""<section id="{sid}" class="sector-block">{picture(current, photo, title[lang], sizes="(max-width:800px) 100vw, 720px", eager=first)}<h2>{esc(title[lang])}</h2>
         <p><strong>{esc(T("Tipik atık", "Typical waste", "نفايات معتادة", "Типичные отходы")[lang])}.</strong> {esc(wastes[lang])}</p>
         <p><strong>{esc(T("Yükümlülük", "Duties", "الواجب", "Обязанность")[lang])}.</strong> {esc(duties[lang])}</p>
         <p><strong>{esc(T("Bizim hat", "Our line", "خطّنا", "Наша линия")[lang])}.</strong> {esc(help_[lang])}</p></section>""")
+            first = False
         nav = "".join(f'<li><a href="#{sid}">{esc(title[lang])}</a></li>' for sid, title, *_ in rows)
         return f"""{hero(page, lang, current, T("Kurum türleri", "Kinds of organisation", "أنواع الجهات", "Типы организаций")[lang], lede[lang])}
     <div class="wrap layout"><article class="prose">{''.join(blocks)}</article>
@@ -534,7 +566,7 @@ def esg():
         <li>{esc(T("Dönem toplamı ve alıcı tesis.", "Period totals and the receiving facility.", "مجموع الفترة والمنشأة المستلمة.", "Итоги периода и принимающая площадка.")[lang])}</li>
         <li>{esc(T("Rapora girecek tablo. Güvence cümlesi yazmayız.", "A table the report can use. We do not write an assurance sentence.", "جدول يستخدمه التقرير. لا نكتب جملة ضمان.", "Таблица для отчёта. Фразу заверения не пишем.")[lang])}</li>
       </ul>
-      <p>{esc(T("Almita ERP spesifikasyonunda ESG raporu sonraki fazdadır. Çekirdek modül kayıt ve beyan taslağını tutar; GRI tablosu o fazın işidir. Danışmanlık, veriyi bugünden o kırılıma göre dizmenize yardım eder.", "In the Almita ERP specification the ESG report is a later phase. The core module keeps records and a declaration draft; the GRI table belongs to that later phase. Consultancy helps you arrange the data in these splits now.", "في مواصفة ERP تقرير ESG مرحلة لاحقة. الوحدة النواة تُبقي السجلات ومسودة الإقرار؛ جدول GRI من تلك المرحلة. تساعد الاستشارة على ترتيب البيانات بهذا التقسيم من الآن.", "В спецификации ERP отчёт ESG — следующая фаза. Ядро хранит записи и черновик декларации; таблица GRI относится к той фазе. Консалтинг помогает разложить данные по этим разрезам уже сейчас.")[lang])}</p>
+      <p>{esc(T("Danışmanlık, atık verisini bu kırılımda bugün dizer. ERP’de ESG tablosu sıradaki sürümdedir; kayıt ve beyan taslağı bugünkü ekrandadır.", "Consultancy arranges the waste data in these splits today. The ESG table in the ERP is in the next release; records and the declaration draft are on the screen now.", "ترتّب الاستشارة بيانات النفايات بهذا التقسيم اليوم. جدول ESG في ERP في الإصدار التالي؛ السجلات ومسودة الإقرار على شاشة اليوم.", "Консалтинг раскладывает данные об отходах по этим разрезам уже сегодня. Таблица ESG в ERP — в следующем выпуске; записи и черновик декларации — на сегодняшнем экране.")[lang])}</p>
       <p><a href="{L(lang, current, "erp")}">ERP</a> · <a href="{L(lang, current, "consult")}">{esc(T("Danışmanlık", "Consultancy", "الاستشارات", "Консалтинг")[lang])}</a></p>
     </article>
     {aside(lang, '<ol><li><a href="#ne">' + esc(T("Ne hazırlarız", "What we prepare", "ماذا نجهّز", "Что готовим")[lang]) + '</a></li></ol>', L(lang, current, "assess"), T("Veri için yazın", "Write about the data", "اكتب عن البيانات", "Написать о البيانات")[lang])}
