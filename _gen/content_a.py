@@ -1,0 +1,458 @@
+"""Home, services, sectors, ESG."""
+
+from engine import HERO, T, esc
+from shared import L, aside, finish, hero
+
+COMPANY = {
+    "about": T("Hakkımızda", "About", "من نحن", "О нас"),
+    "assess": T("Ön değerlendirme", "Assessment", "تقييم أوّلي", "Оценка"),
+    "contact": T("İletişim", "Contact", "اتصال", "Контакты"),
+    "faq": T("Sık sorulan sorular", "FAQ", "أسئلة شائعة", "Вопросы"),
+    "tool_check": T("Yükümlülük ön kontrolü", "Obligation check", "فحص الالتزامات", "Проверка обязанностей"),
+    "tool_cal": T("Yükümlülük takvimi", "Obligation calendar", "تقويم الالتزامات", "Календарь обязанностей"),
+    "lists": T("Kontrol listeleri", "Checklists", "قوائم التحقق", "Контрольные списки"),
+    "trust": T("Güven ve vakalar", "Trust", "الثقة والحالات", "Доверие и кейсы"),
+    "esg": T("ESG verisi", "ESG data", "بيانات ESG", "Данные ESG"),
+}
+
+
+def home():
+    h1 = T(
+        "Atık yönetimini şartnameden kayda kadar kuruyoruz.",
+        "Waste management, from the specification to the record.",
+        "نبني إدارة النفايات من المواصفة حتى السجل.",
+        "Выстраиваем управление отходами: от спецификации до учёта.",
+    )
+    lede = T(
+        "Almita Atık Yönetimi, Almita Danışmanlık’ın atık yönetimi markasıdır. Sahibi Mürsel Alkan’dır. Belediye, OSB, sanayi, hastane, otel, okul, site ve şantiye işlerinde aynı hattı kullanırız.",
+        "Almita Atık Yönetimi is the waste brand of Almita Danışmanlık (Almita Consulting), owned by Mürsel Alkan. Municipalities, industrial zones, plants, hospitals, hotels, schools, estates and construction sites use the same line of work.",
+        "ألمیتا لإدارة النفايات هي علامة ألمیتا دانیشمانلك (Almita Consulting)، ومالكها مرسل ألكان. نستخدم الخط نفسه مع البلديات والمناطق الصناعية والمصانع والمستشفيات والفنادق والمدارس والمجمّعات والمواقع الإنشائية.",
+        "Almita Atık Yönetimi — марка отходов компании Almita Danışmanlık (Almita Consulting). Владелец — Мурсел Алкан. Один и тот же контур для муниципалитетов, ОСБ, заводов, больниц, отелей, школ, жилых комплексов и строек.",
+    )
+    position = T(
+        "Şartnamesini yazıyoruz, sistemini kuruyoruz, sahada uyguluyoruz, ERP ile izliyoruz.",
+        "We write the specification, set up the system, run it on site, and track it in the ERP.",
+        "نكتب المواصفة، ونبني النظام، وننفّذه في الموقع، ونتابعه في نظام ERP.",
+        "Пишем спецификацию, выстраиваем систему, ведём её на площадке и отслеживаем в ERP.",
+    )
+    steps = [
+        T("Ön görüşme", "First conversation", "لقاء أوّلي", "Первый разговор"),
+        T("Saha keşfi", "Site walk", "جولة في الموقع", "Обход площадки"),
+        T("Şartname veya plan", "Specification or plan", "مواصفة أو خطة", "Спецификация или план"),
+        T("Kurulum ve eğitim", "Installation and training", "تركيب وتدريب", "Монтаж и обучение"),
+        T("ERP’ye aktarım", "Handover into the ERP", "نقل إلى ERP", "Перенос в ERP"),
+        T("Periyodik izleme ve raporlama", "Periodic monitoring and reporting", "متابعة وتقارير دورية", "Периодический контроль и отчёты"),
+    ]
+    step_text = [
+        T("Tesis türü, atık ve alım mı işletme mi olduğu ayrılır.", "We separate the type of site, the wastes, and whether this is a procurement or an operation.", "نفرّق نوع المنشأة والنفايات: شراء خدمة أم تشغيل.", "Разделяем тип площадки, отходы и задачу: закупка или эксплуатация."),
+        T("Atık nerede doğuyor, nerede bekliyor, nereye çıkıyor.", "Where waste starts, where it waits, and where it leaves.", "أين تنشأ النفاية وأين تنتظر وأين تغادر.", "Где отход возникает, где ждёт и откуда уходит."),
+        T("Teknik şartname, atık yönetim planı veya sıfır atık düzeni.", "A technical specification, a waste plan, or a zero-waste layout.", "مواصفة فنية أو خطة نفايات أو ترتيب صفر نفايات.", "Техническая спецификация, план отходов или схема «ноль отходов»."),
+        T("Toplama, ayrıştırma ve sorumluluk sahada oturur.", "Collection, sorting and responsibility are set on site.", "يُثبَّت الجمع والفرز والمسؤولية في الموقع.", "Сбор, сортировка и ответственность закрепляются на площадке."),
+        T("Kayıt, beyan taslağı ve süreler Almita ERP modülüne işlenir.", "Records, a declaration draft and durations go into the Almita ERP module.", "تُدخل السجلات ومسودة الإقرار والمدد في وحدة ERP.", "Записи, черновик декларации и сроки заносятся в модуль ERP."),
+        T("Rapor ritmi sürer. Resmî beyanı tesis kendi sisteminden verir.", "The reporting rhythm continues. The facility files the official declaration itself.", "يستمر إيقاع التقارير. الإقرار الرسمي تقدّمه المنشأة من نظامها.", "Ритм отчётности сохраняется. Официальную декларацию подаёт сама площадка."),
+    ]
+    reasons = [
+        (T("Metin ile saha aynı atığı anlatır", "The text and the yard name the same waste", "النص والساحة يسمّيان النفاية نفسها", "Текст и площадка называют один и тот же отход"),
+         T("Şartname, plan ve günlük işletme ayrı kalarak birbirini yalanlamasın.", "The specification, the plan and daily work should not contradict each other.", "لا يجوز أن تناقض المواصفة والخطة والعمل اليومي بعضها.", "Спецификация, план и ежедневная работа не должны спорить друг с другом.")),
+        (T("Mevzuat, tesisin akışına göre", "The rules, read against the site", "النظام يُقرأ على تدفّق المنشأة", "Нормы читаются по потоку площадки"),
+         T("Atık Yönetimi Yönetmeliği, Sıfır Atık Yönetmeliği, beyan ve MoTAT genel liste olarak değil, oluşan atığa göre ele alınır.", "The Waste Management Regulation, the Zero Waste Regulation, declarations and MoTAT are applied to the wastes you actually produce.", "تُطبَّق لائحة إدارة النفايات ولائحة صفر نفايات والإقرارات وMoTAT على النفايات التي تنتجونها فعلًا.", "Положение об отходах, положение о нулевых отходах, декларации и MoTAT применяются к тем отходам, которые у вас реально есть.")),
+        (T("Lisansın yerini tutmayız", "We do not stand in for a licence", "لا نحلّ محل الترخيص", "Мы не подменяем лицензию"),
+         T("Toplama, taşıma ve geri kazanım, lisansı olan firmalarla yürür. Biz kapsamı, düzeni ve koordinasyonu kurarız.", "Collection, transport and recovery run through licensed firms. We set the scope, the layout and the coordination.", "الجمع والنقل والاسترجاع تجري عبر شركات مرخّصة. نحن نضع النطاق والترتيب والتنسيق.", "Сбор, перевозка и переработка идут через лицензированные фирмы. Мы задаём объём, схему и координацию.")),
+        (T("Kayıt ayrı bir araçtır", "The record is a separate tool", "السجل أداة مستقلة", "Учёт — отдельный инструмент"),
+         T("Almita ERP modülü danışmanlığın veya resmî beyanın yerine geçmez. Aynı terimi dijitalde tutar.", "The Almita ERP module does not replace the consultancy or the official filing. It keeps the same terms in one record.", "وحدة ERP لا تغني عن الاستشارة ولا عن الإقرار الرسمي. تُبقي المصطلح نفسه في سجل واحد.", "Модуль ERP не заменяет консультацию и официальную подачу. Он держит те же термины в одной записи.")),
+    ]
+
+    def body(lang, current, page):
+        rails = [
+            ("01", T("Şartname yazma", "Technical specifications", "كتابة المواصفات", "Технические спецификации"),
+             T("Toplama, taşıma, geri kazanım ve bertaraf alımının teknik metni.", "The technical text for collection, transport, recovery and disposal contracts.", "النص الفني لعقود الجمع والنقل والاسترجاع والتخلص.", "Технический текст договоров на сбор, перевозку, переработку и удаление."),
+             "spec", T("Şartnameyi aç", "Open specifications", "افتح المواصفات", "К спецификациям")),
+            ("02", T("Danışmanlık", "Consultancy", "الاستشارات", "Консалтинг"),
+             T("Plan, beyan, sıfır atık dosyası, inceleme ve eğitim.", "Plans, declarations, the zero-waste file, reviews and training.", "الخطة والإقرار وملف صفر نفايات والفحص والتدريب.", "План, декларации, досье «ноль отходов», осмотр и обучение."),
+             "consult", T("Danışmanlığı aç", "Open consultancy", "افتح الاستشارات", "К консалтингу")),
+            ("03", T("Uygulama", "Turnkey delivery", "التنفيذ", "Внедрение"),
+             T("Toplama düzeni, sıfır atık yerleşimi, lisanslı firma koordinasyonu.", "The collection layout, zero-waste setup, and coordination of licensed firms.", "ترتيب الجمع وترتيب صفر نفايات وتنسيق الشركات المرخّصة.", "Схема сбора, схема «ноль отходов» и координация лицензиатов."),
+             "impl", T("Uygulamayı aç", "Open delivery", "افتح التنفيذ", "К внедрению")),
+            ("04", T("Dijital takip", "Digital tracking", "تتبع رقمي", "Цифровой учёт"),
+             T("Kayıt, beyan taslağı, depolama süresi ve lisans kapsamı Almita ERP’de.", "Records, a declaration draft, storage time and licence scope in Almita ERP.", "السجلات ومسودة الإقرار ومدة التخزين ونطاق الترخيص في ERP.", "Записи, черновик декларации, срок хранения и объём лицензии в ERP."),
+             "erp", T("Modülü aç", "Open the module", "افتح الوحدة", "К модулю")),
+        ]
+        rail = []
+        for idx, title, text, key, more in rails:
+            rail.append(
+                f'<li><a href="{L(lang, current, key)}"><span class="card-index">{idx}</span><strong>{esc(title[lang])}</strong><span>{esc(text[lang])}</span><span class="fine">{esc(more[lang])}</span></a></li>'
+            )
+        lis = []
+        for i, (title, text) in enumerate(zip(steps, step_text), start=1):
+            lis.append(f'<li><p class="card-index">0{i}</p><h3>{esc(title[lang])}</h3><p>{esc(text[lang])}</p></li>')
+        cards = []
+        for title, text in reasons:
+            cards.append(f'<article class="reason"><h3>{esc(title[lang])}</h3><p>{esc(text[lang])}</p></article>')
+        sectors = T("Sektörler", "Sectors", "القطاعات", "Отрасли")
+        return f"""
+    <section class="hero"><div class="wrap hero-grid"><div>
+      <p class="kicker">Almita Danışmanlık · İstanbul</p>
+      <h1>{esc(h1[lang])}</h1>
+      <p class="position">{esc(position[lang])}</p>
+      <p class="lede">{esc(lede[lang])}</p>
+      <div class="actions"><a class="btn" href="{L(lang, current, "assess")}">{esc(T("Ücretsiz ön değerlendirme", "Free preliminary assessment", "تقييم أوّلي مجاني", "Бесплатная предварительная оценка")[lang])}</a>
+      <a class="btn btn-ghost" href="{L(lang, current, "spec")}">{esc(T("Şartname hizmeti", "Specification service", "خدمة المواصفات", "Услуга спецификаций")[lang])}</a></div>
+    </div>{HERO}</div></section>
+    <section class="section" id="hat"><div class="wrap">
+      <div class="section-head"><p class="section-kicker">01</p><h2>{esc(T("Dört iş, tek hat", "Four kinds of work, one line", "أربعة أعمال، خط واحد", "Четыре работы, одна линия")[lang])}</h2>
+      <p>{esc(T("Şartname danışmanlığa, danışmanlık sahaya, saha kayda bağlanır.", "The specification feeds the consultancy, the consultancy feeds the site, and the site feeds the record.", "المواصفة تغذي الاستشارة، والاستشارة تغذي الموقع، والموقع يغذي السجل.", "Спецификация питает консалтинг, консалтинг — площадку, площадка — учёт.")[lang])}</p></div>
+      <ol class="rail">{''.join(rail)}</ol>
+    </div></section>
+    <section class="section section-alt" id="neden"><div class="wrap">
+      <div class="section-head"><p class="section-kicker">02</p><h2>{esc(T("Neden bu hat", "Why this line", "لماذا هذا الخط", "Зачем эта линия")[lang])}</h2></div>
+      <div class="reason-grid">{''.join(cards)}</div>
+    </div></section>
+    <section class="section" id="surec"><div class="wrap">
+      <div class="section-head"><p class="section-kicker">03</p><h2>{esc(T("Nasıl çalışıyoruz", "How we work", "كيف نعمل", "Как мы работаем")[lang])}</h2>
+      <p>{esc(T("Her iş altı adımın hepsini kullanmaz. İhale dosyası şartnamede kalabilir.", "Not every job uses all six steps. A tender file may stop at the specification.", "ليس كل عمل يستخدم الخطوات الست. قد يتوقف ملف المناقصة عند المواصفة.", "Не каждая работа проходит все шесть шагов. Тендерное досье может остановиться на спецификации.")[lang])}</p></div>
+      <ol class="steps">{''.join(lis)}</ol>
+    </div></section>
+    <section class="section section-alt"><div class="wrap">
+      <div class="section-head"><p class="section-kicker">04</p><h2>{esc(sectors[lang])}</h2>
+      <p>{esc(T("Müşteri listesi yayınlamıyoruz. Aşağıdakiler hizmeti kurduğumuz kurum türleridir.", "We do not publish a client list. These are the kinds of organisations the work is built for.", "لا ننشر قائمة عملاء. هذه أنواع الجهات التي بُني لها العمل.", "Список клиентов мы не публикуем. Ниже типы организаций, для которых собрана услуга.")[lang])}</p></div>
+      <p><a class="btn" href="{L(lang, current, "sectors")}">{esc(sectors[lang])}</a></p>
+    </div></section>
+    {finish(lang, current)}"""
+
+    return dict(key="home", kind="page", title=T(
+        "Almita Atık Yönetimi | Şartname, danışmanlık, uygulama, dijital takip",
+        "Almita Waste Management | Specifications, consultancy, delivery, tracking",
+        "ألمیتا لإدارة النفايات | مواصفات واستشارات وتنفيذ وتتبع",
+        "Almita | Спецификации, консалтинг, внедрение и учёт отходов",
+    ), description=T(
+        "Şartnamesini yazıyoruz, sistemini kuruyoruz, sahada uyguluyoruz, ERP ile izliyoruz. İstanbul, Almita Danışmanlık.",
+        "We write the specification, set up the system, run it on site and track it in the ERP. Istanbul, Almita Consulting.",
+        "نكتب المواصفة ونبني النظام وننفّذه في الموقع ونتابعه في ERP. إسطنبول، استشارات ألمیتا.",
+        "Пишем спецификацию, строим систему, ведём площадку и ведём учёт в ERP. Стамбул, Almita Consulting.",
+    ), crumb=T("Ana sayfa", "Home", "الرئيسية", "Главная"), h1=h1, body=body)
+
+
+def spec():
+    h1 = T("Atık yönetimi şartnamesi", "Technical specifications for waste contracts", "مواصفات إدارة النفايات", "Технические спецификации по отходам")
+    lede = T(
+        "İhale veya satın alma dosyasının teknik omurgasını yazarız. Metin, işi sahada nasıl yapılacağını, hangi lisansın aranacağını ve hangi raporun ölçüleceğini tanımlar.",
+        "We write the technical core of a procurement file: how the job is done on site, which licence is required, and which report is measurable.",
+        "نكتب العمود الفني لملف الشراء: كيف يُنجز العمل في الموقع، وأي ترخيص يُشترط، وأي تقرير يُقاس.",
+        "Пишем техническую основу закупочного досье: как работа идёт на площадке, какая лицензия нужна и какой отчёт измеряется.",
+    )
+    toc = [
+        T("Amaç, kapsam ve sınır", "Purpose, scope and boundary", "الغرض والنطاق والحد", "Цель, объём и граница"),
+        T("Tanımlar", "Definitions", "التعاريف", "Определения"),
+        T("Dayanak mevzuat", "Legal basis", "السند النظامي", "Нормативная основа"),
+        T("Atık türleri ve kodları", "Waste types and codes", "أنواع النفايات ورموزها", "Виды и коды отходов"),
+        T("Toplama sıklığı ve ekipman", "Collection frequency and equipment", "وتيرة الجمع والمعدات", "Частота сбора и оборудование"),
+        T("Personel ve lisans şartları", "Crew and licence conditions", "الطاقم وشروط الترخيص", "Персонал и условия лицензии"),
+        T("Kayıt, raporlama ve performans kriterleri", "Records, reporting and performance criteria", "السجلات والتقارير ومعايير الأداء", "Учёт, отчётность и критерии исполнения"),
+        T("İş sağlığı ve çevre", "Health, safety and environment", "الصحة والسلامة والبيئة", "Охрана труда и среда"),
+        T("Uygunsuzluk ve cezai şartlar", "Non-conformity and penalties", "عدم المطابقة والجزاءات", "Несоответствие и санкции"),
+        T("İşverenin kendi yükümlülükleri ve ekler", "The employer’s own duties, and annexes", "واجبات صاحب العمل والملاحق", "Обязанности заказчика и приложения"),
+    ]
+
+    def body(lang, current, page):
+        items = "".join(f"<li>{esc(item[lang])}</li>" for item in toc)
+        who = [
+            T("Atık hizmeti satın alan işletmeler", "Businesses buying a waste service", "المنشآت التي تشتري خدمة نفايات", "Предприятия, закупающие услугу по отходам"),
+            T("OSB yönetimleri", "Management of organized industrial zones", "إدارات المناطق الصناعية المنظمة", "Управления организованных промзон"),
+            T("Belediyeler", "Municipalities", "البلديات", "Муниципалитеты"),
+            T("Site yönetimleri", "Estate management", "إدارات المجمّعات السكنية", "Управляющие жилых комплексов"),
+            T("Hastaneler ve oteller", "Hospitals and hotels", "المستشفيات والفنادق", "Больницы и отели"),
+            T("Yüklenici seçen idare ve işverenler", "Authorities and employers hiring a contractor", "الجهات وأصحاب العمل الذين يختارون مقاولًا", "Заказчики, которые выбирают подрядчика"),
+        ]
+        return f"""{hero(page, lang, current, T("Hizmet", "Service", "خدمة", "Услуга")[lang], lede[lang])}
+    <div class="wrap layout"><article class="prose">
+      <p>{esc(T("Şartname, idarenin veya tesisin işi nasıl tarif ettiğidir. Eksik kapsam eksik teklif ve sonradan uyuşmazlık doğurur.", "The specification is how the authority or the plant describes the job. A thin scope produces thin bids and later disputes.", "المواصفة هي وصف الجهة أو المنشأة للعمل. النطاق الناقص يُنتج عروضًا ناقصة وخلافًا لاحقًا.", "Спецификация — это то, как заказчик описывает работу. Узкий объём даёт узкие заявки и поздние споры.")[lang])}</p>
+      <h2 id="kim">{esc(T("Kimler için", "Who it is for", "لمن", "Для кого")[lang])}</h2>
+      <ul>{''.join(f'<li>{esc(x[lang])}</li>' for x in who)}</ul>
+      <h2 id="icerik">{esc(T("Tipik içerik", "What we usually put in it", "المحتوى المعتاد", "Обычное содержание")[lang])}</h2>
+      <ul>
+        <li>{esc(T("Kapsam ve işin sınırı", "Scope and the edge of the job", "النطاق وحدّ العمل", "Объём и граница работы")[lang])}</li>
+        <li>{esc(T("Dayanak: Atık Yönetimi Yönetmeliği ve işe giren diğer düzenlemeler", "The basis: the Waste Management Regulation and the other rules that actually apply", "السند: لائحة إدارة النفايات وما ينطبق فعلًا من أنظمة أخرى", "Основа: положение об отходах и те иные нормы, которые реально применимы")[lang])}</li>
+        <li>{esc(T("Atık kodları, yürürlükteki atık listesinden seçilerek", "Waste codes, chosen from the waste list in force", "رموز النفايات مختارة من القائمة النافذة", "Коды отходов, выбранные из действующего перечня")[lang])}</li>
+        <li>{esc(T("Ekipman, toplama sıklığı ve saha düzeni", "Equipment, collection frequency and the site layout", "المعدات ووتيرة الجمع وترتيب الموقع", "Оборудование, частота сбора и схема площадки")[lang])}</li>
+        <li>{esc(T("Lisans ve yetki şartları", "Licence and authorisation conditions", "شروط الترخيص والصلاحية", "Условия лицензии и допуска")[lang])}</li>
+        <li>{esc(T("Raporlama, performans kriterleri ve cezai şart çerçevesi", "Reporting, performance criteria and the frame for penalties", "التقارير ومعايير الأداء وإطار الجزاء", "Отчётность, критерии исполнения и рамка санкций")[lang])}</li>
+      </ul>
+      <h2 id="toc">{esc(T("Örnek içindekiler", "Sample table of contents", "نموذج فهرس", "Образец оглавления")[lang])}</h2>
+      <p class="fine">{esc(T("Bu liste gerçek bir ihale dosyası değildir. Başlıkların sırasını gösterir.", "This list is not a real tender file. It shows the order of headings.", "هذه القائمة ليست ملف مناقصة حقيقيًا. تُظهر ترتيب العناوين.", "Это не реальное тендерное досье. Показан порядок разделов.")[lang])}</p>
+      <ol class="toc">{items}</ol>
+      <h2 id="erp">{esc(T("Kriter ölçülebilir olsun", "Make the criteria measurable", "لتكن المعايير قابلة للقياس", "Чтобы критерии измерялись")[lang])}</h2>
+      <p>{esc(T("Şartnamedeki performans ve raporlama kriterlerini, Almita ERP atık modülünün tuttuğu alanlarla aynı dilde yazarız: toplama sıklığı, eksik tur, karışım, teslim miktarı, beyan dönemi. Böylece sözleşme metni ile kayıt birbirini yalanlamaz. Modül resmî beyanın yerine geçmez; ölçüyü görünür kılar.", "We write the performance and reporting criteria in the same language as the fields in the Almita ERP waste module: collection frequency, missed rounds, contamination, handed-over quantity, declaration period. The contract and the record then describe the same thing. The module does not replace the official filing; it makes the measure visible.", "نكتب معايير الأداء والتقارير بلغة الحقول نفسها في وحدة نفايات ERP: وتيرة الجمع والجولات الناقصة والخلط وكمية التسليم وفترة الإقرار. عندها يصف العقد والسجل الشيء نفسه. الوحدة لا تحلّ محل الإقرار الرسمي؛ تُظهر المقياس.", "Критерии исполнения и отчётности пишем на языке полей модуля отходов ERP: частота сбора, пропущенные рейсы, смешение, сданное количество, период декларации. Договор и запись тогда говорят об одном. Модуль не заменяет официальную подачу; он делает меру видимой.")[lang])}</p>
+      <div class="note"><p>{esc(T("İdari şartname, sözleşme taslağı ve hukuk incelemesi idarenin kendi biriminin işidir. Biz teknik şartnameyi hazırlarız. Bu sayfa hukuki mütalaa değildir.", "The administrative specification, the draft contract and the legal review belong to the authority’s own team. We prepare the technical specification. This page is not a legal opinion.", "المواصفة الإدارية ومسودة العقد والمراجعة القانونية من عمل فريق الجهة. نحن نُعد المواصفة الفنية. هذه الصفحة ليست رأيًا قانونيًا.", "Административная спецификация, проект договора и юридическая проверка — дело команды заказчика. Мы готовим техническую спецификацию. Эта страница не юридическое заключение.")[lang])}</p></div>
+      <h2>{esc(T("İlgili", "Related", "ذات صلة", "Связанное")[lang])}</h2>
+      <p><a href="{L(lang, current, "consult")}">{esc(T("Danışmanlık", "Consultancy", "الاستشارات", "Консалтинг")[lang])}</a> · <a href="{L(lang, current, "erp")}">ERP</a> · <a href="{L(lang, current, "guide_spec")}">{esc(T("Rehber yazı", "Guide", "مقال الدليل", "Статья")[lang])}</a></p>
+    </article>
+    {aside(lang, '<ol><li><a href="#kim">' + esc(T("Kimler için", "Who it is for", "لمن", "Для кого")[lang]) + '</a></li><li><a href="#icerik">' + esc(T("İçerik", "Contents", "المحتوى", "Содержание")[lang]) + '</a></li><li><a href="#toc">' + esc(T("İçindekiler", "Outline", "الفهرس", "Оглавление")[lang]) + '</a></li><li><a href="#erp">' + esc(T("Ölçülebilir kriter", "Measurable criteria", "معيار قابل للقياس", "Измеримый критерий")[lang]) + '</a></li></ol>', L(lang, current, "assess"), T("Şartname için yazın", "Write about a specification", "اكتب عن مواصفة", "Написать о спецификации")[lang])}
+    </div>{finish(lang, current)}"""
+
+    return dict(key="spec", kind="service", service_name=h1, h1=h1, crumb=T("Şartname", "Specifications", "المواصفات", "Спецификации"),
+                title=T("Atık yönetimi şartnamesi | Almita Atık Yönetimi", "Waste specifications | Almita Waste Management", "مواصفات إدارة النفايات | ألمیتا", "Спецификации по отходам | Almita"),
+                description=T(
+                    "Toplama, taşıma, geri kazanım ve bertaraf alımları için teknik şartname. Performans kriterleri ERP kaydıyla aynı dilde yazılır.",
+                    "Technical specifications for collection, transport, recovery and disposal. Performance criteria use the same language as the ERP record.",
+                    "مواصفات فنية لعقود الجمع والنقل والاسترجاع والتخلص. معايير الأداء بلغة سجل ERP نفسها.",
+                    "Технические спецификации на сбор, перевозку, переработку и удаление. Критерии совпадают с языком учёта ERP.",
+                ), body=body)
+
+
+def consult():
+    h1 = T("Atık yönetimi danışmanlığı", "Waste management consultancy", "استشارات إدارة النفايات", "Консалтинг по отходам")
+    lede = T(
+        "Plan, beyan düzeni, sıfır atık dosyası, yerinde inceleme ve eğitim. Yükümlülüğü tesisin kendi atığına göre ayırırız.",
+        "The plan, the declaration rhythm, the zero-waste file, an on-site review and training. Duties are separated against the site’s own waste.",
+        "الخطة وإيقاع الإقرار وملف صفر نفايات والفحص في الموقع والتدريب. نفصل الواجبات حسب نفاية المنشأة نفسها.",
+        "План, ритм деклараций, досье «ноль отходов», осмотр площадки и обучение. Обязанности отделяем по фактическим отходам.",
+    )
+
+    def body(lang, current, page):
+        return f"""{hero(page, lang, current, T("Hizmet", "Service", "خدمة", "Услуга")[lang], lede[lang])}
+    <div class="wrap layout"><article class="prose">
+      <h2 id="plan">{esc(T("Atık yönetim planı", "Waste management plan", "خطة إدارة النفايات", "План управления отходами")[lang])}</h2>
+      <p>{esc(T("Kaynakta ayrıştırma, geçici depolama, lisanslı teslim ve kayıt düzenini tesise göre yazarız. Plan, şartname varsa onunla aynı terimleri kullanır.", "We write source separation, temporary storage, licensed handover and the record pattern for that site. If a specification exists, the plan uses its terms.", "نكتب الفرز من المصدر والتخزين المؤقت والتسليم المرخّص ونمط السجل لتلك المنشأة. إن وُجدت مواصفة استخدمنا مصطلحاتها.", "Пишем раздельный сбор, временное хранение, лицензированную сдачу и порядок записей под площадку. Если спецификация есть, план берёт её термины.")[lang])}</p>
+      <h2 id="beyan">{esc(T("Beyan ve geçici depolama", "Declarations and temporary storage", "الإقرار والتخزين المؤقت", "Декларации и временное хранение")[lang])}</h2>
+      <p>{esc(T("Atık Yönetimi Yönetmeliği’nin 9. maddesi, önceki yılın atık beyan formunun her yıl ocak ayından başlayarak en geç mart ayı sonuna kadar Bakanlığın çevrimiçi uygulamasında doldurulmasını, onaylanmasını ve çıktısının beş yıl saklanmasını ister. 13. madde, tıbbi atık hariç, tehlikeli atığın geçici depolamada en fazla altı ay, tehlikesizin en fazla bir yıl kalmasını söyler. Ayrıntı rehber yazılardadır.", "Article 9 of the Waste Management Regulation requires the previous year’s waste declaration to be completed in the Ministry’s online system from January and no later than the end of March, then kept for five years. Article 13 says that, medical waste aside, hazardous waste stays in temporary storage for at most six months and non-hazardous waste for at most one year. The guides carry the detail.", "تلزم المادة 9 من لائحة إدارة النفايات بتعبئة إقرار السنة السابقة في التطبيق الإلكتروني للوزارة من كانون الثاني/يناير وحتى نهاية آذار/مارس كحد أقصى، وحفظ النسخة خمس سنوات. تقول المادة 13، باستثناء النفايات الطبية، إن النفاية الخطرة تبقى في التخزين المؤقت ستة أشهر كحد أقصى وغير الخطرة سنة كحد أقصى. التفاصيل في مقالات الدليل.", "Статья 9 положения об отходах требует заполнить декларацию за прошлый год в онлайн-системе министерства с января и не позднее конца марта и хранить копию пять лет. Статья 13: кроме медицинских отходов, опасные хранят временно не дольше шести месяцев, неопасные — не дольше года. Подробности в справочнике.")[lang])}</p>
+      <h2 id="sifir">{esc(T("Sıfır Atık Belgesi", "Zero Waste Certificate", "شهادة صفر نفايات", "Сертификат «Ноль отходов»")[lang])}</h2>
+      <p>{esc(T("Belgeyi biz vermeyiz. Başvurudan önce saha koşullarını ve dosyayı hazırlarız. Seviyeler temel, gümüş, altın ve platindir. Üst seviyeye başvuru, temel belgenin alınmasından yirmi dört ay sonra yapılır. Ayrıntı ilgili rehberdedir.", "We do not issue the certificate. Before an application we prepare the site and the file. The levels are basic, silver, gold and platinum. An application for a higher level is made twenty-four months after the basic certificate. The guide has the detail.", "لا نصدر الشهادة. قبل الطلب نجهّز الموقع والملف. المستويات: أساسي وفضي وذهبي وبلاتيني. يُقدَّم طلب المستوى الأعلى بعد أربعة وعشرين شهرًا من الشهادة الأساسية. التفاصيل في الدليل.", "Сертификат выдаём не мы. До заявки готовим площадку и досье. Уровни: базовый, серебро, золото, платина. Заявка на высший уровень подаётся через двадцать четыре месяца после базового. Подробности в справочнике.")[lang])}</p>
+      <h2 id="diger">{esc(T("Başka başlıklar", "Other headings", "عناوين أخرى", "Другие темы")[lang])}</h2>
+      <ul>
+        <li>{esc(T("Tehlikeli atık, ambalaj atığı, atık yağ, tıbbi atık, inşaat ve yıkıntı atığı: hangisi oluşuyorsa o rejim konuşulur.", "Hazardous waste, packaging waste, waste oils, medical waste, construction and demolition waste: we discuss the regime that matches what you produce.", "النفايات الخطرة ونفايات التغليف وزيوت النفايات والنفايات الطبية ونفايات البناء والهدم: نناقش النظام الذي يطابق ما تنتجون.", "Опасные отходы, упаковка, отработанные масла, медицинские и строительные отходы: обсуждаем тот режим, который совпадает с фактом.")[lang])}</li>
+        <li>{esc(T("ÇED ve çevre izinleri, atık işiyle kesiştiği yerde dosyaya bağlanır.", "EIA and environmental permits are tied into the file where they meet the waste work.", "تقييم الأثر البيئي وتراخيص البيئة تُربط بالملف حيث تلتقي بعمل النفايات.", "ОВОС и экологические разрешения связываем с досье там, где они встречаются с отходами.")[lang])}</li>
+        <li>{esc(T("MoTAT, tehlikeli atık sevkiyatının izlendiği mobil sistemdir. ERP resmî sisteme kendiliğinden yazmaz.", "MoTAT is the mobile system that tracks hazardous-waste shipments. The ERP does not write into the official system by itself.", "MoTAT هو النظام الجوّال الذي يُتابع شحنات النفايات الخطرة. لا يكتب ERP في النظام الرسمي من تلقاء نفسه.", "MoTAT — мобильная система учёта перевозок опасных отходов. ERP сам в официальную систему не пишет.")[lang])}</li>
+        <li>{esc(T("Yerinde inceleme resmî denetim değildir. Eğitim, sabit bir sertifika programı değildir.", "An on-site review is not an official inspection. Training is not a fixed certificate programme.", "الفحص في الموقع ليس تفتيشًا رسميًا. التدريب ليس برنامج شهادة ثابتًا.", "Осмотр площадки — не официальная проверка. Обучение — не фиксированная программа сертификата.")[lang])}</li>
+      </ul>
+      <div class="note"><p>{esc(T("Bu sayfa hukuki mütalaa değildir. Yükümlülük faaliyete ve güncel metne göre değişir.", "This page is not a legal opinion. Duties change with the activity and the current text.", "هذه الصفحة ليست رأيًا قانونيًا. تتغيّر الواجبات بحسب النشاط والنص النافذ.", "Эта страница не юридическое заключение. Обязанности зависят от деятельности и действующего текста.")[lang])}</p></div>
+    </article>
+    {aside(lang, '<ol><li><a href="#plan">' + esc(T("Plan", "Plan", "الخطة", "План")[lang]) + '</a></li><li><a href="#beyan">' + esc(T("Beyan", "Declaration", "الإقرار", "Декларация")[lang]) + '</a></li><li><a href="#sifir">' + esc(T("Sıfır atık", "Zero waste", "صفر نفايات", "Ноль отходов")[lang]) + '</a></li><li><a href="#diger">' + esc(T("Diğer", "Other", "أخرى", "Другое")[lang]) + '</a></li></ol>', L(lang, current, "assess"), T("Danışmanlık için yazın", "Write about consultancy", "اكتب عن الاستشارة", "Написать о консалтинге")[lang])}
+    </div>{finish(lang, current)}"""
+
+    return dict(key="consult", kind="service", service_name=h1, h1=h1, crumb=T("Danışmanlık", "Consultancy", "الاستشارات", "Консалтинг"),
+                title=T("Atık yönetimi danışmanlığı | Almita", "Waste consultancy | Almita", "استشارات النفايات | ألمیتا", "Консалтинг по отходам | Almita"),
+                description=T(
+                    "Atık yönetim planı, beyan düzeni, sıfır atık dosyası, yerinde inceleme ve eğitim. Belgeyi biz vermeyiz.",
+                    "Waste plans, declaration rhythm, zero-waste files, on-site reviews and training. We do not issue the certificate.",
+                    "خطط النفايات وإيقاع الإقرار وملفات صفر نفايات والفحص والتدريب. لا نصدر الشهادة.",
+                    "Планы отходов, ритм деклараций, досье «ноль отходов», осмотр и обучение. Сертификат выдаём не мы.",
+                ), body=body)
+
+
+def impl():
+    h1 = T("Anahtar teslim uygulama", "Turnkey delivery", "تنفيذ متكامل", "Внедрение под ключ")
+    lede = T(
+        "Toplama ve ayrıştırma düzenini kurar, sıfır atık yerleşimini oturtur, lisanslı firmalarla bağlantıyı yürütürüz.",
+        "We install collection and sorting, set the zero-waste layout, and keep the link with licensed firms.",
+        "نركّب الجمع والفرز، ونثبّت ترتيب صفر نفايات، ونُبقي الصلة بالشركات المرخّصة.",
+        "Ставим сбор и сортировку, закрепляем схему «ноль отходов» и держим связь с лицензиатами.",
+    )
+
+    def body(lang, current, page):
+        return f"""{hero(page, lang, current, T("Hizmet", "Service", "خدمة", "Услуга")[lang], lede[lang])}
+    <div class="wrap layout"><article class="prose">
+      <h2 id="kur">{esc(T("Sahada kurduklarımız", "What we install", "ما نركّبه", "Что ставим")[lang])}</h2>
+      <ul>
+        <li>{esc(T("Toplama noktaları ve ayrıştırma akışı", "Collection points and the sorting flow", "نقاط الجمع وتدفّق الفرز", "Точки сбора и поток сортировки")[lang])}</li>
+        <li>{esc(T("Geçici depolama alanının düzeni", "The layout of temporary storage", "ترتيب منطقة التخزين المؤقت", "Схема зоны временного хранения")[lang])}</li>
+        <li>{esc(T("Sıfır atık yerleşimi: yer, yönlendirme, sorumluluk", "Zero-waste placement: where, signage, responsibility", "ترتيب صفر نفايات: المكان والتوجيه والمسؤولية", "Схема «ноль отходов»: место, указатели, ответственность")[lang])}</li>
+        <li>{esc(T("Personelin günlük iş tarifi ve eğitim", "A description of the daily job, and training", "وصف العمل اليومي والتدريب", "Описание ежедневной работы и обучение")[lang])}</li>
+      </ul>
+      <p>{esc(T("Belirli bir kutu markası satmayız. Ekipman atığa ve alana göre birlikte seçilir.", "We do not sell a particular bin brand. Equipment is chosen with you for the waste and the space.", "لا نبيع ماركة حاويات بعينها. تُختار المعدات معكم حسب النفاية والمساحة.", "Конкретную марку контейнеров не продаём. Оборудование выбираем вместе под отход и место.")[lang])}</p>
+      <h2 id="lisans">{esc(T("Lisanslı koordinasyon", "Licensed coordination", "تنسيق مرخّص", "Лицензированная координация")[lang])}</h2>
+      <p>{esc(T("Taşıma ve bertaraf, lisansı olan firmayladır. Almita o firmanın yerine taşıyıcı gibi davranmaz. Teslim koşullarını ve kaydın iki tarafta aynı kalmasını koordine eder.", "Transport and disposal sit with the licensed firm. Almita does not act as the carrier in its place. We coordinate handover conditions and the habit of one record on both sides.", "النقل والتخلص عند الشركة المرخّصة. لا تتصرّف ألمیتا كأنها الناقل بدلًا منها. ننسّق شروط التسليم وبقاء السجل واحدًا عند الطرفين.", "Перевозка и удаление — у лицензированной фирмы. Almita не действует вместо неё как перевозчик. Координируем условия сдачи и одну запись с обеих сторон.")[lang])}</p>
+      <div class="note"><p>{esc(T("“Anahtar teslim” burada saha düzeni, kurulum, işletme ve koordinasyon demektir.", "“Turnkey” here means the layout, the installation, the operation and the coordination.", "«متكامل» هنا يعني الترتيب والتركيب والتشغيل والتنسيق.", "«Под ключ» здесь значит схема, монтаж, эксплуатация и координация.")[lang])}</p></div>
+    </article>
+    {aside(lang, '<ol><li><a href="#kur">' + esc(T("Kurulum", "Installation", "التركيب", "Монтаж")[lang]) + '</a></li><li><a href="#lisans">' + esc(T("Lisans", "Licence", "الترخيص", "Лицензия")[lang]) + '</a></li></ol>', L(lang, current, "assess"), T("Saha için yazın", "Write about a site", "اكتب عن موقع", "Написать о площадке")[lang])}
+    </div>{finish(lang, current)}"""
+
+    return dict(key="impl", kind="service", service_name=h1, h1=h1, crumb=T("Uygulama", "Delivery", "التنفيذ", "Внедрение"),
+                title=T("Anahtar teslim atık yönetimi | Almita", "Turnkey waste management | Almita", "تنفيذ متكامل للنفايات | ألمیتا", "Внедрение управления отходами | Almita"),
+                description=T(
+                    "Toplama ve ayrıştırma kurulumu, sıfır atık yerleşimi, lisanslı toplama ve taşıma koordinasyonu.",
+                    "Installation of collection and sorting, zero-waste layout, coordination of licensed collection and transport.",
+                    "تركيب الجمع والفرز وترتيب صفر نفايات وتنسيق الجمع والنقل المرخّصين.",
+                    "Монтаж сбора и сортировки, схема «ноль отходов», координация лицензированного сбора и перевозки.",
+                ), body=body)
+
+
+def erp():
+    h1 = T("Almita ERP Atık Yönetimi Modülü", "Almita ERP waste module", "وحدة النفايات في Almita ERP", "Модуль отходов Almita ERP")
+    lede = T(
+        "Kayıt, beyan taslağı, depolama süresi, lisans kapsamı ve rota tek modülde durur. Ürün crmalmita.com adresindedir. Aşağısı Kasım 2026 uzman spesifikasyonuna dayanır.",
+        "Records, a declaration draft, storage time, licence scope and routes sit in one module. The product is at crmalmita.com. What follows is based on the November 2026 specialist specification.",
+        "السجلات ومسودة الإقرار ومدة التخزين ونطاق الترخيص والمسارات في وحدة واحدة. المنتج على crmalmita.com. ما يلي يستند إلى مواصفة تشرين الثاني/نوفمبر 2026.",
+        "Записи, черновик декларации, срок хранения, объём лицензии и маршруты — в одном модуле. Продукт на crmalmita.com. Ниже — по экспертной спецификации ноября 2026.",
+    )
+    core = [
+        T("Geçici depolama geri sayımı: tehlikeli atıkta 180 gün, tehlikesizde bir yıl; eski parti önce görünür.", "Temporary-storage countdown: 180 days for hazardous waste, one year for non-hazardous; the oldest lot shows first.", "عدّ تنازلي للتخزين المؤقت: 180 يومًا للخطِر وسنة لغير الخطِر؛ تظهر الدفعة الأقدم أولًا.", "Обратный отсчёт хранения: 180 дней для опасных, год для неопасных; старая партия видна первой."),
+        T("Lisans kapsamı: alıcının lisansında kod ve işlem yoksa sevk uyarılır.", "Licence scope: if the receiver’s licence lacks the code and the operation, the shipment is flagged.", "نطاق الترخيص: إن خلا ترخيص المستلم من الرمز والعملية تُعلَّم الشحنة.", "Объём лицензии: если в лицензии получателя нет кода и операции, отгрузка помечается."),
+        T("UATF numarası ve MoTAT CSV mutabakatı. Modül resmî sisteme kendiliğinden yazmaz.", "A UATF number and MoTAT CSV reconciliation. The module does not write into the official system by itself.", "رقم UATF ومطابقة ملف CSV من MoTAT. لا تكتب الوحدة في النظام الرسمي وحدها.", "Номер UATF и сверка CSV из MoTAT. Сам в официальную систему модуль не пишет."),
+        T("Beyan taslağı ve yükümlülük takvimi.", "A declaration draft and an obligation calendar.", "مسودة إقرار وتقويم التزامات.", "Черновик декларации и календарь обязанностей."),
+        T("Konteyner kaydı, QR ve elle doluluk; temel toplama planı ve rota.", "Container records, QR and a manual fill level; a basic collection plan and route.", "سجل الحاويات وQR ونسبة الامتلاء اليدوية؛ خطة جمع ومسار أساسيان.", "Учёт контейнеров, QR и ручной уровень заполнения; базовый план сбора и маршрут."),
+    ]
+    later = [
+        T("ESG raporu: GRI 306, ESRS E5 ve Scope 3 kategori 5 tabloları.", "ESG report: GRI 306, ESRS E5 and Scope 3 category 5 tables.", "تقرير ESG: جداول GRI 306 وESRS E5 والفئة 5 من النطاق 3.", "Отчёт ESG: таблицы GRI 306, ESRS E5 и Scope 3 категория 5."),
+        T("Sensörle doluluk, dinamik rota, kantar ve hakediş.", "Sensor fill-levels, dynamic routes, a weighbridge and progress payments.", "امتلاء بالمستشعر ومسار ديناميكي وقبّان ومستخلصات.", "Уровень с датчика, динамический маршрут, весы и акты."),
+        T("Sıfır atık aylık özeti, ambalaj ve GEKAP dökümü.", "A monthly zero-waste summary, packaging and a GEKAP breakdown.", "ملخص شهري لصفر نفايات وتغليف وتفصيل GEKAP.", "Месячная сводка «ноль отходов», упаковка и расшифровка GEKAP."),
+    ]
+    rows = [
+        (T("Kayıt", "Record", "السجل", "Запись"), T("Dosya ve tablolara dağılır.", "Spread across files and sheets.", "يتوزع على ملفات وجداول.", "Разъезжается по файлам и таблицам."), T("Tek atık akışı ve parti.", "One waste stream and lot.", "تدفّق واحد ودفعة واحدة.", "Один поток и одна партия.")),
+        (T("Süre", "Time", "المدة", "Срок"), T("Elle takip edilir, kaçar.", "Tracked by hand, and missed.", "تُتابع يدويًا وتفوت.", "Считают вручную и пропускают."), T("Giriş tarihinden geri sayım.", "A countdown from the entry date.", "عدّ من تاريخ الدخول.", "Отсчёт от даты поступления.")),
+        (T("Lisans", "Licence", "الترخيص", "Лицензия"), T("Sözleşme ekinde kalır.", "Stays in a contract annex.", "يبقى في ملحق العقد.", "Остаётся в приложении к договору."), T("Kod ve işlem kapsamda mı diye bakar.", "Checks the code and the operation against the scope.", "يفحص الرمز والعملية في النطاق.", "Сверяет код и операцию с объёмом.")),
+        (T("UATF", "UATF", "UATF", "UATF"), T("E-posta ile eşleştirilir.", "Matched by email.", "تُطابق بالبريد.", "Сверяют письмами."), T("CSV mutabakatı ve fark listesi.", "CSV reconciliation and a list of gaps.", "مطابقة CSV وقائمة الفروق.", "Сверка CSV и список расхождений.")),
+        (T("Rapor", "Report", "التقرير", "Отчёт"), T("Her dönem yeniden kurulur.", "Rebuilt every period.", "يُبنى من جديد كل فترة.", "Каждый период собирают заново."), T("Aynı kayıttan döküm.", "A extract from the same record.", "كشف من السجل نفسه.", "Выгрузка из той же записи.")),
+    ]
+
+    def body(lang, current, page):
+        shots = [
+            T("Geçici depolama geri sayımı", "Temporary-storage countdown", "عدّ التخزين المؤقت", "Отсчёт временного хранения"),
+            T("Lisans kapsamı", "Licence scope", "نطاق الترخيص", "Объём лицензии"),
+            T("Beyan taslağı", "Declaration draft", "مسودة الإقرار", "Черновик декларации"),
+        ]
+        shot = "".join(
+            f'<figure class="shot"><strong>TODO</strong><p>{esc(s[lang])}</p><figcaption class="fine">{esc(T("TODO: crmalmita.com ekran görüntüsü eklenecek.", "TODO: a crmalmita.com screenshot will be added.", "TODO: ستُضاف لقطة من crmalmita.com.", "TODO: скриншот crmalmita.com будет добавлен.")[lang])}</figcaption></figure>'
+            for s in shots
+        )
+        trs = "".join(
+            f"<tr><th scope='row'>{esc(a[lang])}</th><td>{esc(b[lang])}</td><td>{esc(c[lang])}</td></tr>"
+            for a, b, c in rows
+        )
+        return f"""{hero(page, lang, current, "crmalmita.com", lede[lang])}
+    <div class="wrap layout"><article class="prose">
+      <p>{esc(T("Modül, şartname ve saha işinin yerine geçmez. O işler belgede ve yerinde yürür. Modül, ölçüyü tek yerde tutar.", "The module does not replace the specification or the site work. Those happen in the document and on the ground. The module keeps the measure in one place.", "لا تغني الوحدة عن المواصفة ولا عن عمل الموقع. هذان يجريان في الوثيقة وعلى الأرض. الوحدة تُبقي المقياس في مكان واحد.", "Модуль не заменяет спецификацию и работу на площадке. Они идут в документе и на земле. Модуль держит меру в одном месте.")[lang])}</p>
+      <h2 id="core">{esc(T("Çekirdek", "Core", "النواة", "Ядро")[lang])}</h2>
+      <ul>{''.join(f'<li><span class="tag">{esc(T("Çekirdek", "Core", "نواة", "Ядро")[lang])}</span>{esc(item[lang])}</li>' for item in core)}</ul>
+      <h2 id="later">{esc(T("Sonraki faz", "A later phase", "مرحلة لاحقة", "Следующая фаза")[lang])}</h2>
+      <p>{esc(T("Spesifikasyon bunları sonraki faza koyar. Bugün çekirdek gibi sunulmaz.", "The specification places these in a later phase. They are not presented as the core today.", "تضع المواصفة هذه في مرحلة لاحقة. لا تُعرض اليوم كأنها النواة.", "Спецификация относит это к следующей фазе. Сегодня это не подаётся как ядро.")[lang])}</p>
+      <ul>{''.join(f'<li><span class="tag">{esc(T("Sonra", "Later", "لاحقًا", "Позже")[lang])}</span>{esc(item[lang])}</li>' for item in later)}</ul>
+      <h2 id="excel">{esc(T("Excel ile / Almita ERP ile", "With a spreadsheet / with Almita ERP", "بجدول / بـ Almita ERP", "В таблице / в Almita ERP")[lang])}</h2>
+      <div class="table-wrap"><table><caption>{esc(T("Karşılaştırma niteliklidir; ölçülmüş bir yüzde yoktur.", "The comparison is qualitative. There is no measured percentage.", "المقارنة وصفية. لا توجد نسبة مقيسة.", "Сравнение качественное. Измеренного процента нет.")[lang])}</caption>
+        <thead><tr><th>{esc(T("Konu", "Topic", "الموضوع", "Тема")[lang])}</th><th>Excel</th><th>Almita ERP</th></tr></thead>
+        <tbody>{trs}</tbody></table></div>
+      <h2 id="shots">{esc(T("Ekranlar", "Screens", "الشاشات", "Экраны")[lang])}</h2>
+      <div class="shot-grid">{shot}</div>
+      <p><a class="btn" href="https://crmalmita.com" rel="noopener noreferrer">{esc(T("Demo için crmalmita.com", "Demo at crmalmita.com", "عرض على crmalmita.com", "Демо на crmalmita.com")[lang])}</a></p>
+    </article>
+    {aside(lang, '<ol><li><a href="#core">' + esc(T("Çekirdek", "Core", "النواة", "Ядро")[lang]) + '</a></li><li><a href="#later">' + esc(T("Sonraki faz", "Later phase", "مرحلة لاحقة", "Следующая фаза")[lang]) + '</a></li><li><a href="#excel">' + esc(T("Karşılaştırma", "Comparison", "مقارنة", "Сравнение")[lang]) + '</a></li><li><a href="#shots">' + esc(T("Ekranlar", "Screens", "الشاشات", "Экраны")[lang]) + '</a></li></ol>', "https://crmalmita.com", "crmalmita.com")}
+    </div>{finish(lang, current)}"""
+
+    return dict(key="erp", kind="software", h1=h1, crumb=T("ERP modülü", "ERP module", "وحدة ERP", "Модуль ERP"),
+                title=T("Almita ERP Atık Yönetimi Modülü | Almita", "Almita ERP waste module | Almita", "وحدة نفايات Almita ERP | ألمیتا", "Модуль отходов Almita ERP | Almita"),
+                description=T(
+                    "Geçici depolama geri sayımı, lisans kapsamı, UATF/MoTAT mutabakatı, yükümlülük takvimi, konteyner ve rota. Demo: crmalmita.com.",
+                    "Storage countdown, licence scope, UATF/MoTAT reconciliation, an obligation calendar, containers and routes. Demo: crmalmita.com.",
+                    "عدّ التخزين ونطاق الترخيص ومطابقة UATF/MoTAT وتقويم الالتزامات والحاويات والمسارات. العرض: crmalmita.com.",
+                    "Отсчёт хранения, объём лицензии, сверка UATF/MoTAT, календарь, контейнеры и маршруты. Демо: crmalmita.com.",
+                ), body=body)
+
+
+def sectors():
+    h1 = T("Sektörler", "Sectors", "القطاعات", "Отрасли")
+    lede = T(
+        "Tipik atık, sık düşen yükümlülük ve bizim hattımız. Liste müşteri adı içermez. Ek-1 ve benzeri listelerin güncel hali yönetmelikten kontrol edilir.",
+        "Typical wastes, the duties that often apply, and our line of work. There are no client names. Current annex lists are checked in the regulation.",
+        "النفايات المعتادة والواجبات التي تقع غالبًا وخطّنا. لا أسماء عملاء. قوائم الملاحق النافذة تُراجع في اللائحة.",
+        "Типичные отходы, частые обязанности и наша линия. Имён клиентов нет. Актуальные приложения сверяют с положением.",
+    )
+    rows = [
+        ("sanayi", T("Sanayi ve OSB", "Industry and organized zones", "الصناعة والمناطق المنظمة", "Промышленность и промзоны"),
+         T("Proses artığı, ambalaj, atık yağ, bazen tehlikeli atık ve hurda.", "Process waste, packaging, waste oil, sometimes hazardous waste and scrap.", "نفايات العملية والتغليف وزيوت النفايات وأحيانًا نفايات خطرة وخردة.", "Технологические отходы, упаковка, масла, иногда опасные отходы и лом."),
+         T("Beyan, geçici depolama süresi, lisanslı teslim. Tehlikeli atık aylık binin üzerindeyse geçici depolama izni gündeme gelir.", "The declaration, the storage clock, licensed handover. Above a thousand kilograms of hazardous waste a month, a temporary-storage permit comes into view.", "الإقرار وساعة التخزين والتسليم المرخّص. فوق ألف كيلوغرام شهريًا من الخطِر يظهر ترخيص التخزين المؤقت.", "Декларация, срок хранения, лицензированная сдача. Свыше тысячи килограммов опасных отходов в месяц встаёт разрешение на временное хранение."),
+         T("Şartname, plan ve ERP’de kod ile süre.", "A specification, a plan, and codes plus durations in the ERP.", "مواصفة وخطة ورمز ومدة في ERP.", "Спецификация, план, коды и сроки в ERP.")),
+        ("otel", T("Otel", "Hotels", "الفنادق", "Отели"),
+         T("Ambalaj, organik, atık yağ, bazen tehlikeli küçük akımlar.", "Packaging, organics, waste oil, sometimes small hazardous streams.", "تغليف وعضوي وزيوت نفايات وأحيانًا تدفّقات خطرة صغيرة.", "Упаковка, органика, масла, иногда небольшие опасные потоки."),
+         T("2021 değişikliği, 250 oda ve üstü konaklamayı üst seviye sıfır atık belgesi yükümlüleri arasında sayar. Daha küçük tesisler Ek-1’e göre ayrıca bakılır.", "The 2021 amendment counts lodging with 250 rooms or more among those obliged to hold a higher-level zero-waste certificate. Smaller sites are checked against Annex 1 separately.", "تعديل 2021 يعدّ مرافق المبيت ذات 250 غرفة فأكثر بين الملتزمة بشهادة صفر نفايات من مستوى أعلى. المنشآت الأصغر تُراجع وفق الملحق 1 على حدة.", "Поправка 2021 года относит средства размещения от 250 номеров к обязанным иметь сертификат «ноль отходов» более высокого уровня. Меньшие объекты сверяют с приложением 1 отдельно."),
+         T("Yerleşim, eğitim ve aylık veri disiplini.", "Layout, training and a monthly data rhythm.", "الترتيب والتدريب وانضباط البيانات الشهرية.", "Схема, обучение и месячный ритм данных.")),
+        ("hastane", T("Hastane", "Hospitals", "المستشفيات", "Больницы"),
+         T("Tıbbi atık, ambalaj, tehlikeli kimyasal ve genel atık bir arada.", "Medical waste, packaging, hazardous chemicals and general waste together.", "نفايات طبية وتغليف وكيماويات خطرة ونفايات عامة معًا.", "Медицинские отходы, упаковка, опасная химия и общие отходы вместе."),
+         T("Tıbbi atığın süresi Atık Yönetimi Yönetmeliği’ndeki altı ay ve bir yıl kuralının dışındadır; kendi yönetmeliği uygulanır.", "Medical-waste timing sits outside the six-month and one-year rule of the Waste Management Regulation; its own regulation applies.", "مدة النفايات الطبية خارج قاعدة الأشهر الستة والسنة في لائحة إدارة النفايات؛ تُطبَّق لائحتها.", "Срок медицинских отходов вне правила шести месяцев и года; действует своё положение."),
+         T("Ayrı akış, geçici alan ve lisanslı teslim şartnamesi.", "Separate streams, a temporary area, and a specification for licensed handover.", "تدفّقات منفصلة ومنطقة مؤقتة ومواصفة تسليم مرخّص.", "Раздельные потоки, временная зона и спецификация лицензированной сдачи.")),
+        ("okul", T("Okul ve üniversite", "Schools and universities", "المدارس والجامعات", "Школы и университеты"),
+         T("Ambalaj, kâğıt, organik, atölye ve laboratuvar artığı.", "Packaging, paper, organics, workshop and laboratory residues.", "تغليف وورق وعضوي ومخلّفات مشغل ومختبر.", "Упаковка, бумага, органика, остатки мастерских и лабораторий."),
+         T("2021 metni üniversiteleri üst seviye sıfır atık belgesi yükümlüleri arasında anar. Okullar Ek-1 takvimine göre ele alınır.", "The 2021 text names universities among those obliged to hold a higher-level zero-waste certificate. Schools are read against the Annex 1 timetable.", "يذكر نص 2021 الجامعات بين الملتزمة بشهادة المستوى الأعلى. المدارس تُقرأ وفق جدول الملحق 1.", "Текст 2021 года называет университеты среди обязанных иметь сертификат более высокого уровня. Школы читают по графику приложения 1."),
+         T("Birim sorumluluğu, eğitim ve kayıt.", "Unit responsibility, training and records.", "مسؤولية الوحدة والتدريب والسجل.", "Ответственность подразделений, обучение и записи.")),
+        ("site", T("Site yönetimi", "Estate management", "إدارة المجمّع", "Управление комплексом"),
+         T("Ambalaj, organik, hacimli atık, bazen moloz.", "Packaging, organics, bulky waste, sometimes rubble.", "تغليف وعضوي ونفايات كبيرة وأحيانًا أنقاض.", "Упаковка, органика, крупногабарит, иногда бой."),
+         T("Yönetmelik, belirli büyüklükteki siteleri belediye sisteminin içinde veya ayrı belgede ele alır. Eşiği güncel Ek metninden okuruz, ezberle saymayız.", "The regulation treats estates of a certain size inside the municipal system or under a separate certificate. We read the threshold from the current annex, and do not recite it from memory as if it were fixed forever.", "تعالج اللائحة المجمّعات من حجم معيّن داخل نظام البلدية أو بشهادة مستقلة. نقرأ العتبة من الملحق النافذ ولا نحفظها كأنها ثابتة إلى الأبد.", "Положение относит комплексы определённого размера к муниципальной системе или к отдельному сертификату. Порог читаем в действующем приложении и не заучиваем как вечный."),
+         T("Nokta yerleşimi, sakin yönlendirmesi, sözleşme şartnamesi.", "Point layout, resident guidance, and the contract specification.", "ترتيب النقاط وتوجيه السكان ومواصفة العقد.", "Схема точек, подсказки жителям и спецификация договора.")),
+        ("belediye", T("Belediye", "Municipalities", "البلديات", "Муниципалитеты"),
+         T("Toplama, taşıma, aktarma ve bertaraf hizmet alımı.", "Contracts for collection, transport, transfer and disposal.", "عقود الجمع والنقل والتحويل والتخلص.", "Договоры на сбор, перевозку, перегрузку и удаление."),
+         T("2021 değişikliği il belediyelerini ve nüfusu elli binin üzerindeki ilçe belediyelerini üst seviye belge yükümlüleri arasında sayar.", "The 2021 amendment counts provincial municipalities and district municipalities above fifty thousand people among those obliged to hold a higher-level certificate.", "يعدّ تعديل 2021 بلديات المحافظات وبلديات الأقضية فوق خمسين ألف نسمة بين الملتزمة بالشهادة الأعلى.", "Поправка 2021 года относит муниципалитеты иль и районные свыше пятидесяти тысяч жителей к обязанным иметь сертификат более высокого уровня."),
+         T("Teknik şartname, performans kriteri ve rapor ritmi.", "The technical specification, performance criteria and a reporting rhythm.", "المواصفة الفنية ومعايير الأداء وإيقاع التقارير.", "Техническая спецификация, критерии и ритм отчётов.")),
+        ("santiye", T("İnşaat şantiyesi", "Construction sites", "مواقع البناء", "Стройплощадки"),
+         T("Hafriyat, inşaat ve yıkıntı atığı, ambalaj, tehlikeli küçük akımlar.", "Excavation soil, construction and demolition waste, packaging, small hazardous streams.", "تربة الحفر ونفايات البناء والهدم والتغليف وتدفّقات خطرة صغيرة.", "Грунт, строительные и демонтажные отходы, упаковка, небольшие опасные потоки."),
+         T("Hafriyat ve belirli inşaat atığında belediye taşıma-kabul belgesi ve taşıyıcı izin belgesi ayrı rejimdir. Süre ve eşik o yönetmelikten okunur.", "For excavation soil and certain construction wastes, the municipal transport-and-acceptance document and the carrier’s permit are a separate regime. Durations and thresholds are read from that regulation.", "لتربة الحفر وبعض نفايات البناء وثيقة نقل وقبول بلدية وإذن الناقل نظام مستقل. المدد والعتبات تُقرأ من تلك اللائحة.", "Для грунта и части строительных отходов документ муниципалитета на перевозку и приём и разрешение перевозчика — отдельный режим. Сроки и пороги читают в том положении."),
+         T("Şantiye şartnamesi, ayrıştırma noktası ve kayıt.", "A site specification, a sorting point and records.", "مواصفة الموقع ونقطة فرز وسجل.", "Спецификация площадки, точка сортировки и записи.")),
+        ("avm", T("AVM ve ofis", "Malls and offices", "المجمّعات التجارية والمكاتب", "Торговые центры и офисы"),
+         T("Ambalaj, organik, ofis kâğıdı, atık yağ ve elektronik.", "Packaging, organics, office paper, waste oil and electronics.", "تغليف وعضوي وورق مكتب وزيوت نفايات وإلكترونيات.", "Упаковка, органика, офисная бумага, масла и электроника."),
+         T("2021 metni alışveriş merkezlerini üst seviye sıfır atık belgesi yükümlüleri arasında anar. Ofis plazası ortak yönetimle tek belgeye gidebilir; bunu sistem kaydından teyit ederiz.", "The 2021 text names shopping centres among those obliged to hold a higher-level zero-waste certificate. An office plaza with shared management may go to one certificate; we confirm that from the system record.", "يذكر نص 2021 مراكز التسوق بين الملتزمة بالشهادة الأعلى. قد يذهب مجمع مكاتب بإدارة مشتركة إلى شهادة واحدة؛ نؤكّد ذلك من سجل النظام.", "Текст 2021 года называет торговые центры среди обязанных иметь сертификат более высокого уровня. Офисный комплекс с общей управляющей может идти на один сертификат; это подтверждаем записью в системе."),
+         T("Kiracı akışı, ortak alan ve sözleşme kriteri.", "Tenant flows, shared areas and contract criteria.", "تدفّق المستأجرين والمناطق المشتركة ومعايير العقد.", "Потоки арендаторов, общие зоны и критерии договора.")),
+    ]
+
+    def body(lang, current, page):
+        blocks = []
+        for sid, title, wastes, duties, help_ in rows:
+            blocks.append(f"""<section id="{sid}"><h2>{esc(title[lang])}</h2>
+        <p><strong>{esc(T("Tipik atık", "Typical waste", "نفايات معتادة", "Типичные отходы")[lang])}.</strong> {esc(wastes[lang])}</p>
+        <p><strong>{esc(T("Yükümlülük", "Duties", "الواجب", "Обязанность")[lang])}.</strong> {esc(duties[lang])}</p>
+        <p><strong>{esc(T("Bizim hat", "Our line", "خطّنا", "Наша линия")[lang])}.</strong> {esc(help_[lang])}</p></section>""")
+        nav = "".join(f'<li><a href="#{sid}">{esc(title[lang])}</a></li>' for sid, title, *_ in rows)
+        return f"""{hero(page, lang, current, T("Kurum türleri", "Kinds of organisation", "أنواع الجهات", "Типы организаций")[lang], lede[lang])}
+    <div class="wrap layout"><article class="prose">{''.join(blocks)}</article>
+    <aside class="aside"><h2>{esc(UI_ON(lang))}</h2><ul>{nav}</ul><a class="btn" href="{L(lang, current, "assess")}">{esc(T("Tesis türünü yazın", "Name the site", "اذكر نوع المنشأة", "Назовите тип площадки")[lang])}</a></aside>
+    </div>{finish(lang, current)}"""
+
+    return dict(key="sectors", kind="page", h1=h1, crumb=h1,
+                title=T("Sektörler | Almita Atık Yönetimi", "Sectors | Almita Waste Management", "القطاعات | ألمیتا", "Отрасли | Almita"),
+                description=T(
+                    "Sanayi, OSB, otel, hastane, okul, site, belediye, şantiye ve AVM için tipik atık ve yükümlülük. Müşteri adı yoktur.",
+                    "Typical wastes and duties for industry, hotels, hospitals, schools, estates, municipalities, sites and malls. No client names.",
+                    "نفايات وواجبات معتادة للصناعة والفنادق والمستشفيات والمدارس والمجمّعات والبلديات والمواقع والمراكز. بلا أسماء عملاء.",
+                    "Типичные отходы и обязанности: промышленность, отели, больницы, школы, комплексы, муниципалитеты, стройки и ТЦ. Без имён клиентов.",
+                ), body=body)
+
+
+def UI_ON(lang):
+    from engine import UI
+    return UI["on_this"][lang]
+
+
+def esg():
+    h1 = T("ESG ve sürdürülebilirlik verisi", "ESG and sustainability data", "بيانات ESG والاستدامة", "Данные ESG и устойчивости")
+    lede = T(
+        "Atık verisini, sürdürülebilirlik raporunun isteyeceği kırılıma hazırlarız. Güvence denetimi veya derecelendirme yapmayız.",
+        "We prepare waste data in the splits a sustainability report asks for. We do not provide assurance or a rating.",
+        "نجهّز بيانات النفايات بالتقسيم الذي يطلبه تقرير الاستدامة. لا نقدّم ضمانًا ولا تصنيفًا.",
+        "Готовим данные об отходах в разрезах, которые ждёт отчёт об устойчивости. Заверения и рейтинга не даём.",
+    )
+
+    def body(lang, current, page):
+        return f"""{hero(page, lang, current, "GRI 306 · ESRS E5", lede[lang])}
+    <div class="wrap layout"><article class="prose">
+      <p>{esc(T("GRI 306; üretilen atığı, bertaraftan uzaklaştırılanı ve bertarafa gideni, tehlikeli ve tehlikesiz ile tesis içi ve tesis dışı kırılımında ister. ESRS E5, kaynak çıkışlarını sorar. Sera gazı protokolünde Scope 3 kategori 5, operasyonda oluşan atığın yöntemine bakar. CSRD kapsamındaki bir alıcı, tedarikçisinden bu kırılımı isteyebilir. Türkiye’de KGK sürdürülebilirlik standartları kapsamındaki şirketler de atık verisine ihtiyaç duyabilir. Eşik rakamlarını burada tekrarlamıyoruz; güncel tebliğden okunur.", "GRI 306 asks for waste generated, waste diverted from disposal and waste directed to disposal, split by hazardous and non-hazardous and by on-site and off-site. ESRS E5 asks about resource outflows. Under the Greenhouse Gas Protocol, Scope 3 category 5 looks at waste from operations by method. A buyer in scope of CSRD may ask a supplier for these splits. Companies in scope of the Turkish public oversight sustainability standards may need waste data too. We do not repeat threshold figures here; they are read from the current communiqué.", "يطلب GRI 306 النفايات المتولّدة وما حُوِّل عن التخلص وما وُجِّه إلى التخلص، مع فصل الخطِر وغير الخطِر وداخل المنشأة وخارجها. يسأل ESRS E5 عن مخرجات الموارد. الفئة 5 من النطاق 3 تنظر إلى نفايات التشغيل حسب الطريقة. قد يطلب مشترٍ داخل CSRD هذا التقسيم من مورّده. قد تحتاج الشركات داخل معايير الاستدامة التركية إلى بيانات النفايات أيضًا. لا نكرر أرقام العتبات هنا؛ تُقرأ من التبليغ النافذ.", "GRI 306 просит образованные отходы, отведённые от удаления и направленные на удаление, с делением на опасные и неопасные, на площадке и вне её. ESRS E5 спрашивает об исходящих потоках ресурсов. Scope 3 категория 5 смотрит на отходы операций по методу. Покупатель в периметре CSRD может запросить эти разрезы у поставщика. Компаниям в периметре турецких стандартов устойчивости данные тоже могут понадобиться. Пороговые цифры здесь не повторяем: их читают в действующем документе.")[lang])}</p>
+      <h2 id="ne">{esc(T("Ne hazırlarız", "What we prepare", "ماذا نجهّز", "Что готовим")[lang])}</h2>
+      <ul>
+        <li>{esc(T("Tür, tehlikeli olup olmadığı, tesis içi veya dışı, geri kazanım veya bertaraf.", "Type, hazardous or not, on-site or off-site, recovery or disposal.", "النوع، خطِر أو لا، داخل المنشأة أو خارجها، استرجاع أو تخلص.", "Тип, опасный или нет, на площадке или вне, переработка или удаление.")[lang])}</li>
+        <li>{esc(T("Dönem toplamı ve alıcı tesis.", "Period totals and the receiving facility.", "مجموع الفترة والمنشأة المستلمة.", "Итоги периода и принимающая площадка.")[lang])}</li>
+        <li>{esc(T("Rapora girecek tablo. Güvence cümlesi yazmayız.", "A table the report can use. We do not write an assurance sentence.", "جدول يستخدمه التقرير. لا نكتب جملة ضمان.", "Таблица для отчёта. Фразу заверения не пишем.")[lang])}</li>
+      </ul>
+      <p>{esc(T("Almita ERP spesifikasyonunda ESG raporu sonraki fazdadır. Çekirdek modül kayıt ve beyan taslağını tutar; GRI tablosu o fazın işidir. Danışmanlık, veriyi bugünden o kırılıma göre dizmenize yardım eder.", "In the Almita ERP specification the ESG report is a later phase. The core module keeps records and a declaration draft; the GRI table belongs to that later phase. Consultancy helps you arrange the data in these splits now.", "في مواصفة ERP تقرير ESG مرحلة لاحقة. الوحدة النواة تُبقي السجلات ومسودة الإقرار؛ جدول GRI من تلك المرحلة. تساعد الاستشارة على ترتيب البيانات بهذا التقسيم من الآن.", "В спецификации ERP отчёт ESG — следующая фаза. Ядро хранит записи и черновик декларации; таблица GRI относится к той фазе. Консалтинг помогает разложить данные по этим разрезам уже сейчас.")[lang])}</p>
+      <p><a href="{L(lang, current, "erp")}">ERP</a> · <a href="{L(lang, current, "consult")}">{esc(T("Danışmanlık", "Consultancy", "الاستشارات", "Консалтинг")[lang])}</a></p>
+    </article>
+    {aside(lang, '<ol><li><a href="#ne">' + esc(T("Ne hazırlarız", "What we prepare", "ماذا نجهّز", "Что готовим")[lang]) + '</a></li></ol>', L(lang, current, "assess"), T("Veri için yazın", "Write about the data", "اكتب عن البيانات", "Написать о البيانات")[lang])}
+    </div>{finish(lang, current)}"""
+
+    return dict(key="esg", kind="service", service_name=h1, h1=h1, crumb=T("ESG", "ESG", "ESG", "ESG"),
+                title=T("Atık verisi ve ESG raporları | Almita", "Waste data for ESG reports | Almita", "بيانات النفايات لتقارير ESG | ألمیتا", "Данные об отходах для ESG | Almita"),
+                description=T(
+                    "Atık verisini GRI 306, ESRS E5 ve Scope 3 kategori 5 kırılımına hazırlarız. Güvence denetimi yapmayız.",
+                    "We prepare waste data for GRI 306, ESRS E5 and Scope 3 category 5. We do not provide assurance.",
+                    "نجهّز بيانات النفايات لتقسيم GRI 306 وESRS E5 والفئة 5 من النطاق 3. لا نقدّم ضمانًا.",
+                    "Готовим данные для GRI 306, ESRS E5 и Scope 3 категории 5. Заверения не даём.",
+                ), body=body)
+
+
+def pages_a():
+    return [home(), spec(), consult(), impl(), erp(), sectors(), esg()]
+
