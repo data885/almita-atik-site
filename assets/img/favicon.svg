@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Almita Atık Yönetimi">
+  <rect width="64" height="64" rx="16" fill="#071525"/>
+  <path d="M32 12.5c.8 6.2 4.6 10.6 10.6 12.6C36.6 27 32.8 31.4 32 37.6c-.8-6.2-4.6-10.6-10.6-12.5C27.4 23.1 31.2 18.7 32 12.5z" fill="#1AD36A"/>
+  <path d="M32 20.2v16.2" stroke="#071525" stroke-width="2" stroke-linecap="round"/>
+  <path d="M20 40.5c3.2 6.2 8 9.5 12 9.5s8.8-3.3 12-9.5" stroke="#1AD36A" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M43.2 36.2l3.6 4.6-6.2.2" fill="#1AD36A"/>
+  <path d="M20.8 36.2l-3.6 4.6 6.2.2" fill="#1AD36A"/>
+</svg>
