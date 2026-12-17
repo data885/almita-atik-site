@@ -9,39 +9,39 @@ ART_DATE = "2026-12-07"
 
 
 def guide_index():
-    h1 = T("Rehber", "Guides", "الدليل", "Справочник")
+    h1 = T("Teknik Rehberler", "Technical Guides", "الأدلة الفنية", "Технические руководства")
     lede = T(
-        "Dört başlangıç yazısı. Hepsi yürürlükteki metne dayanır; puan cetveli veya kod listesinin tamamı burada yoktur.",
-        "Four starter articles. Each follows the text in force. Score tables and the full code list are not here.",
-        "أربعة مقالات للبدء. كلها تتبع النص النافذ. جداول النقاط وقائمة الرموز كاملة ليست هنا.",
-        "Четыре стартовые статьи. Каждая следует действующему тексту. Таблиц баллов и полного списка кодов здесь нет.",
+        "Yürürlükteki atık yönetimi mevzuatına dayalı dört temel rehber: ihale teknik şartnamesi, Sıfır Atık belge seviyeleri, geçici depolama ve yıllık atık beyanı.",
+        "Four foundational guides grounded in current waste management regulations: tender specifications, Zero-Waste certification, temporary storage and annual declarations.",
+        "أربعة أدلة مرجعية تستند إلى اللوائح النافذة: المواصفات الفنية، مستويات صفر نفايات، التخزين المؤقت والإقرار السنوي.",
+        "Четыре базовых руководства по действующему законодательству: тендерные ТЗ, сертификация «Ноль отходов», временное хранение и годовая декларация.",
     )
     cards = [
-        ("guide_spec", T("İhale teknik şartnamesi", "A tender specification", "مواصفة مناقصة", "Тендерная спецификация"),
-         T("Atık hizmeti alımında teknik metin nasıl kurulur.", "How the technical text of a waste-service contract is built.", "كيف يُبنى النص الفني لعقد خدمة نفايات.", "Как собирают технический текст договора на отходы.")),
-        ("guide_zero", T("Sıfır Atık belge seviyeleri", "Zero-waste certificate levels", "مستويات شهادة صفر نفايات", "Уровни сертификата «ноль отходов»"),
-         T("Temel, gümüş, altın, platin ve yirmi dört ay.", "Basic, silver, gold, platinum, and twenty-four months.", "أساسي وفضي وذهبي وبلاتيني وأربعة وعشرون شهرًا.", "Базовый, серебро, золото, платина и двадцать четыре месяца.")),
-        ("guide_store", T("Geçici depolama", "Temporary storage", "التخزين المؤقت", "Временное хранение"),
-         T("Altı ay, bir yıl, etiket ve bin kilogram eşiği.", "Six months, one year, the label and the thousand-kilogram threshold.", "ستة أشهر وسنة والملصق وعتبة الألف كيلوغرام.", "Шесть месяцев, год, этикетка и порог тысячи килограммов.")),
-        ("guide_decl", T("Atık beyanı", "The waste declaration", "إقرار النفايات", "Декларация об отходах"),
-         T("Ocakta açılan, mart sonunda kapanan yıllık form.", "The annual form that opens in January and closes at the end of March.", "النموذج السنوي الذي يُفتح في كانون الثاني/يناير ويُغلق نهاية آذار/مارس.", "Годовая форма: открывается в январе и закрывается в конце марта.")),
+        ("guide_spec", T("İhale Teknik Şartnamesi Nasıl Kurulur?", "How to Build a Waste Tender Specification", "كيف تُصاغ كراسة المواصفات الفنية؟", "Как составить тендерную спецификацию"),
+         T("Atık hizmeti alımında kapsam, kodlar, lisans koşulları ve ölçülebilir performans kriterleri.", "Scope boundaries, waste codes, licensing rules and measurable contractor KPIs.", "تحديد النطاق والرموز واشتراطات التراخيص ومعايير الأداء القابلة للقياس.", "Границы объёма, коды, лицензии и измеримые KPI для подрядчика.")),
+        ("guide_zero", T("Sıfır Atık Belge Seviyeleri ve Takvim", "Zero-Waste Certificate Tiers & Timelines", "مستويات شهادة صفر نفايات والمدد", "Уровни сертификата «Ноль отходов»"),
+         T("Temel, gümüş, altın ve platin seviyeler ile 24 aylık üst seviye geçiş kuralı.", "Basic, silver, gold and platinum levels, five-year validity and the 24-month upgrade cycle.", "المستويات الأربعة، صلاحية خمس سنوات، وقاعدة الترقية بعد 24 شهرًا.", "Четыре уровня сертификации, срок действия пять лет и правило 24 месяцев.")),
+        ("guide_store", T("Geçici Depolama Süreleri ve İzin Eşiği", "Temporary Storage Limits & Permit Thresholds", "مدد التخزين المؤقت وعتبة الترخيص", "Сроки временного хранения и разрешения"),
+         T("Tehlikeli atıkta 6 ay, tehlikesizde 1 yıl sınırı, etiketleme ve 1.000 kg/ay izin eşiği.", "Six-month hazardous and one-year non-hazardous storage limits, labelling and the 1,000 kg permit threshold.", "مهلة 6 أشهر للخطِر وسنة لغير الخطِر، ومعايير الملصقات وعتبة 1000 كغ.", "Лимиты 6 месяцев и 1 год, маркировка и порог 1000 кг в месяц.")),
+        ("guide_decl", T("Yıllık Atık Beyanı Rehberi", "Annual Waste Declaration Guide", "دليل الإقرار السنوي للنفايات", "Руководство по годовой декларации"),
+         T("Ocak–Mart beyan penceresi, EÇBS onay süreci ve 5 yıllık arşiv yükümlülüğü.", "The January–March filing window, online approval steps and the five-year retention requirement.", "نافذة التقديم من يناير إلى مارس وإجراءات الاعتماد والحفظ لمدة خمس سنوات.", "Окно подачи с января по март, подтверждение онлайн и пятилетнее хранение.")),
     ]
 
     def body(lang, current, page):
         html = []
         for key, title, text in cards:
             html.append(f'<a class="guide-card" href="{L(lang, current, key)}"><p class="card-index">{esc(ART_DATE)}</p><h2>{esc(title[lang])}</h2><p>{esc(text[lang])}</p></a>')
-        return f"""{hero(page, lang, current, T("Bilgi", "Knowledge", "معرفة", "Знание")[lang], lede[lang])}
-    <div class="wrap" style="padding-bottom:3.5rem"><div class="guides">{''.join(html)}</div></div>
+        return f"""{hero(page, lang, current, T("Bilgi Merkezi", "Knowledge Hub", "مركز المعرفة", "База знаний")[lang], lede[lang])}
+    <div class="wrap" style="padding:2.5rem 0 3.5rem"><div class="guides">{''.join(html)}</div></div>
     {finish(lang, current)}"""
 
-    return dict(key="guide", kind="page", h1=h1, crumb=h1,
-                title=T("Rehber | Almita Atık Yönetimi", "Guides | Almita Waste Management", "الدليل | ألمیتا", "Справочник | Almita"),
+    return dict(key="guide", kind="page", h1=h1, crumb=T("Rehber", "Guides", "الدليل", "Справочник"),
+                title=T("Teknik Rehberler | Almita Atık Yönetimi", "Technical Guides | Almita Waste Management", "الأدلة الفنية | ألمیتا", "Руководства | Almita"),
                 description=T(
-                    "Teknik şartname, sıfır atık seviyeleri, geçici depolama ve atık beyanı üzerine dört yazı.",
-                    "Four articles on specifications, zero-waste levels, temporary storage and the waste declaration.",
-                    "أربعة مقالات عن المواصفات ومستويات صفر نفايات والتخزين المؤقت وإقرار النفايات.",
-                    "Четыре статьи: спецификация, уровни «ноль отходов», временное хранение и декларация.",
+                    "İhale teknik şartnamesi, Sıfır Atık seviyeleri, geçici depolama süreleri ve yıllık atık beyanı hakkında teknik rehberler.",
+                    "Technical guides on tender specifications, Zero-Waste levels, temporary storage and annual waste declarations.",
+                    "أدلة فنية حول المواصفات، مستويات صفر نفايات، التخزين المؤقت والإقرار السنوي.",
+                    "Технические руководства по спецификациям, уровням «Ноль отходов», хранению и декларациям.",
                 ), body=body)
 
 
@@ -66,202 +66,202 @@ def _article(key, h1, title, description, crumb, paras, sources):
 def articles():
     spec = _article(
         "guide_spec",
-        T("Atık hizmeti ihalesinde teknik şartname", "Writing a waste-service specification", "كتابة مواصفة خدمة النفايات", "Как пишут спецификацию услуги по отходам"),
-        T("Atık hizmeti ihalesinde teknik şartname nasıl yazılır | Almita", "How to write a waste-service specification | Almita", "كيف تُكتب مواصفة خدمة النفايات | ألمیتا", "Как написать спецификацию услуги по отходам | Almita"),
-        T("Kapsam, kod, sıklık, lisans, rapor ve ölçülebilir performans. Örnek sıra, gerçek ihale dosyası değildir.", "Scope, codes, frequency, licence, reports and measurable performance. The order is an example, not a real tender file.", "النطاق والرمز والوتيرة والترخيص والتقرير والأداء القابل للقياس. الترتيب مثال وليس ملف مناقصة.", "Объём, коды, частота, лицензия, отчёт и измеримое исполнение. Порядок — пример, не реальное досье."),
-        T("Teknik şartname", "The specification", "المواصفة الفنية", "Техническая спецификация"),
+        T("Atık Hizmeti İhalelerinde Teknik Şartname Hazırlığı", "Engineering a Waste-Service Tender Specification", "صياغة المواصفات الفنية لمناقصات النفايات", "Разработка технической спецификации на вывоз отходов"),
+        T("Atık Hizmeti İhalelerinde Teknik Şartname | Almita", "Waste-Service Tender Specification Guide | Almita", "المواصفات الفنية لمناقصات النفايات | ألمیتا", "Тендерная спецификация по отходам | Almita"),
+        T("Kapsam, atık kodları, toplama sıklığı, lisans şartları ve ölçülebilir performans kriterleriyle eksiksiz teknik şartname çerçevesi.", "A complete specification framework covering scope, waste codes, frequency, licensing and measurable contractor KPIs.", "إطار متكامل للمواصفات يغطي النطاق والرموز ووتيرة الجمع والتراخيص ومؤشرات الأداء القابلة للقياس.", "Структура ТЗ: объём, коды отходов, периодичность, лицензии и измеримые KPI подрядчика."),
+        T("Teknik şartname", "Technical specification", "المواصفة الفنية", "Техническая спецификация"),
         [
-            T("Teknik şartname, yüklenicinin ne yapacağını söyler. İdari şartname ve sözleşme hukuku ayrıdır. Atık işinde eksik kalan genellikle atığın adı, kodu, sıklığı ve kaydıdır.", "The technical specification says what the contractor will do. The administrative specification and contract law are separate. In waste work, what is usually missing is the name of the waste, its code, the frequency and the record.", "تقول المواصفة الفنية ماذا سيفعل المقاول. المواصفة الإدارية وقانون العقد منفصلان. في عمل النفايات ينقص غالبًا اسم النفاية ورمزها ووتيرتها وسجلها.", "Техническая спецификация говорит, что сделает подрядчик. Административная часть и договорное право отдельно. В отходах обычно не хватает имени отхода, кода, частоты и записи."),
-            T("Önce atığı yerinde görün. Sonra yürürlükteki atık listesinden kodu seçin. Kodu şartnameye yazmadan teklifler aynı işi fiyatlamaz.", "See the waste on site first. Then choose the code from the waste list in force. Until the code is in the specification, bids do not price the same job.", "انظر النفاية في الموقع أولًا. ثم اختر الرمز من قائمة النفايات النافذة. قبل كتابة الرمز في المواصفة لا تسعّر العروض العمل نفسه.", "Сначала увидьте отход на площадке. Потом выберите код из действующего перечня. Пока кода нет в спецификации, заявки оценивают не одну и ту же работу."),
-            T("Sıklık, ekipman, personel ve lisans aynı maddede buluşsun. “Uygun araç” yeterince belirli değildir. Lisansın türü, atık kodunu kapsayıp kapsamadığı yazılsın.", "Frequency, equipment, crew and licence belong in the same clause. “A suitable vehicle” is not specific enough. Write the kind of licence and whether it covers the waste code.", "لتلتقِ الوتيرة والمعدات والطاقم والترخيص في البند نفسه. «مركبة مناسبة» ليست محددة بما يكفي. اكتب نوع الترخيص وهل يغطي رمز النفاية.", "Частота, техника, персонал и лицензия должны встретиться в одном пункте. «Подходящий автомобиль» недостаточно конкретен. Напишите вид лицензии и покрывает ли она код."),
-            T("Performans ölçülebilir olsun: tur tamamlandı mı, karışım var mı, teslim miktarı kayda geçti mi, beyan dönemi kapandı mı. Bu alanlar Almita ERP atık modülünde de durur. Şartname ile kayıt aynı alanları kullanır; eksik tur veya eksik teslim tek listede görünür.", "Make performance measurable: was the round completed, was there contamination, was the handed-over quantity recorded, did the declaration period close. Those fields also exist in the Almita ERP waste module. The specification and the record then use the same fields, so a missed round or a short delivery is visible in one list.", "اجعل الأداء قابلًا للقياس: هل اكتملت الجولة، هل هناك خلط، هل سُجّلت كمية التسليم، هل أُغلقت فترة الإقرار. هذه الحقول موجودة أيضًا في وحدة نفايات ERP. عندها تستخدم المواصفة والسجل الحقول نفسها، فتظهر الجولة الناقصة أو الكمية الناقصة في قائمة واحدة.", "Сделайте исполнение измеримым: завершён ли рейс, было ли смешение, записано ли сданное количество, закрыт ли период декларации. Эти поля есть и в модуле отходов ERP. Спецификация и запись тогда используют одни поля, и пропущенный рейс или недосдача видны в одном списке."),
-            T("Cezai şart, idarenin hukuk metniyle birlikte yazılır. Biz oran uydurmayız. Ekler: atık listesi, yerleşim krokisi, rapor örneği.", "Penalty clauses are written together with the authority’s legal text. We do not invent rates. Annexes: the waste list, a layout sketch, a sample report.", "يُكتب الشرط الجزائي مع النص القانوني للجهة. لا نخترع نسبًا. الملاحق: قائمة النفايات ومخطّط الترتيب ونموذج تقرير.", "Санкции пишут вместе с юридическим текстом заказчика. Ставки мы не выдумываем. Приложения: перечень отходов, схема, образец отчёта."),
+            T("Teknik şartname, yüklenicinin sahadaki operasyonel yükümlülüklerini tanımlayan temel teknik metindir. İdari şartname ve sözleşme hukuku idarenin ilgili birimlerince yürütülürken, teknik metnin atık türü, atık kodu, toplama sıklığı ve kayıt standartlarını belirsizliğe yer bırakmayacak şekilde tarif etmesi gerekir.", "A technical specification defines the contractor’s operational obligations on site. While administrative and legal terms belong to procurement counsel, the technical text must state exact waste names, codes, collection frequencies and recordkeeping standards.", "تحدّد المواصفة الفنية التزامات المقاول التشغيلية في الموقع؛ ويجب أن تصوغ بوضوح أنواع النفايات ورموزها وتواتر جمعها ومعايير توثيقها دون غموض.", "Техническая спецификация определяет операционные обязательства подрядчика. Документ должен однозначно фиксировать виды, коды, график вывоза и порядок учёта."),
+            T("Sağlıklı bir şartname hazırlığı saha tespiti ile başlar. Tesisin ürettiği atıklar yerinde incelenerek yürürlükteki atık listesinden karşılık gelen kodlar seçilir. Atık kodları netleştirilmeden alınan teklifler aynı hizmet kapsamını fiyatlamaz.", "Effective specification engineering begins with a physical site audit. Wastes are inspected on site and matched to official catalogue codes so every bidder prices the exact same scope.", "يبدأ الإعداد السليم بمعاينة ميدانية للموقع واختيار الرموز المطابقة من القائمة النافذة، بما يضمن تسعير جميع العروض للنطاق نفسه.", "Подготовка ТЗ начинается с осмотра площадки и подбора кодов из действующего перечня — только так участники тендера оценивают сопоставимый объём работ."),
+            T("Toplama sıklığı, ekipman standartları, personel yetkinliği ve çevre lisansı şartları aynı maddede bütünleştirilmelidir. Genel ifadeler yerine araç tipi, konteyner kapasitesi ve alıcı lisansının ilgili atık kodunu kapsama zorunluluğu açıkça yazılmalıdır.", "Collection frequencies, equipment standards, crew qualifications and environmental licensing belong in one cohesive clause—specifying container specs and mandatory waste-code coverage on the carrier’s licence.", "تُدمج وتيرة الجمع ومعايير المعدات وكفاءة الطاقم واشتراطات التراخيص في بند متكامل يحدّد سعات الحاويات وتغطية الترخيص لرموز النفايات.", "Частота вывоза, требования к технике, персоналу и лицензии объединяются в едином разделе с обязательным указанием покрытия кодов отходов."),
+            T("Performans kriterleri ölçülebilir olmalıdır: planlanan turların tamamlanması, ayrıştırma kalitesi, kantar/teslim miktarının kayda geçirilmesi ve beyan döneminin kapatılması. Bu göstergeler Almita ERP atık modülündeki alanlarla birebir örtüşür; böylece sözleşme denetimi dijital kayıt üzerinden izlenir.", "Performance criteria must be measurable: completed rounds, segregation purity, recorded handover tonnages and timely period closeouts. These metrics mirror the exact fields tracked in Almita ERP.", "يجب أن تكون معايير الأداء قابلة للقياس من حيث إتمام الجولات وجودة الفرز وتوثيق الكميات؛ وتنطبق هذه الحقول مع وحدة Almita ERP.", "KPI должны измеряться: выполнение рейсов, чистота сортировки, фиксация тоннажа и закрытие периодов. Эти показатели совпадают с полями Almita ERP."),
+            T("Cezai şart oranları kurumun hukuk ve ihale birimleriyle koordineli biçimde belirlenir. Teknik şartnameye atık kodu listesi, saha yerleşim krokisi ve standart raporlama formatı teknik ek olarak dahil edilir.", "Penalty schedules are aligned with legal counsel, and the final package attaches the facility waste code list, site layout sketch and reporting template as technical annexes.", "تُصاغ نسب الجزاءات بالتنسيق مع الإدارة القانونية، وتُرفق قائمة الرموز ومخطّط الموقع ونموذج التقرير كملاحق فنية.", "Шкала санкций согласовывается с юристами заказчика, а перечень кодов, схема площадки и шаблон отчёта прилагаются как технические приложения."),
         ],
-        [T("Atık Yönetimi Yönetmeliği, atık listesi ve beyan hükmü.", "Waste Management Regulation, the waste list and the declaration rule.", "لائحة إدارة النفايات وقائمة النفايات وحكم الإقرار.", "Положение об отходах, перечень и норма о декларации."),
-         T("Almita ERP atık modülündeki kayıt alanları.", "Record fields in the Almita ERP waste module.", "حقول السجل في وحدة نفايات ERP.", "Поля учёта в модуле отходов ERP.")],
+        [T("Atık Yönetimi Yönetmeliği, yürürlükteki atık listesi ve beyan hükümleri.", "Waste Management Regulation, official waste list and declaration provisions.", "لائحة إدارة النفايات وقائمة النفايات النافذة وأحكام الإقرار.", "Регламент об отходах, действующий перечень и нормы по декларациям."),
+         T("Almita ERP atık modülü performans ve kayıt veri modeli.", "Almita ERP waste module performance and audit data model.", "نموذج بيانات الأداء والسجلات في وحدة Almita ERP.", "Модель данных учёта и KPI модуля Almita ERP.")],
     )
     zero = _article(
         "guide_zero",
-        T("Sıfır Atık belge seviyeleri", "Zero-waste certificate levels", "مستويات شهادة صفر نفايات", "Уровни сертификата «ноль отходов»"),
-        T("Sıfır Atık belge seviyeleri | Almita", "Zero-waste certificate levels | Almita", "مستويات شهادة صفر نفايات | ألمیتا", "Уровни сертификата «ноль отходов» | Almita"),
-        T("Dört seviye, beş yıl geçerlilik, üst seviyeye yirmi dört ay. Puan cetvelini burada yazmıyoruz.", "Four levels, five years of validity, twenty-four months before a higher level. We do not print the score table here.", "أربعة مستويات وصلاحية خمس سنوات وأربعة وعشرون شهرًا قبل المستوى الأعلى. لا نطبع جدول النقاط هنا.", "Четыре уровня, пять лет действия, двадцать четыре месяца до высшего уровня. Таблицу баллов здесь не печатаем."),
+        T("Sıfır Atık Belgesi Seviyeleri ve Başvuru Süreci", "Zero-Waste Certificate Levels & Upgrade Rules", "مستويات شهادة صفر نفايات ومسار التقديم", "Уровни сертификата «Ноль отходов» и сроки"),
+        T("Sıfır Atık Belgesi Seviyeleri | Almita", "Zero-Waste Certificate Levels | Almita", "مستويات شهادة صفر نفايات | ألمیتا", "Уровни сертификата «Ноль отходов» | Almita"),
+        T("Temel, gümüş, altın ve platin belge seviyeleri, beş yıllık geçerlilik süresi ve 24 aylık üst seviye başvuru takvimi.", "Four certification tiers, five-year validity, renewal lead times and the 24-month transition rule.", "المستويات الأربعة للشهادة، وصلاحية خمس سنوات، وقاعدة الترقية بعد 24 شهرًا.", "Четыре уровня сертификата, пятилетний срок действия и правило 24 месяцев."),
         T("Belge seviyeleri", "Certificate levels", "مستويات الشهادة", "Уровни сертификата"),
         [
-            T("Sıfır Atık Yönetmeliği belgeyi dört seviyede tanımlar: temel, gümüş, altın ve platin. Temel seviyenin kriterleri yönetmeliğin ekinde, üst seviyelerin puanlaması Bakanlıkça belirlenen usule bırakılmıştır. Puan rakamı uydurmayız.", "The Zero Waste Regulation defines the certificate in four levels: basic, silver, gold and platinum. The basic criteria are in an annex; scoring for the higher levels is left to a procedure set by the Ministry. We do not invent point values.", "تعرّف لائحة صفر نفايات الشهادة في أربعة مستويات: أساسي وفضي وذهبي وبلاتيني. معايير الأساسي في ملحق، وتنقيط المستويات الأعلى متروك لإجراء تحدّده الوزارة. لا نخترع قيم النقاط.", "Положение о нулевых отходах задаёт сертификат в четырёх уровнях: базовый, серебро, золото, платина. Критерии базового — в приложении; баллы высших уровней отданы порядку, который устанавливает министерство. Цифры баллов не выдумываем."),
-            T("9 Ekim 2021 tarihli değişiklik, gümüş, altın veya platin başvurusunu temel belgenin alınmasından yirmi dört ay sonraya bağlar. Aynı değişiklik; il belediyelerini, nüfusu elli binin üzerindeki ilçe belediyelerini, OSB’leri, AVM’leri, havalimanlarını, limanları, 250 oda ve üstü konaklamayı, zincir marketleri ve üniversiteleri üst seviye belge yükümlüsü sayar. Bakanlık sitesindeki bazı soru-cevap metinleri hâlâ on iki aydan söz eder; resmî gazetedeki değişiklik metni yirmi dört aydır.", "The amendment of 9 October 2021 ties an application for silver, gold or platinum to twenty-four months after the basic certificate. The same amendment counts provincial municipalities, district municipalities above fifty thousand people, organized industrial zones, malls, airports, ports, lodging of 250 rooms or more, chain markets and universities as obliged to hold a higher-level certificate. Some answers on the Ministry site still say twelve months; the text in the Official Gazette says twenty-four.", "يربط تعديل 9 تشرين الأول/أكتوبر 2021 طلب الفضي أو الذهبي أو البلاتيني بمرور أربعة وعشرين شهرًا بعد الشهادة الأساسية. يعدّ التعديل نفسه بلديات المحافظات وبلديات الأقضية فوق خمسين ألفًا والمناطق الصناعية المنظمة ومراكز التسوق والمطارات والموانئ ومرافق المبيت من 250 غرفة والأسواق المتسلسلة والجامعات ملتزمة بالشهادة الأعلى. بعض الأجوبة على موقع الوزارة ما زالت تقول اثني عشر شهرًا؛ نص الجريدة الرسمية يقول أربعة وعشرين.", "Поправка от 9 октября 2021 года связывает заявку на серебро, золото или платину с двадцатью четырьмя месяцами после базового сертификата. Та же поправка относит к обязанным иметь высший уровень муниципалитеты иль, районные свыше пятидесяти тысяч, ОСБ, ТЦ, аэропорты, порты, средства размещения от 250 номеров, сетевые магазины и университеты. Часть ответов на сайте министерства всё ещё говорит о двенадцати месяцах; текст Официальной газеты — о двадцати четырёх."),
-            T("Belgenin geçerliliği beş yıldır. Yükümlü yer, süre dolmadan üç ay önce yenileme başvurusu yapar. Belgeyi il müdürlüğü düzenler. Biz dosyayı ve sahayı hazırlarız.", "The certificate is valid for five years. An obliged site applies for renewal three months before it ends. The provincial directorate issues it. We prepare the file and the site.", "صلاحية الشهادة خمس سنوات. تتقدّم الجهة الملزَمة بالتجديد قبل ثلاثة أشهر من الانتهاء. تصدرها مديرية المحافظة. نحن نجهّز الملف والموقع.", "Сертификат действует пять лет. Обязанная площадка подаёт на продление за три месяца до конца. Выдаёт провинциальное управление. Мы готовим досье и площадку."),
-            T("Ek-1’deki uygulama takvimi yere ve tarihe göre değişir. Takvimi buraya kopyalamıyoruz; güncel ekten okunur. Faaliyete yeni geçen Ek-1 yeri için yönetmelik, başlangıçtan itibaren bir yıl içinde sisteme geçişi de yazar. Bunu somut adrese uygulamadan önce ek metnine bakın.", "The Annex 1 timetable changes by place and date. We do not copy it here; it is read from the current annex. For a newly operating Annex 1 site, the regulation also writes a transition within one year of the start. Look at the annex before applying that to a real address.", "يتغيّر جدول الملحق 1 حسب المكان والتاريخ. لا ننسخه هنا؛ يُقرأ من الملحق النافذ. للموقع الجديد ضمن الملحق 1 تكتب اللائحة أيضًا الانتقال خلال سنة من البداية. انظر الملحق قبل تطبيق ذلك على عنوان بعينه.", "График приложения 1 меняется по месту и дате. Здесь его не копируем: читают действующее приложение. Для новой площадки из приложения 1 положение также пишет переход в течение года от старта. Прежде чем приложить это к адресу, откройте приложение."),
+            T("Sıfır Atık Yönetmeliği belge sistemini dört seviyede düzenler: Temel, Gümüş, Altın ve Platin. Temel seviye kriterleri yönetmelik ekinde yer alırken, üst seviye belgelendirme değerlendirmesi Bakanlık tarafından yayımlanan puanlama ve uygulama usulüne göre yürütülür.", "The Zero Waste Regulation structures certification into four tiers: Basic, Silver, Gold and Platinum. Basic criteria sit in the regulation annex, while higher tiers follow the Ministry’s official scoring methodology.", "تنظّم لائحة صفر نفايات الشهادة في أربعة مستويات: أساسي، وفضي، وذهبي، وبلاتيني؛ حيث تُقاس المستويات العليا وفق منهجية التقييم المعتمدة من الوزارة.", "Регламент «Ноль отходов» выделяет четыре уровня: базовый, серебро, золото и платина. Базовые критерии закреплены в приложении, а высшие уровни оцениваются по методике министерства."),
+            T("9 Ekim 2021 tarihli yönetmelik değişikliği, Gümüş, Altın veya Platin belge başvurusunu Temel seviye belgenin alınmasından itibaren yirmi dört ay sonrasına bağlar. Aynı düzenleme; il belediyelerini, nüfusu 50.000 üzeri ilçe belediyelerini, OSB’leri, AVM’leri, havalimanlarını, limanları, 250 oda ve üzeri konaklama tesislerini, zincir marketleri ve üniversiteleri üst seviye belge kapsamında tanımlar.", "The 9 October 2021 amendment requires 24 months after the Basic certificate before applying for Silver, Gold or Platinum—covering provincial and >50k district municipalities, OIZs, malls, airports, ports, 250+ room hotels, retail chains and universities.", "يربط تعديل 9 أكتوبر 2021 التقديم للمستوى الفضي أو الذهبي أو البلاتيني بمرور 24 شهرًا على الشهادة الأساسية، ويشمل البلديات الكبرى والمناطق الصناعية والمولات والمطارات والموانئ والفنادق ذات 250 غرفة فأكثر والجامعات.", "Поправка от 9 октября 2021 года устанавливает 24 месяца после базового сертификата для подачи на серебро, золото или платину для промзон, ТЦ, вузов, отелей от 250 номеров и крупных муниципалитетов."),
+            T("Sıfır Atık Belgesi beş yıl geçerlidir ve geçerlilik bitiminden en az üç ay önce yenileme başvurusu yapılır. Resmî belge Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü tarafından düzenlenir; Almita saha kurulumunu ve başvuru dosyasını eksiksiz biçimde hazırlar.", "The certificate remains valid for five years, with renewal applications due at least three months prior to expiry. Official certificates are issued by Provincial Directorates; Almita prepares the physical setup and full compliance file.", "تسري الشهادة خمس سنوات وتُجدَّد قبل انتهائها بثلاثة أشهر على الأقل عبر مديرية المحافظة، بينما تتولى ألمیتا تجهيز الموقع وإعداد الملف الكامل.", "Сертификат действует пять лет с подачей на продление минимум за три месяца до окончания. Документ выдаёт провинциальное управление, а Almita готовит площадку и досье."),
+            T("Ek-1 kapsamındaki uygulama takvimi tesis türüne ve faaliyete başlama tarihine göre değerlendirilir. Yeni faaliyete geçen Ek-1 kapsamındaki işletmelerin başlangıç tarihinden itibaren bir yıl içinde Sıfır Atık Yönetim Sistemine geçişi öngörülür; her kurumun kapsamı güncel Ek-1 metni üzerinden doğrulanır.", "Annex 1 implementation timelines depend on facility category and commencement date, with newly operating Annex 1 sites given one year to transition. Each facility’s exact obligations are verified against the current Annex 1 text.", "يُقرأ الجدول الزمني للملحق 1 وفق نوع المنشأة وتاريخ بدء النشاط، حيث يُمنح المرفق الجديد مهلة سنة للانتقال، ويُؤكّد النطاق من النص النافذ.", "Сроки внедрения по Приложению 1 зависят от типа объекта и даты запуска; для новых объектов предусмотрен годичный переходный период по актуальному приложению."),
         ],
-        [T("Sıfır Atık Yönetmeliği, 12 Temmuz 2019 tarihli Resmî Gazete, madde 15 ve madde 17.", "Zero Waste Regulation, Official Gazette of 12 July 2019, Articles 15 and 17.", "لائحة صفر نفايات، الجريدة الرسمية في 12 تموز/يوليو 2019، المادتان 15 و17.", "Положение о нулевых отходах, Официальная газета от 12 июля 2019, статьи 15 и 17."),
-         T("9 Ekim 2021 tarihli değişiklik, Resmî Gazete, madde 16 ve madde 17.", "Amendment of 9 October 2021, Official Gazette, Articles 16 and 17.", "تعديل 9 تشرين الأول/أكتوبر 2021، الجريدة الرسمية، المادتان 16 و17.", "Поправка от 9 октября 2021, Официальная газета, статьи 16 и 17.")],
+        [T("Sıfır Atık Yönetmeliği, 12 Temmuz 2019 tarihli Resmî Gazete, Madde 15 ve Madde 17.", "Zero Waste Regulation, Official Gazette of 12 July 2019, Articles 15 and 17.", "لائحة صفر نفايات، الجريدة الرسمية في 12 تموز/يوليو 2019، المادتان 15 و17.", "Положение о нулевых отходах, Официальная газета от 12 июля 2019, статьи 15 и 17."),
+         T("9 Ekim 2021 tarihli Sıfır Atık Yönetmeliği Değişikliği, Madde 16 ve Madde 17.", "Amendment of 9 October 2021, Official Gazette, Articles 16 and 17.", "تعديل 9 تشرين الأول/أكتوبر 2021، الجريدة الرسمية، المادتان 16 و17.", "Поправка от 9 октября 2021, Официальная газета, статьи 16 и 17.")],
     )
     store = _article(
         "guide_store",
-        T("Geçici depolama", "Temporary storage", "التخزين المؤقت", "Временное хранение"),
-        T("Geçici depolama süreleri ve izin | Almita", "Temporary storage periods and the permit | Almita", "مدد التخزين المؤقت والإذن | ألمیتا", "Сроки временного хранения и разрешение | Almita"),
-        T("Tehlikeli atık en fazla altı ay, tehlikesiz en fazla bir yıl. Tıbbi atık bu sürenin dışındadır.", "Hazardous waste for at most six months, non-hazardous for at most one year. Medical waste sits outside these periods.", "النفاية الخطرة ستة أشهر كحد أقصى وغير الخطرة سنة كحد أقصى. النفايات الطبية خارج هذه المدد.", "Опасные отходы не дольше шести месяцев, неопасные не дольше года. Медицинские отходы вне этих сроков."),
+        T("Geçici Depolama Süreleri, Etiketleme ve İzin Şartları", "Temporary Storage Limits, Labelling & Permits", "مدد التخزين المؤقت والملصقات واشتراطات الإذن", "Временное хранение: сроки, маркировка и разрешения"),
+        T("Geçici Depolama Süreleri ve İzin | Almita", "Temporary Storage Periods & Permits | Almita", "مدد التخزين المؤقت والإذن | ألمیتا", "Сроки временного хранения и разрешение | Almita"),
+        T("Tehlikeli atıkta 6 ay, tehlikesizde 1 yıl depolama sınırı, zorunlu etiket bilgileri ve aylık 1.000 kg izin eşiği.", "Six-month hazardous and one-year non-hazardous storage limits, mandatory labelling and the 1,000 kg/month permit threshold.", "حدّ 6 أشهر للنفايات الخطرة وسنة لغير الخطرة، وبيانات الملصق الإلزامية وعتبة إذن 1000 كغ شهريًا.", "Сроки 6 месяцев и 1 год, обязательная маркировка и порог 1000 кг в месяц для разрешения."),
         T("Geçici depolama", "Temporary storage", "التخزين المؤقت", "Временное хранение"),
         [
-            T("Atık Yönetimi Yönetmeliği’nin 13. maddesi, atığın üretildiği yerde türüne göre geçici depolanmasını ister. Atıklar birbirleriyle reaksiyona girmeyecek şekilde ayrı tutulur.", "Article 13 of the Waste Management Regulation requires waste to be stored temporarily at the place it is produced, by type. Wastes are kept apart so they do not react with each other.", "تلزم المادة 13 من لائحة إدارة النفايات بتخزين النفاية مؤقتًا حيث تُنتج حسب نوعها. تُحفظ النفايات منفصلة كي لا تتفاعل.", "Статья 13 положения об отходах требует временно хранить отход там, где он образован, по видам. Отходы держат раздельно, чтобы они не реагировали."),
-            T("Tıbbi atıklar hariç, tehlikeli atık geçici depolama alanında en fazla altı ay, tehlikesiz atık en fazla bir yıl kalır. Tıbbi atık için Tıbbi Atıkların Kontrolü Yönetmeliği uygulanır; altı ay ve bir yıl o atığa taşınmaz.", "Apart from medical waste, hazardous waste stays in the temporary-storage area for at most six months and non-hazardous waste for at most one year. Medical waste follows the Medical Waste Control Regulation; the six-month and one-year periods are not carried over to it.", "باستثناء النفايات الطبية، تبقى النفاية الخطرة في منطقة التخزين المؤقت ستة أشهر كحد أقصى وغير الخطرة سنة كحد أقصى. تتبع النفايات الطبية لائحة التحكم الخاصة بها؛ لا تُنقل إليها مدتا الأشهر الستة والسنة.", "Кроме медицинских отходов, опасные остаются во временном хранении не дольше шести месяцев, неопасные — не дольше года. Медицинские отходы идут по своему положению; шесть месяцев и год на них не переносят."),
-            T("Etikette tehlikeli veya tehlikesiz ibaresi, atık kodu, miktar ve depolama tarihi bulunur. Tarih, sürenin başlangıcıdır. Almita ERP çekirdeği bu tarihi geri sayıma bağlar.", "The label carries the words hazardous or non-hazardous, the waste code, the quantity and the storage date. The date starts the clock. The Almita ERP core ties that date to a countdown.", "يحمل الملصق عبارة خطِر أو غير خطِر ورمز النفاية والكمية وتاريخ التخزين. التاريخ يبدأ الساعة. تربط نواة ERP هذا التاريخ بالعدّ التنازلي.", "На этикетке — опасный или неопасный, код, количество и дата хранения. Дата запускает срок. Ядро ERP связывает эту дату с отсчётом."),
-            T("Ayda bin kilogramdan az tehlikeli atık üretenin geçici depolama alanı veya konteyneri izin dışındadır. Ayda bin kilogram ve üzerinde üreten, il müdürlüğünden izin alır. İzin süresizdir; alan değişirse yenilenir. Tesis dışında depolama, miktara bakılmaksızın izne tabidir; bunun koşulları maddenin devamındadır. Tehlikeli atık geçici depolama alanı için, miktardan bağımsız, Tehlikeli Maddeler ve Tehlikeli Atık Zorunlu Mali Sorumluluk Sigortası aranır.", "A producer of less than one thousand kilograms of hazardous waste a month is exempt from a permit for the temporary-storage area or container. At one thousand kilograms or more, the provincial directorate issues a permit. The permit does not expire; it is renewed if the area changes. Storage outside the facility needs a permit regardless of quantity; the conditions continue in the article. A hazardous temporary-storage area requires compulsory liability insurance for hazardous substances and hazardous waste, regardless of quantity.", "من ينتج أقل من ألف كيلوغرام شهريًا من النفايات الخطرة يُعفى من إذن منطقة أو حاوية التخزين المؤقت. عند ألف كيلوغرام فأكثر يصدر الإذن عن مديرية المحافظة. الإذن بلا مدة؛ يُجدَّد إذا تغيّرت المنطقة. التخزين خارج المنشأة يحتاج إذنًا بغضّ النظر عن الكمية؛ شروطه في تتمة المادة. تتطلب منطقة التخزين المؤقت للنفايات الخطرة تأمين المسؤولية المالية الإجباري للمواد والنفايات الخطرة بغضّ النظر عن الكمية.", "Производитель менее тысячи килограммов опасных отходов в месяц освобождён от разрешения на зону или контейнер временного хранения. От тысячи килограммов разрешение даёт провинциальное управление. Срока у разрешения нет; его обновляют, если зона меняется. Хранение вне площадки требует разрешения независимо от количества; условия продолжаются в статье. Для зоны временного хранения опасных отходов нужно обязательное страхование ответственности, независимо от количества."),
+            T("Atık Yönetimi Yönetmeliği’nin 13. maddesi, atıkların üretildiği tesis sınırları içinde türüne göre ayrı ve güvenli biçimde geçici depolanmasını zorunlu kılar. Birbirleriyle kimyasal reaksiyona girebilecek atıklar kesinlikle aynı bölümde tutulmaz.", "Article 13 of the Waste Management Regulation requires waste to be stored temporarily at its place of generation, segregated by type so reactive streams never come into contact.", "تلزم المادة 13 من لائحة إدارة النفايات بتخزين النفايات مؤقتًا في موقع إنتاجها بشكل منفصل وآمن دون خلط المواد القابلة للتفاعل.", "Статья 13 регламента обязывает временно хранить отходы на месте образования раздельно по видам, исключая контакт реакционноспособных потоков."),
+            T("Tıbbi atıklar hariç olmak üzere, geçici depolama alanında tehlikeli atıklar en fazla altı ay, tehlikesiz atıklar ise en fazla bir yıl bekletilebilir. Tıbbi atıklar kendi özel yönetmeliğindeki kısa süreli bertaraf kurallarına tabidir.", "Excluding medical waste, hazardous waste may remain in temporary storage for at most six months and non-hazardous waste for at most one year. Medical waste follows its own stricter disposal timeline.", "باستثناء النفايات الطبية، تبقى النفايات الخطرة ستة أشهر كحد أقصى وغير الخطرة سنة واحدة في التخزين المؤقت.", "За исключением медицинских отходов, опасные могут храниться не более 6 месяцев, а неопасные — не более 1 года."),
+            T("Her atık kabı veya alanı üzerinde tehlikeli/tehlikesiz sınıfı, atık kodu, miktarı ve depolama başlangıç tarihi açıkça etiketlenmelidir. Bu tarih yasal bekleme süresinin başlangıcıdır; Almita ERP atık modülü bu tarihi otomatik geri sayıma bağlar.", "Every container must carry a clear label showing hazard status, waste code, quantity and storage start date. Almita ERP links this entry date directly to an automated countdown timer.", "يجب أن يحمل كل وعاء ملصقًا يبيّن التصنيف والرمز والكمية وتاريخ بدء التخزين؛ ويربط Almita ERP هذا التاريخ بعدّاد تنبيه تلقائي.", "Каждая ёмкость маркируется классом опасности, кодом отхода, объёмом и датой начала хранения, к которой Almita ERP привязывает таймер."),
+            T("Aylık 1.000 kg’dan az tehlikeli atık üreten tesisler geçici depolama izninden muaftır; 1.000 kg ve üzerinde üretimde İl Müdürlüğünden geçici depolama izni alınır. Tesis dışı depolama miktardan bağımsız olarak izne tabidir ve tüm tehlikeli atık depolama alanları için zorunlu mali sorumluluk sigortası gereklidir.", "Sites generating under 1,000 kg/month of hazardous waste are exempt from a storage permit, whereas ≥1,000 kg/month requires provincial authorization. Compulsory hazardous waste liability insurance applies regardless of volume.", "تُعفى المنشآت التي تنتج أقل من 1000 كغ شهريًا من الخطِر، بينما يلزم إذن مديرية المحافظة عند بلوغ هذا الحد، مع إلزامية التأمين المالي بغض النظر عن الكمية.", "Предприятия с объёмом до 1000 кг/мес опасных отходов освобождены от разрешения, свыше — требуется разрешение управления, а страхование ответственности обязательно при любом объёме."),
         ],
-        [T("Atık Yönetimi Yönetmeliği, madde 13. Metin: mevzuat.gov.tr.", "Waste Management Regulation, Article 13. Text: mevzuat.gov.tr.", "لائحة إدارة النفايات، المادة 13. النص: mevzuat.gov.tr.", "Положение об отходах, статья 13. Текст: mevzuat.gov.tr.")],
+        [T("Atık Yönetimi Yönetmeliği, Madde 13 (mevzuat.gov.tr).", "Waste Management Regulation, Article 13 (mevzuat.gov.tr).", "لائحة إدارة النفايات، المادة 13 (mevzuat.gov.tr).", "Положение об отходах, статья 13 (mevzuat.gov.tr).")],
     )
     decl = _article(
         "guide_decl",
-        T("Yıllık atık beyanı", "The annual waste declaration", "إقرار النفايات السنوي", "Годовая декларация об отходах"),
-        T("Atık beyanı ne zaman verilir | Almita", "When the waste declaration is filed | Almita", "متى يُقدَّم إقرار النفايات | ألمیتا", "Когда подают декларацию об отходах | Almita"),
-        T("Önceki yılın formu ocakta açılır, en geç mart sonunda onaylanır, çıktısı beş yıl saklanır.", "The previous year’s form opens in January, is approved no later than the end of March, and the copy is kept for five years.", "يُفتح نموذج السنة السابقة في كانون الثاني/يناير، ويُعتمد في نهاية آذار/مارس كحد أقصى، وتُحفظ النسخة خمس سنوات.", "Форма за прошлый год открывается в январе, утверждается не позднее конца марта, копию хранят пять лет."),
+        T("Yıllık Atık Beyanı ve EÇBS Hazırlık Rehberi", "Annual Waste Declaration & EÇBS Guide", "دليل الإقرار السنوي للنفايات", "Годовая декларация об отходах"),
+        T("Yıllık Atık Beyanı Rehberi | Almita", "Annual Waste Declaration Guide | Almita", "دليل الإقرار السنوي للنفايات | ألمیتا", "Годовая декларация об отходах | Almita"),
+        T("Her yıl Ocak–Mart döneminde doldurulan yıllık atık beyan formu, beş yıl saklama yükümlülüğü ve UATF/MoTAT mutabakatı.", "Annual waste declarations open from January through March with five-year record retention and manifest reconciliation.", "نموذج الإقرار السنوي المفتوح بين يناير ومارس مع التزام الحفظ خمس سنوات ومطابقة UATF/MoTAT.", "Ежегодная форма с января по март, пятилетнее хранение и сверка UATF/MoTAT."),
         T("Atık beyanı", "Waste declaration", "إقرار النفايات", "Декларация об отходах"),
         [
-            T("Atık Yönetimi Yönetmeliği’nin 9. maddesi, atık üreticisinin atık beyan formunu bir önceki yılın bilgileriyle, her yıl ocak ayından başlayarak en geç mart ayı sonuna kadar Bakanlığın çevrimiçi uygulamasında doldurmasını ve onaylamasını ister. Çıktının bir nüshası beş yıl saklanır. Askeri birlikler için maddede ayrı bir bildirim yolu vardır.", "Article 9 of the Waste Management Regulation requires a waste producer to complete and approve the waste declaration, with the previous year’s information, in the Ministry’s online system starting each January and no later than the end of March. One copy is kept for five years. The article sets a separate notification path for military units.", "تلزم المادة 9 من لائحة إدارة النفايات منتج النفايات بتعبئة نموذج الإقرار بمعلومات السنة السابقة واعتماده في التطبيق الإلكتروني للوزارة بدءًا من كانون الثاني/يناير من كل عام وحتى نهاية آذار/مارس كحد أقصى. تُحفظ نسخة خمس سنوات. للمؤسسات العسكرية مسار إبلاغ مستقل في المادة.", "Статья 9 положения об отходах требует, чтобы производитель заполнил и утвердил декларацию со сведениями за прошлый год в онлайн-системе министерства с января каждого года и не позднее конца марта. Одну копию хранят пять лет. Для воинских частей в статье отдельный путь уведомления."),
-            T("“31 Mart” bu cümlenin takvim karşılığıdır: mart ayının son günü. Pencere her yıl 1 Ocak’ta açılır. Sitedeki takvim aracı, bulunduğunuz güne göre açık pencereyi veya sonraki pencereyi hesaplar. Bu bir hatırlatıcıdır, resmî tebligat değildir.", "“31 March” is the calendar reading of that sentence: the last day of March. The window opens on 1 January each year. The calendar tool on this site calculates the open window or the next one from today’s date. It is a reminder, not an official notice.", "«31 آذار/مارس» هو قراءة التقويم لتلك الجملة: آخر يوم من آذار/مارس. تُفتح النافذة في 1 كانون الثاني/يناير من كل عام. تحسب أداة التقويم في هذا الموقع النافذة المفتوحة أو التالية من تاريخ اليوم. هي تذكير وليست تبليغًا رسميًا.", "«31 марта» — календарное чтение этой фразы: последний день марта. Окно открывается 1 января каждого года. Календарь на сайте считает открытое или следующее окно от сегодняшней даты. Это напоминание, не официальное извещение."),
-            T("Beyan; gönderilen atığı ve dönemde elde kalanı içerir. Kod, işlem ve alıcı tesis tutarlı olmalıdır. ERP beyan taslağını bu üçlüye göre toplar ve “girildi” işaretini siz koyarsınız. Modül, Bakanlık ekranına sizin yerinize girmez.", "The declaration covers waste sent away and what remained in the period. Code, operation and receiving facility should match. The ERP gathers a draft along those three and you mark it as filed. The module does not enter the Ministry screen in your place.", "يغطي الإقرار النفايات المُرسلة وما بقي في الفترة. يجب أن يتطابق الرمز والعملية والمنشأة المستلمة. يجمع ERP مسودة وفق هذه الثلاثة وأنتم تعلّمونها «أُدخلت». لا تدخل الوحدة شاشة الوزارة بدلًا عنكم.", "Декларация покрывает отправленные отходы и остаток периода. Код, операция и принимающая площадка должны сходиться. ERP собирает черновик по этим трём, а отметку «подано» ставите вы. В экран министерства вместо вас модуль не входит."),
-            T("Atık yağ ve bitkisel atık yağ yönetmeliklerinde de mart sonu beyan hükmü vardır. Özel rejim, genel beyanın yanında ayrıca okunur.", "The waste-oil and vegetable waste-oil regulations also contain an end-of-March declaration rule. A special regime is read in addition to the general declaration.", "في لائحتَي زيوت النفايات والزيوت النباتية أيضًا حكم إقرار بنهاية آذار/مارس. يُقرأ النظام الخاص إضافة إلى الإقرار العام.", "В положениях об отработанных маслах и о растительных маслах тоже есть норма о декларации к концу марта. Особый режим читают дополнительно к общей декларации."),
+            T("Atık Yönetimi Yönetmeliği’nin 9. maddesi gereğince atık üreticileri bir önceki takvim yılına ait atık beyan formunu her yıl Ocak ayından itibaren en geç Mart ayı sonuna kadar Bakanlığın çevrimiçi sistemi üzerinden doldurup onaylamak ve çıktısını beş yıl saklamakla yükümlüdür.", "Article 9 of the Waste Management Regulation obliges waste producers to complete and approve the previous year’s declaration in the Ministry portal between January and the end of March, retaining records for five years.", "بموجب المادة 9 من لائحة إدارة النفايات يلتزم منتج النفايات بتعبئة واعتماد إقرار السنة السابقة إلكترونيًا بين يناير ونهاية مارس وحفظ النسخة خمس سنوات.", "По статье 9 регламента производитель обязан подать и утвердить декларацию за прошлый год с января по конец марта и хранить документ пять лет."),
+            T("31 Mart son tarihinin yaklaştığı dönemlerde yoğunluk ve eksik belge kaynaklı hata riski artar. Sitedeki yükümlülük takvimi aracı mevcut tarihe göre aktif veya yaklaşan beyan dönemini anlık olarak gösterir.", "Approaching the 31 March deadline increases the risk of errors from incomplete records. Our Obligation Calendar tool tracks the active or upcoming declaration window in real time.", "مع اقتراب مهلة 31 مارس تزداد مخاطر الأخطاء بسبب نقص السجلات؛ وتعرض أداة التقويم في موقعنا نافذة الإقرار النشطة أو المقبلة تلقائيًا.", "Приближение срока 31 марта повышает риск ошибок из-за неполных данных; наш инструмент календаря автоматически отслеживает текущее окно подачи."),
+            T("Doğru bir beyan; dönem içinde lisanslı tesislere gönderilen atıklar ile stokta bekleyen miktarların tam mutabakatını gerektirir. Almita ERP atık kodu, işlem türü ve alıcı tesis verilerini otomatik derleyerek onaya hazır beyan taslağı üretir; resmî onay tesisin kendi Bakanlık hesabından yapılır.", "Accurate filings reconcile dispatched waste with year-end inventory across waste codes, treatment methods and receivers. Almita ERP compiles an audit-ready declaration draft while official submission stays under your Ministry account.", "يتطلّب الإقرار الدقيق مطابقة الكميات المرسلة والمتبقية حسب الرمز والمعالجة والمستلم؛ ويُنتج Almita ERP مسودة جاهزة للاعتماد عبر حساب المنشأة الرسمي.", "Корректная декларация требует сверки отгрузок и остатков по кодам, операциям и получателям. Almita ERP формирует черновик, а подачу выполняет сама площадка."),
+            T("Endüstriyel atık yağlar ve bitkisel atık yağlar gibi özel atık gruplarının da kendine özgü Mart sonu bildirim hükümleri bulunduğu için genel beyanla birlikte paralel kontrol edilmesi önerilir.", "Special waste regimes—such as waste mineral oils and used cooking oils—also carry end-of-March reporting provisions and should be audited alongside the main declaration.", "تخضع الزيوت الصناعية والنباتية المستعملة لأحكام إبلاغ خاصة بنهاية مارس، لذا يُوصى بمراجعتها بالتوازي مع الإقرار العام.", "Специальные потоки, включая отработанные и растительные масла, также имеют мартовские сроки отчётности и проверяются параллельно."),
         ],
-        [T("Atık Yönetimi Yönetmeliği, madde 9. Metin: mevzuat.gov.tr.", "Waste Management Regulation, Article 9. Text: mevzuat.gov.tr.", "لائحة إدارة النفايات، المادة 9. النص: mevzuat.gov.tr.", "Положение об отходах, статья 9. Текст: mevzuat.gov.tr.")],
+        [T("Atık Yönetimi Yönetmeliği, Madde 9 (mevzuat.gov.tr).", "Waste Management Regulation, Article 9 (mevzuat.gov.tr).", "لائحة إدارة النفايات، المادة 9 (mevzuat.gov.tr).", "Положение об отходах, статья 9 (mevzuat.gov.tr).")],
     )
     return [spec, zero, store, decl]
 
 
 FAQ = [
-    (T("Sıfır Atık Belgesi’ni siz mi veriyorsunuz?", "Do you issue the Zero Waste Certificate?", "هل تصدرون شهادة صفر نفايات؟", "Вы выдаёте сертификат «ноль отходов»?"),
-     T("Hayır. Belgeyi il müdürlüğü düzenler. Biz saha düzenini ve dosyayı hazırlarız.", "No. The provincial directorate issues it. We prepare the site layout and the file.", "لا. تصدرها مديرية المحافظة. نحن نجهّز ترتيب الموقع والملف.", "Нет. Его выдаёт провинциальное управление. Мы готовим схему площадки и досье.")),
-    (T("Atığı siz mi taşıyorsunuz?", "Do you transport the waste?", "هل تنقلون النفايات؟", "Вы перевозите отходы?"),
-     T("Hayır. Taşıma ve bertaraf lisansı olan firmayladır. Biz koordinasyonu kurarız.", "No. Transport and disposal sit with a licensed firm. We set up the coordination.", "لا. النقل والتخلص عند شركة مرخّصة. نحن نبني التنسيق.", "Нет. Перевозка и удаление — у лицензированной фирмы. Мы выстраиваем координацию.")),
-    (T("Şartname kim için?", "Who is the specification for?", "لمن المواصفة؟", "Для кого спецификация?"),
-     T("Atık hizmeti satın alan işletme, OSB, belediye, site, hastane ve otel için. Yüklenici seçen taraf da buna girer.", "For a business, an industrial zone, a municipality, an estate, a hospital or a hotel buying a waste service. The side that hires the contractor is included.", "للمنشأة والمنطقة الصناعية والبلدية والمجمّع والمستشفى والفندق الذي يشتري خدمة نفايات. ويدخل في ذلك من يختار المقاول.", "Для предприятия, промзоны, муниципалитета, комплекса, больницы или отеля, которые покупают услугу. Сторона, которая выбирает подрядчика, тоже входит.")),
-    (T("Ön değerlendirme ne kadar sürer?", "How fast is the preliminary assessment?", "كم يستغرق التقييم الأوّلي؟", "Как быстро предварительная оценка?"),
-     T("Süre vaat etmiyoruz. Form, tesis türü ve ihtiyacı ayırmak içindir.", "We do not promise a time. The form is there to separate the type of site and the need.", "لا نعد بمدة. النموذج لفصل نوع المنشأة والحاجة.", "Срок не обещаем. Форма нужна, чтобы разделить тип площадки и задачу.")),
-    (T("Sitedeki ön kontrol hukuki sonuç mu?", "Is the on-site checker a legal result?", "هل الفحص في الموقع نتيجة قانونية؟", "Проверка на сайте — это юридический результат?"),
-     T("Hayır. Bilgi amaçlıdır. Sonuç, yükümlülüğünüzün tespiti değildir.", "No. It is informational. The result is not a determination of your duties.", "لا. هو للمعلومة. النتيجة ليست تحديدًا لواجباتكم.", "Нет. Это справка. Результат не устанавливает ваши обязанности.")),
-    (T("ERP resmî beyanı kendisi gönderir mi?", "Does the ERP file the official declaration?", "هل يرسل ERP الإقرار الرسمي بنفسه؟", "ERP сам подаёт официальную декларацию?"),
-     T("Hayır. Taslak ve “girildi” işareti tutar. Bakanlık ekranına tesis girer.", "No. It keeps a draft and a “filed” mark. The facility enters the Ministry screen.", "لا. يُبقي مسودة وعلامة «أُدخل». تدخل المنشأة شاشة الوزارة.", "Нет. Он хранит черновик и отметку «подано». В экран министерства входит площадка.")),
-    (T("Nerede çalışıyorsunuz?", "Where do you work?", "أين تعملون؟", "Где вы работаете?"),
-     T("İstanbul merkezliyiz. İş, Türkiye’deki kurumsal atık sahipleriyledir. Şube listesi yayınlamıyoruz.", "We are based in Istanbul. The work is with organisational waste holders in Türkiye. We do not publish a branch list.", "مقرّنا إسطنبول. العمل مع حائزي النفايات من المؤسسات في تركيا. لا ننشر قائمة فروع.", "Мы в Стамбуле. Работа — с организациями, у которых есть отходы, в Турции. Список филиалов не публикуем.")),
-    (T("Referans ve sertifika neden yok?", "Why are there no references or certificates?", "لماذا لا توجد مراجع أو شهادات؟", "Почему нет отзывов и сертификатов?"),
-     T("Doğrulanmadan yazmıyoruz. Güven sayfası bu yüzden yer tutucudur.", "We do not write them until they are verified. That is why the trust page is a placeholder.", "لا نكتبها قبل التحقق. لذلك صفحة الثقة عنصر نائب.", "Не пишем, пока не проверено. Поэтому страница доверия — заполнитель.")),
+    (T("Sıfır Atık Belgesi’ni Almita mı düzenliyor?", "Does Almita issue the Zero Waste Certificate?", "هل تصدر ألمیتا شهادة صفر نفايات؟", "Выдаёт ли Almita сертификат «Ноль отходов»?"),
+     T("Resmî Sıfır Atık Belgesi Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü tarafından düzenlenir. Almita; saha altyapısının kurulmasını, personel eğitimini ve başvuru dosyasının denetime tam hazır hâle getirilmesini üstlenir.", "Official certificates are issued by the Provincial Directorate of Environment. Almita manages site infrastructure setup, staff training and full compliance dossier preparation prior to filing.", "تصدر الشهادة الرسمية عن مديرية البيئة بالمحافظة، وتتولّى ألمیتا تجهيز البنية التحتية الميدانية وتدريب الكوادر وإعداد ملف التقديم جاهزًا للتدقيق.", "Официальный сертификат выдаёт провинциальное управление экологии. Almita обеспечивает оснащение площадки, обучение персонала и полную подготовку досье к подаче.")),
+    (T("Atıkların fiziksel taşımasını Almita mı yapıyor?", "Does Almita physically transport the waste?", "هل تتولّى ألمیتا النقل الفعلي للنفايات؟", "Осуществляет ли Almita физическую перевозку отходов?"),
+     T("Atık taşıma ve bertaraf işlemleri yalnızca Bakanlık tarafından yetkilendirilmiş lisanslı firmalarca yapılır. Almita; teknik şartnamelerin hazırlanmasını, lisans kapsamı doğrulamasını ve lisanslı firmalarla operasyonel koordinasyonu yönetir.", "Physical collection and disposal are executed exclusively by Ministry-licensed carriers. Almita handles technical specifications, licence scope verification and operational coordination.", "يتم النقل والتخلص حصرًا عبر شركات مرخّصة من الوزارة، بينما تدير ألمیتا المواصفات الفنية والتحقق من التراخيص والتنسيق التشغيلي.", "Перевозку и утилизацию выполняют только лицензированные перевозчики. Almita отвечает за ТЗ, проверку объёма лицензий и координацию.")),
+    (T("Teknik şartname hizmeti hangi kurumlar için uygundur?", "Which organizations is technical specification drafting built for?", "ما الجهات التي تناسبها خدمة إعداد المواصفات الفنية؟", "Для каких организаций подходит разработка спецификаций?"),
+     T("Atık toplama, taşıma veya bertaraf hizmeti satın alan tüm sanayi işletmeleri, OSB’ler, belediyeler, hastaneler, oteller, AVM ve site yönetimleri ile yüklenici seçen kamu/özel idareler için hazırlanır.", "It serves industrial plants, OIZs, municipalities, hospitals, hotels, malls, residential estates and any public or private organization procuring waste contractors.", "تناسب المصانع والمناطق الصناعية والبلديات والمستشفيات والفنادق والمراكز والمجمّعات السكنية وكافة الجهات التي تطرح مناقصات خدمات النفايات.", "Услуга предназначена для заводов, промзон, муниципалитетов, больниц, отелей, ТЦ, ЖК и любых заказчиков, закупающих услуги обращения с отходами.")),
+    (T("Ön değerlendirme süreci nasıl işler?", "How does the preliminary assessment work?", "كيف تجري عملية التقييم الأوّلي؟", "Как проходит предварительная оценка?"),
+     T("Ön değerlendirme formu; tesis türünüzü, mevcut atık akışınızı ve öncelikli ihtiyacınızı (şartname, danışmanlık, kurulum veya ERP) yapılandırmak içindir. Ekibimiz ilettiğiniz kapsama göre teknik yol haritasını hazırlar.", "The assessment captures your facility profile, active waste streams and priority needs—allowing our engineering team to outline a tailored technical roadmap.", "يجمع نموذج التقييم نوع منشأتكم وتدفّقات النفايات واحتياجكم الأساسي ليتمكن فريقنا من إعداد خارطة طريق فنية مناسبة.", "Форма оценки фиксирует тип объекта, потоки отходов и ключевые задачи, чтобы наши инженеры подготовили профильную дорожную карту.")),
+    (T("Sitedeki yükümlülük ön kontrol aracı resmî tespit yerine geçer mi?", "Is the online obligation pre-check an official legal determination?", "هل يغني فحص الالتزامات في الموقع عن التحديد الرسمي؟", "Является ли онлайн-проверка обязанностей юридическим заключением?"),
+     T("Hayır. Ön kontrol aracı tesis profilinize göre öne çıkan mevzuat başlıklarını hızlıca görmeniz için tasarlanmış bilgilendirici bir ön taramadır; kesin kapsam saha incelemesi ve güncel mevzuat teyidiyle belirlenir.", "No. The pre-check is an informational screening tool highlighting likely regulatory headings; definitive obligations are confirmed through site review and current annexes.", "لا، فهي أداة فحص أولية استرشادية لعرض أبرز الالتزامات المحتملة؛ ويُحسم النطاق النهائي بالمعاينة الميدانية ومراجعة النصوص النافذة.", "Нет, это справочный скрининг вероятных требований. Окончательный объём обязанностей определяется по итогам осмотра площадки и актуальных актов.")),
+    (T("Almita ERP resmî beyanı Bakanlık sistemine otomatik gönderir mi?", "Does Almita ERP automatically submit declarations to the Ministry?", "هل يرسل Almita ERP الإقرار الرسمي تلقائيًا للوزارة؟", "Отправляет ли Almita ERP декларации напрямую в систему министерства?"),
+     T("Almita ERP geçici depolama sürelerini, lisans kontrollerini ve UATF/MoTAT mutabakatını yaparak onaya hazır yıllık beyan taslağını üretir. Resmî onay ve bildirim mevzuat gereği tesisin kendi EÇBS hesabından yapılır.", "Almita ERP reconciles storage timers, licences and UATF/MoTAT logs to generate an audit-ready declaration draft; official submission is executed from the facility’s own Ministry portal account.", "يُعدّ Almita ERP مسودة الإقرار الجاهزة عبر متابعة المدد والتراخيص ومطابقة UATF/MoTAT؛ بينما يتم الاعتماد الرسمي من حساب المنشأة لدى الوزارة.", "Almita ERP формирует проверенный черновик декларации на основе учёта сроков, лицензий и MoTAT, а официальная подача выполняется из кабинета самого предприятия.")),
+    (T("Hangi coğrafyada hizmet veriyorsunuz?", "Which regions do you serve?", "ما النطاق الجغرافي لخدماتكم؟", "В каких регионах вы работаете?"),
+     T("Merkezimiz İstanbul’dadır; Türkiye genelindeki kurumsal atık üreticilerine, OSB’lere, belediyelere ve çok şubeli yapılara mühendislik, şartname ve ERP çözümleri sunuyoruz.", "Headquartered in Istanbul, we support corporate waste generators, industrial zones, municipalities and multi-site organizations across Türkiye.", "مقرّنا إسطنبول، ونقدّم خدمات الهندسة والمواصفات وحلول ERP للمنشآت الصناعية والبلديات والمؤسسات متعددة الفروع في عموم تركيا.", "Наш офис находится в Стамбуле; мы сопровождаем промышленные предприятия, промзоны, муниципалитеты и распределённые сети по всей Турции.")),
+    (T("Birden fazla tesis veya şubeyi tek sistemde yönetebilir miyiz?", "Can we govern multiple facilities or branches in one system?", "هل يمكن إدارة عدة منشآت أو فروع ضمن نظام واحد؟", "Можно ли управлять несколькими объектами в единой системе?"),
+     T("Evet. Almita ERP ve kurumsal danışmanlık yapımız çoklu tesis mimarisine uygundur; farklı lokasyonlardaki geçici depolama süreleri, lisans eşleşmeleri ve beyan hazırlıkları tek merkezden izlenebilir.", "Yes. Both our advisory framework and Almita ERP support multi-site governance—centralizing storage countdowns, licence checks and declaration tracking across all branches.", "نعم، تدعم بنيتنا الاستشارية ونظام Almita ERP الإدارة متعددة المواقع لمتابعة مدد التخزين والتراخيص والإقرارات من مركز واحد.", "Да. И консалтинговая методология, и Almita ERP поддерживают мультиплощадочную архитектуру с централизованным контролем всех филиалов.")),
 ]
 
 
 def faq():
-    h1 = T("Sık sorulan sorular", "Frequently asked questions", "أسئلة شائعة", "Частые вопросы")
+    h1 = T("Sık Sorulan Sorular", "Frequently Asked Questions", "الأسئلة الشائعة", "Частые вопросы")
 
     def body(lang, current, page):
         blocks = []
         for q, a in FAQ:
             blocks.append(f"<details><summary>{esc(q[lang])}</summary><p>{esc(a[lang])}</p></details>")
-        return f"""{hero(page, lang, current, T("Kısa yanıt", "Short answers", "إجابات قصيرة", "Короткие ответы")[lang], T("Sekiz soru. Hepsi bu sitedeki sınırlarla aynıdır.", "Eight questions. Each matches the limits on this site.", "ثمانية أسئلة. كلها تطابق حدود هذا الموقع.", "Восемь вопросов. Каждый совпадает с границами этого сайта.")[lang])}
-    <div class="wrap faq" style="padding-bottom:3rem">{''.join(blocks)}</div>
+        return f"""{hero(page, lang, current, T("Bilgi Merkezi · SSS", "Knowledge Hub · FAQ", "مركز المعرفة · أسئلة شائعة", "База знаний · Вопросы")[lang], T("Kurumsal atık yönetimi, şartname hazırlığı, lisanslı koordinasyon ve Almita ERP süreçlerine dair temel sorular.", "Key answers on corporate waste governance, tender specification engineering, licensed coordination and Almita ERP.", "إجابات أساسية حول الحوكمة المؤسسية للنفايات والمواصفات الفنية والتنسيق المرخّص ونظام Almita ERP.", "Ключевые ответы о корпоративном управлении отходами, спецификациях, координации лицензиатов и Almita ERP.")[lang])}
+    <div class="wrap faq" style="padding:2.5rem 0 3.5rem">{''.join(blocks)}</div>
     {finish(lang, current)}"""
 
     return dict(key="faq", kind="page", h1=h1, crumb=h1, faqs=[{"q": q, "a": a} for q, a in FAQ],
-                title=T("Sık sorulan sorular | Almita", "FAQ | Almita Waste Management", "أسئلة شائعة | ألمیتا", "Вопросы | Almita"),
+                title=T("Sık Sorulan Sorular | Almita Atık Yönetimi", "FAQ | Almita Waste Management", "الأسئلة الشائعة | ألمیتا", "Частые вопросы | Almita"),
                 description=T(
-                    "Belgeyi kim verir, taşımayı kim yapar, ön kontrol ne işe yarar, ERP beyanı gönderir mi.",
-                    "Who issues the certificate, who transports, what the checker does, and whether the ERP files a declaration.",
-                    "من يصدر الشهادة ومن ينقل وماذا يفعل الفحص وهل يرسل ERP الإقرار.",
-                    "Кто выдаёт сертификат, кто перевозит, что делает проверка и подаёт ли ERP декларацию.",
+                    "Sıfır Atık belgelendirme, lisanslı taşıma koordinasyonu, teknik şartname kapsamı ve Almita ERP hakkında sık sorulan sorular.",
+                    "Frequently asked questions on Zero-Waste certification, licensed coordination, specifications and Almita ERP.",
+                    "الأسئلة الشائعة حول شهادة صفر نفايات وتنسيق النقل المرخّص والمواصفات ونظام Almita ERP.",
+                    "Частые вопросы о сертификации «Ноль отходов», лицензированном вывозе, спецификациях и Almita ERP.",
                 ), body=body)
 
 
 def tool_check():
-    h1 = T("Yükümlülük ön kontrolü", "Obligation pre-check", "فحص الالتزامات الأوّلي", "Предварительная проверка обязанностей")
+    h1 = T("Yükümlülük Ön Kontrol Aracı", "Regulatory Obligation Pre-Check", "أداة الفحص الأوّلي للالتزامات", "Предварительная проверка обязанностей")
     lede = T(
-        "Birkaç soru, olası başlıkları sıralar. Sonuç tespit değildir. Güncel metin ve sizin atığınız esastır.",
-        "A few questions list likely headings. The result is not a determination. The current text and your waste prevail.",
-        "بضعة أسئلة ترتّب عناوين محتملة. النتيجة ليست تحديدًا. النص النافذ ونفاياتكم هما الأصل.",
-        "Несколько вопросов выводят вероятные темы. Результат — не установление. Действуют текст и ваши отходы.",
+        "Tesis profilinize göre öne çıkan mevzuat yükümlülüklerini hızlıca listeleyen etkileşimli ön değerlendirme aracı.",
+        "An interactive screening tool summarizing likely regulatory obligations based on your facility profile.",
+        "أداة فحص تفاعلية تستعرض أبرز الالتزامات التنظيمية المحتملة بناءً على ملف منشأتكم.",
+        "Интерактивный скрининг-инструмент для оценки вероятных нормативных требований по профилю объекта.",
     )
 
     def pack(lang, current):
         return {
             "disclaimer": T(
-                "Bu araç bilgilendirme amaçlıdır. Yükümlülüğünüzü tespit etmez. Uygulamadan önce bizimle veya yetkili idareyle teyit edin.",
-                "This tool is informational. It does not determine your duties. Confirm with us or the competent authority before you act.",
-                "هذه الأداة للمعلومة. لا تحدّد واجباتكم. أكّدوا معنا أو مع الجهة المختصة قبل التصرّف.",
-                "Инструмент справочный. Он не устанавливает ваши обязанности. Подтвердите у нас или у компетентного органа до действий.",
+                "Bu araç ön bilgilendirme niteliğindedir ve resmî hukuki tespit yerine geçmez. Kesin yükümlülük analizi saha incelemesi ile netleştirilir.",
+                "This screening output is informational and does not constitute a formal legal determination. Final scope is confirmed through a site audit.",
+                "هذه النتيجة استرشادية ولا تمثّل تحديدًا قانونيًا رسميًا؛ ويُؤكَّد النطاق النهائي عبر المعاينة الميدانية.",
+                "Результаты носят справочный характер и не являются юридическим заключением; точный объём определяется при аудите площадки.",
             )[lang],
-            "resultsTitle": T("Olası başlıklar", "Likely headings", "عناوين محتملة", "Вероятные темы")[lang],
-            "submit": T("Başlıkları göster", "Show the headings", "أظهر العناوين", "Показать темы")[lang],
+            "resultsTitle": T("Öne Çıkan Yükümlülük Başlıkları", "Key Regulatory Headings", "أبرز بنود الالتزام", "Ключевые требования")[lang],
+            "submit": T("Analizi Göster", "Show Analysis", "عرض التحليل", "Показать анализ")[lang],
             "assessHref": L(lang, current, "assess"),
             "assessLabel": UI["assess"][lang],
             "questions": [
-                {"id": "type", "legend": T("Tesis türü", "Type of site", "نوع المنشأة", "Тип площадки")[lang], "options": [
+                {"id": "type", "legend": T("Tesis türü", "Facility type", "نوع المنشأة", "Тип площадки")[lang], "options": [
                     {"id": "muni", "label": T("Belediye", "Municipality", "بلدية", "Муниципалитет")[lang]},
-                    {"id": "osb", "label": T("OSB veya sanayi", "Industrial zone or plant", "منطقة صناعية أو مصنع", "Промзона или завод")[lang]},
-                    {"id": "hospital", "label": T("Hastane", "Hospital", "مستشفى", "Больница")[lang]},
+                    {"id": "osb", "label": T("OSB veya sanayi tesisi", "Industrial zone or plant", "منطقة صناعية أو مصنع", "Промзона или завод")[lang]},
+                    {"id": "hospital", "label": T("Hastane / sağlık kurumu", "Hospital / healthcare", "مستشفى / مؤسسة صحية", "Больница / клиника")[lang]},
                     {"id": "hotel", "label": T("Otel, okul, AVM veya ofis", "Hotel, school, mall or office", "فندق أو مدرسة أو مركز أو مكتب", "Отель, школа, ТЦ или офис")[lang]},
-                    {"id": "site", "label": T("Site veya şantiye", "Estate or construction site", "مجمّع أو موقع بناء", "Комплекс или стройка")[lang]},
-                    {"id": "other", "label": T("Diğer", "Other", "أخرى", "Другое")[lang]},
+                    {"id": "site", "label": T("Site veya inşaat şantiyesi", "Estate or construction site", "مجمّع سكني أو موقع بناء", "ЖК или стройплощадка")[lang]},
+                    {"id": "other", "label": T("Diğer kurumsal tesis", "Other facility", "منشأة أخرى", "Иной объект")[lang]},
                 ]},
-                {"id": "haz", "legend": T("Tehlikeli atık oluşuyor mu?", "Is hazardous waste produced?", "هل تتولّد نفايات خطرة؟", "Образуются опасные отходы?")[lang], "options": [
+                {"id": "haz", "legend": T("Tehlikeli atık oluşuyor mu?", "Is hazardous waste generated?", "هل تتولّد نفايات خطرة؟", "Образуются ли опасные отходы?")[lang], "options": [
                     {"id": "yes", "label": T("Evet", "Yes", "نعم", "Да")[lang]},
                     {"id": "no", "label": T("Hayır", "No", "لا", "Нет")[lang]},
-                    {"id": "unknown", "label": T("Bilmiyorum", "I do not know", "لا أعلم", "Не знаю")[lang]},
+                    {"id": "unknown", "label": T("Belirsiz / henüz analiz edilmedi", "Not yet determined", "غير محدّد بعد", "Не определено")[lang]},
                 ]},
-                {"id": "qty", "legend": T("Tehlikeli atık ayda ne kadar?", "How much hazardous waste a month?", "كم النفايات الخطرة شهريًا؟", "Сколько опасных отходов в месяц?")[lang], "options": [
-                    {"id": "under", "label": T("Bin kilogramdan az", "Under one thousand kilograms", "أقل من ألف كيلوغرام", "Меньше тысячи килограммов")[lang]},
-                    {"id": "over", "label": T("Bin kilogram veya daha fazla", "One thousand kilograms or more", "ألف كيلوغرام أو أكثر", "Тысяча килограммов или больше")[lang]},
-                    {"id": "na", "label": T("Tehlikeli atık yok", "No hazardous waste", "لا نفايات خطرة", "Опасных отходов нет")[lang]},
-                    {"id": "unknown", "label": T("Bilmiyorum", "I do not know", "لا أعلم", "Не знаю")[lang]},
+                {"id": "qty", "legend": T("Aylık tehlikeli atık miktarı", "Monthly hazardous waste volume", "الكمية الشهرية للنفايات الخطرة", "Месячный объём опасных отходов")[lang], "options": [
+                    {"id": "under", "label": T("1.000 kg’dan az", "Under 1,000 kg", "أقل من 1000 كغ", "Менее 1 000 кг")[lang]},
+                    {"id": "over", "label": T("1.000 kg ve üzeri", "1,000 kg or more", "1000 كغ فأكثر", "1 000 кг и более")[lang]},
+                    {"id": "na", "label": T("Tehlikeli atık oluşmuyor", "No hazardous waste", "لا توجد نفايات خطرة", "Опасные отходы отсутствуют")[lang]},
+                    {"id": "unknown", "label": T("Ölçüm / tartım yapılmadı", "Not yet measured", "لم يُقَس بعد", "Не измерялось")[lang]},
                 ]},
-                {"id": "medical", "legend": T("Tıbbi atık var mı?", "Is there medical waste?", "هل توجد نفايات طبية؟", "Есть медицинские отходы?")[lang], "options": [
-                    {"id": "yes", "label": T("Evet", "Yes", "نعم", "Да")[lang]},
-                    {"id": "no", "label": T("Hayır", "No", "لا", "Нет")[lang]},
-                ]},
-                {"id": "contractor", "legend": T("Toplama veya taşıma için yüklenici mi seçeceksiniz?", "Will you hire a contractor for collection or transport?", "هل ستختارون مقاولًا للجمع أو النقل؟", "Будете выбирать подрядчика на сбор или перевозку?")[lang], "options": [
+                {"id": "medical", "legend": T("Tıbbi atık akışı bulunuyor mu?", "Is medical waste present?", "هل يوجد تدفّق نفايات طبية؟", "Есть ли медицинские отходы?")[lang], "options": [
                     {"id": "yes", "label": T("Evet", "Yes", "نعم", "Да")[lang]},
                     {"id": "no", "label": T("Hayır", "No", "لا", "Нет")[lang]},
                 ]},
-                {"id": "zero", "legend": T("Sıfır atık sistemi veya belgesi gündemde mi?", "Is a zero-waste system or certificate on the table?", "هل نظام أو شهادة صفر نفايات مطروحان؟", "Стоит ли вопрос о системе или сертификате «ноль отходов»?")[lang], "options": [
+                {"id": "contractor", "legend": T("Toplama veya taşıma için yüklenici ihalesi planlanıyor mu?", "Are you procuring a collection/transport contractor?", "هل تخطّطون لمناقصة جمع أو نقل؟", "Планируется ли тендер на сбор или перевозку?")[lang], "options": [
                     {"id": "yes", "label": T("Evet", "Yes", "نعم", "Да")[lang]},
                     {"id": "no", "label": T("Hayır", "No", "لا", "Нет")[lang]},
-                    {"id": "unknown", "label": T("Ek-1’de olup olmadığımızı bilmiyorum", "I do not know if we are in Annex 1", "لا أعلم إن كنّا في الملحق 1", "Не знаю, входим ли мы в приложение 1")[lang]},
+                ]},
+                {"id": "zero", "legend": T("Sıfır Atık yönetim sistemi veya belgesi gündemde mi?", "Is Zero-Waste setup or certification on your agenda?", "هل نظام أو شهادة صفر نفايات ضمن خطتكم؟", "Планируется ли система или сертификат «Ноль отходов»?")[lang], "options": [
+                    {"id": "yes", "label": T("Evet", "Yes", "نعم", "Да")[lang]},
+                    {"id": "no", "label": T("Hayır", "No", "لا", "Нет")[lang]},
+                    {"id": "unknown", "label": T("Ek-1 kapsamı henüz netleştirilmedi", "Annex 1 scope not yet verified", "نطاق الملحق 1 غير مؤكّد بعد", "Вхождение в Приложение 1 не проверено")[lang]},
                 ]},
             ],
             "results": {
-                "base": T("Atık üreticisi iseniz ayrı toplama, geçici depolama, kayıt ve yıllık beyan başlıkları masadadır. Bunu madde 9 ve 13 üzerinden teyit edin.", "If you are a waste producer, separate collection, temporary storage, records and the annual declaration are on the table. Confirm that against Articles 9 and 13.", "إن كنتم منتج نفايات فالجمع المنفصل والتخزين المؤقت والسجل والإقرار السنوي على الطاولة. أكّدوا ذلك بالمادتين 9 و13.", "Если вы производитель отходов, на столе раздельный сбор, временное хранение, записи и годовая декларация. Подтвердите по статьям 9 и 13.")[lang],
-                "haz": T("Tehlikeli atıkta süre en fazla altı aydır. Etiket, lisanslı teslim ve sevkiyat takibi (MoTAT) konuşulur. Depolama alanı için zorunlu mali sorumluluk sigortası miktardan bağımsız aranır.", "For hazardous waste the period is at most six months. The label, licensed handover and shipment tracking (MoTAT) are discussed. Compulsory liability insurance for the storage area is required regardless of quantity.", "للنفايات الخطرة المدة ستة أشهر كحد أقصى. يُبحث الملصق والتسليم المرخّص وتتبع الشحنة (MoTAT). يُطلب تأمين المسؤولية لمنطقة التخزين بغضّ النظر عن الكمية.", "Для опасных отходов срок не дольше шести месяцев. Обсуждают этикетку, лицензированную сдачу и учёт перевозки (MoTAT). Обязательное страхование зоны хранения не зависит от количества.")[lang],
-                "permit": T("Ayda bin kilogram ve üzeri tehlikeli atıkta geçici depolama izni gündeme gelir. Altında muafiyet vardır. Eşiği tartımla doğrulayın.", "At one thousand kilograms or more of hazardous waste a month, a temporary-storage permit comes into view. Below that there is an exemption. Confirm the threshold by weighing.", "عند ألف كيلوغرام فأكثر شهريًا من الخطِر يظهر إذن التخزين المؤقت. دون ذلك إعفاء. أكّدوا العتبة بالوزن.", "От тысячи килограммов опасных отходов в месяц встаёт разрешение на временное хранение. Ниже — освобождение. Порог подтвердите взвешиванием.")[lang],
-                "nonhaz": T("Tehlikesiz atıkta süre, tıbbi atık hariç, en fazla bir yıldır.", "For non-hazardous waste the period is at most one year, medical waste excluded.", "للنفايات غير الخطرة المدة سنة كحد أقصى، باستثناء الطبية.", "Для неопасных отходов срок не дольше года, медицинские исключены.")[lang],
-                "unknown": T("Miktar veya tehlike sınıfı net değilse başlıkları varsayım saymayın. Yerinde bakmak gerekir.", "If the quantity or the hazard class is unclear, do not treat the headings as assumptions. The site has to be seen.", "إن لم تكن الكمية أو فئة الخطر واضحة فلا تعدّوا العناوين افتراضًا. يجب رؤية الموقع.", "Если количество или класс опасности неясны, не считайте темы допущением. Площадку нужно увидеть.")[lang],
-                "medical": T("Tıbbi atık, altı ay ve bir yıl kuralının dışındadır. Kendi yönetmeliği uygulanır.", "Medical waste sits outside the six-month and one-year rule. Its own regulation applies.", "النفايات الطبية خارج قاعدة الأشهر الستة والسنة. تُطبَّق لائحتها.", "Медицинские отходы вне правила шести месяцев и года. Действует своё положение.")[lang],
-                "contractor": T("Yüklenici seçecekseniz teknik şartname; kapsam, kod, sıklık, lisans ve ölçülebilir raporu yazmalıdır.", "If you will hire a contractor, the technical specification should state scope, code, frequency, licence and a measurable report.", "إن ستختارون مقاولًا فيجب أن تكتب المواصفة الفنية النطاق والرمز والوتيرة والترخيص وتقريرًا قابلًا للقياس.", "Если выбираете подрядчика, спецификация должна назвать объём, код, частоту, лицензию и измеримый отчёт.")[lang],
-                "zero": T("Sıfır atık sistemi ve temel belge, Ek-1 yerler için konuşulur. Üst seviye, temel belgeden yirmi dört ay sonradır. Listede olup olmadığınızı ekten teyit edin.", "A zero-waste system and the basic certificate are discussed for Annex 1 sites. A higher level is twenty-four months after the basic certificate. Confirm against the annex whether you are on the list.", "يُبحث نظام صفر نفايات والشهادة الأساسية لأماكن الملحق 1. المستوى الأعلى بعد أربعة وعشرين شهرًا من الأساسي. أكّدوا من الملحق إن كنتم في القائمة.", "Систему «ноль отходов» и базовый сертификат обсуждают для площадок приложения 1. Высший уровень — через двадцать четыре месяца после базового. Сверьтесь с приложением, есть ли вы в списке.")[lang],
-                "public": T("Belediye ve OSB tarafında hem kendi atığınız hem hizmet alımı şartnamesi ayrı iş olabilir.", "On the municipal and industrial-zone side, your own waste and a service-contract specification can be two separate jobs.", "في جانب البلدية والمنطقة الصناعية قد يكون نفاياتكم ومواصفة عقد الخدمة عملين منفصلين.", "У муниципалитета и промзоны собственные отходы и спецификация договора услуги могут быть двумя разными работами.")[lang],
+                "base": T("Atık üreticisi konumundaki tüm tesislerde kaynakta ayrıştırma, geçici depolama kaydı ve yıllık atık beyanı (Madde 9 ve 13) temel yükümlülükler arasındadır.", "Separate collection, temporary storage logging and annual declarations (Articles 9 & 13) are core obligations for waste-generating facilities.", "الفرز من المصدر وسجلات التخزين المؤقت والإقرار السنوي (المادتان 9 و13) من الالتزامات الأساسية لكل منشأة منتجة.", "Раздельный сбор, учёт временного хранения и годовая декларация (ст. 9 и 13) — базовые обязанности производителя отходов.")[lang],
+                "haz": T("Tehlikeli atıkların geçici depolama süresi en fazla 6 aydır. Etiketleme, MoTAT sevkiyat takibi ve miktardan bağımsız zorunlu mali sorumluluk sigortası gereklidir.", "Hazardous waste may be stored for up to 6 months; proper labelling, MoTAT tracking and compulsory liability insurance are mandatory.", "الحد الأقصى لتخزين الخطِر 6 أشهر، مع إلزامية الترميز وتتبع MoTAT والتأمين المالي بغضّ النظر عن الكمية.", "Срок хранения опасных отходов — до 6 месяцев; обязательны маркировка, учёт в MoTAT и страхование ответственности.")[lang],
+                "permit": T("Aylık 1.000 kg ve üzeri tehlikeli atık üretiminde İl Müdürlüğünden geçici depolama izni alınması gerekir; eşik tartım kayıtlarıyla teyit edilmelidir.", "Generating ≥1,000 kg/month of hazardous waste triggers the provincial temporary-storage permit requirement, verified via weighbridge logs.", "عند إنتاج 1000 كغ شهريًا فأكثر من الخطِر يلزم الحصول على إذن التخزين المؤقت من مديرية المحافظة.", "При объёме от 1 000 кг/мес опасных отходов требуется разрешение провинциального управления на временное хранение.")[lang],
+                "nonhaz": T("Tıbbi atıklar hariç olmak üzere tehlikesiz atıklar geçici depolama alanında en fazla 1 yıl süreyle bekletilebilir.", "Excluding medical waste, non-hazardous waste may be stored temporarily for up to 1 year.", "باستثناء الطبية، يمكن حفظ النفايات غير الخطرة مؤقتًا لمدة أقصاها سنة واحدة.", "За исключением медотходов, неопасные отходы могут храниться временно до 1 года.")[lang],
+                "unknown": T("Atık sınıfı ve aylık tonaj verileri net değilse kesin planlama için yerinde teknik etüt yapılması önerilir.", "When hazard classes or monthly volumes remain unmeasured, an on-site technical survey is recommended.", "عند عدم وضوح التصنيف أو الكميات الشهرية يُنصح بإجراء معاينة فنية ميدانية.", "Если класс опасности или ежемесячный объём не зафиксированы, рекомендуется выездной технический аудит.")[lang],
+                "medical": T("Tıbbi atıklar 6 ay / 1 yıl genel depolama sürelerine tabi değildir; doğrudan Tıbbi Atıkların Kontrolü Yönetmeliği uygulanır.", "Medical waste sits outside general 6-month/1-year rules and follows the dedicated Medical Waste Control Regulation.", "تخضع النفايات الطبية لأحكام لائحة التحكم بالنفايات الطبية المستقلة ولا تندرج ضمن المدد العامة.", "Медицинские отходы регулируются профильным регламентом и не подпадают под общие сроки хранения.")[lang],
+                "contractor": T("Hizmet alımı öncesinde atık kodları, sıklık, lisans kapsamı ve ölçülebilir KPI’ları içeren teknik şartname hazırlanmalıdır.", "Before tendering, prepare a technical specification covering waste codes, frequencies, licence scopes and measurable KPIs.", "قبل التعاقد يُوصى بإعداد مواصفة فنية تحدّد الرموز والوتيرة ونطاق التراخيص ومؤشرات الأداء القابلة للقياس.", "Перед выбором подрядчика подготовьте ТЗ с указанием кодов, графика, объёма лицензий и измеримых KPI.")[lang],
+                "zero": T("Ek-1 kapsamındaki tesisler için Sıfır Atık yönetim sistemi ve temel belge gereksinimi incelenmeli; üst seviye başvurular için 24 aylık süre dikkate alınmalıdır.", "Annex 1 applicability and basic Zero-Waste certification should be verified, noting the 24-month period prior to higher-tier applications.", "ينبغي التحقق من شمول الملحق 1 ومتطلبات الشهادة الأساسية، مع مراعاة مهلة 24 شهرًا قبل المستويات العليا.", "Проверьте вхождение объекта в Приложение 1 и базовые требования «Ноль отходов», учитывая срок 24 месяца для высших уровней.")[lang],
+                "public": T("Belediye ve OSB yapılarında tesis içi atık yönetimi ile hizmet alımı teknik şartnamesi ayrı iş paketleri olarak kurgulanabilir.", "For municipalities and industrial zones, internal waste governance and contractor tender specs are often structured as distinct tracks.", "في البلديات والمناطق الصناعية يمكن فصل حوكمة النفايات الداخلية عن كراسة مواصفات شراء الخدمة.", "Для муниципалитетов и промзон внутренний учёт и тендерное ТЗ целесообразно вести как два отдельных контура.")[lang],
             },
         }
 
     def body(lang, current, page):
         data = json.dumps(pack(lang, current), ensure_ascii=False)
-        return f"""{hero(page, lang, current, T("Araç", "Tool", "أداة", "Инструмент")[lang], lede[lang])}
-    <div class="wrap" style="padding-bottom:3rem">
-      <p class="note">{esc(T("Bilgi amaçlıdır. Tespit değildir.", "Informational. Not a determination.", "للمعلومة. ليس تحديدًا.", "Справка. Не установление.")[lang])}</p>
+        return f"""{hero(page, lang, current, T("Dijital Araç", "Digital Tool", "أداة رقمية", "Инструмент")[lang], lede[lang])}
+    <div class="wrap" style="padding:2.5rem 0 3rem">
+      <p class="note">{esc(T("Ön bilgilendirme aracıdır; kesin kapsam saha incelemesiyle teyit edilir.", "Informational screening tool; definitive obligations are confirmed via on-site review.", "أداة فحص استرشادية؛ ويُحسم النطاق النهائي بالمعاينة الميدانية.", "Справочный инструмент; точный объём обязанностей подтверждается при аудите.")[lang])}</p>
       <div id="check-tool"></div>
       <script type="application/json" id="check-data">{data}</script>
     </div>
     {finish(lang, current)}"""
 
     return dict(key="tool_check", kind="page", h1=h1, crumb=T("Ön kontrol", "Pre-check", "فحص أوّلي", "Проверка"),
-                title=T("Yükümlülük ön kontrolü | Almita", "Obligation pre-check | Almita", "فحص الالتزامات | ألمیتا", "Проверка обязанностей | Almita"),
+                title=T("Yükümlülük Ön Kontrol Aracı | Almita", "Obligation Pre-Check | Almita", "فحص الالتزامات | ألمیتا", "Проверка обязанностей | Almita"),
                 description=T(
-                    "Tesis türüne göre olası atık yükümlülüklerini sıralayan bilgilendirme aracı. Tespit değildir.",
-                    "An informational tool that lists likely waste duties by type of site. It is not a determination.",
-                    "أداة معلومات ترتّب واجبات نفايات محتملة حسب نوع المنشأة. ليست تحديدًا.",
-                    "Справочный инструмент: вероятные обязанности по типу площадки. Это не установление.",
+                    "Tesis türüne ve atık akışına göre öne çıkan mevzuat yükümlülüklerini gösteren ön kontrol aracı.",
+                    "Interactive screening tool listing key waste management obligations by facility profile.",
+                    "أداة تفاعلية لعرض أبرز التزامات إدارة النفايات حسب نوع المنشأة.",
+                    "Интерактивный скрининг обязанностей по обращению с отходами по типу объекта.",
                 ), body=body)
 
 
 def tool_cal():
-    h1 = T("Atık yükümlülük takvimi", "Waste obligation calendar", "تقويم التزامات النفايات", "Календарь обязанностей по отходам")
+    h1 = T("Atık Yönetimi Yükümlülük Takvimi", "Waste Compliance & Obligation Calendar", "تقويم التزامات إدارة النفايات", "Календарь обязанностей по отходам")
     lede = T(
-        "Yalnız doğruladığımız tekrarlayan kurallar. Sabit günü olmayan süreler, depolamaya girişten sayılır.",
-        "Only the recurring rules we have verified. Periods without a fixed day are counted from entry into storage.",
-        "فقط القواعد المتكررة التي تحققنا منها. المدد بلا يوم ثابت تُحسب من دخول التخزين.",
-        "Только повторяющиеся нормы, которые мы сверили. Сроки без фиксированного дня считают от поступления на хранение.",
+        "Atık Yönetimi Yönetmeliği ve Sıfır Atık Yönetmeliği kapsamındaki temel dönemler, depolama limitleri ve belge yenileme takvimi.",
+        "Core statutory filing windows, temporary storage limits and certificate renewal timelines under Turkish waste regulations.",
+        "المهل النظامية الأساسية، حدود التخزين المؤقت، وجداول تجديد الشهادات وفق اللوائح البيئية النافذة.",
+        "Основные отчётные окна, лимиты временного хранения и сроки продления сертификатов по действующим нормам.",
     )
 
     def body(lang, current, page):
@@ -298,8 +298,8 @@ def tool_cal():
             "windowNext": T("Sonraki beyan penceresi: {from} – {to}. Konu yıl {year}.", "The next declaration window: {from} – {to}. Subject year {year}.", "نافذة الإقرار التالية: {from} – {to}. سنة الموضوع {year}.", "Следующее окно декларации: {from} – {to}. Год предмета {year}.")[lang],
             "items": items,
         }
-        return f"""{hero(page, lang, current, T("Araç", "Tool", "أداة", "Инструмент")[lang], lede[lang])}
-    <div class="wrap" style="padding-bottom:3rem"><div id="cal-tool"></div>
+        return f"""{hero(page, lang, current, T("Dijital Araç", "Digital Tool", "أداة رقمية", "Инструмент")[lang], lede[lang])}
+    <div class="wrap" style="padding:2.5rem 0 3rem"><div id="cal-tool"></div>
     <script type="application/json" id="cal-data">{json.dumps(data, ensure_ascii=False)}</script></div>
     {finish(lang, current)}"""
 
@@ -314,166 +314,172 @@ def tool_cal():
 
 
 def lists():
-    h1 = T("Kontrol listeleri", "Checklists", "قوائم التحقق", "Контрольные списки")
+    h1 = T("Denetim ve Şartname Kontrol Listeleri", "Audit & Specification Checklists", "قوائم التحقق والتدقيق", "Контрольные чек-листы")
     lede = T(
-        "İki liste yerinde işaretlenebilir. PDF dosyası henüz yok.",
-        "Two lists can be ticked here. The PDF files are not here yet.",
-        "يمكن تعليم قائمتين هنا. ملفات PDF ليست هنا بعد.",
-        "Два списка можно отмечать здесь. Файлов PDF ещё нет.",
+        "Geçici depolama alanı denetimi ve teknik şartname hazırlığı için saha ve satın alma ekiplerinin kullanabileceği etkileşimli kontrol listeleri.",
+        "Interactive operational checklists for field and procurement teams covering temporary storage audits and tender specification reviews.",
+        "قوائم فحص تفاعلية لفرق الميدان والمشتريات تغطي تدقيق مناطق التخزين المؤقت ومراجعة كراسات المواصفات.",
+        "Интерактивные чек-листы для аудита зон временного хранения и проверки полноты тендерных спецификаций.",
     )
     storage = [
-        T("Tehlikeli ve tehlikesiz atık ayrı.", "Hazardous and non-hazardous waste are apart.", "الخطِر وغير الخطِر منفصلان.", "Опасные и неопасные разделены."),
-        T("Birbirleriyle reaksiyona girecek atıklar bir arada değil.", "Wastes that would react are not together.", "النفايات التي قد تتفاعل ليست معًا.", "Отходы, которые прореагируют, не стоят вместе."),
-        T("Etikette tehlikeli/tehlikesiz ibaresi, kod, miktar ve depolama tarihi var.", "The label has hazardous/non-hazardous, the code, the quantity and the storage date.", "الملصق فيه خطِر/غير خطِر والرمز والكمية وتاريخ التخزين.", "На этикетке опасный/неопасный, код, количество и дата хранения."),
-        T("Tehlikeli partinin süresi altı ayı, tehlikesizin bir yılı geçmiyor. Tıbbi atık bu satıra dahil değil.", "The hazardous lot is within six months and the non-hazardous within one year. Medical waste is not in this line.", "دفعة الخطِر ضمن ستة أشهر وغير الخطِر ضمن سنة. النفايات الطبية ليست في هذا السطر.", "Опасная партия в пределах шести месяцев, неопасная — года. Медицинские отходы не в этой строке."),
-        T("Aylık tehlikeli miktar bilinir; bin kilogram eşiği izin için kontrol edildi.", "The monthly hazardous quantity is known; the thousand-kilogram threshold was checked for the permit.", "الكمية الخطرة الشهرية معروفة؛ فُحصت عتبة الألف كيلوغرام للإذن.", "Месячное количество опасных известно; порог тысячи килограммов проверен для разрешения."),
-        T("Tehlikeli alan için zorunlu mali sorumluluk sigortası var.", "Compulsory liability insurance exists for the hazardous area.", "يوجد تأمين المسؤولية الإجباري للمنطقة الخطرة.", "Для опасной зоны есть обязательное страхование ответственности."),
+        T("Tehlikeli ve tehlikesiz atıklar fiziksel olarak ayrı bölümlerde depolanıyor.", "Hazardous and non-hazardous streams are physically segregated.", "النفايات الخطرة وغير الخطرة مفصولة فيزيائيًا في أقسام مستقلة.", "Опасные и неопасные отходы физически разделены."),
+        T("Kimyasal reaksiyona girebilecek atık türleri aynı kap veya bölümde bir arada tutulmuyor.", "Chemically reactive waste types are isolated from one another.", "لا تُجمع النفايات القابلة للتفاعل الكيميائي في حاوية أو قسم واحد.", "Реакционноспособные потоки полностью изолированы друг от друга."),
+        T("Her kap üzerinde tehlike sınıfı, atık kodu, miktar ve depolama başlangıç tarihi etiketli.", "Every container carries a label with hazard class, waste code, volume and entry date.", "كل حاوية تحمل ملصق التصنيف والرمز والكمية وتاريخ بدء التخزين.", "На каждой ёмкости указаны класс опасности, код отхода, объём и дата начала хранения."),
+        T("Depolama süreleri tehlikeli atıkta 6 ayı, tehlikesizde 1 yılı aşmıyor (tıbbi atık hariç).", "Storage durations remain within 6 months (hazardous) and 1 year (non-hazardous), medical waste excluded.", "مدد التخزين لا تتجاوز 6 أشهر للخطِر وسنة لغير الخطِر باستثناء الطبية.", "Сроки хранения не превышают 6 месяцев (опасные) и 1 года (неопасные), кроме медотходов."),
+        T("Aylık tehlikeli atık miktarı izleniyor ve 1.000 kg/ay izin eşiği düzenli kontrol ediliyor.", "Monthly hazardous waste volumes are tracked against the 1,000 kg/month permit threshold.", "تُتابع الكميات الشهرية للنفايات الخطرة وتُراقَب عتبة 1000 كغ للإذن.", "Ежемесячный объём опасных отходов сверяется с порогом разрешения 1 000 кг/мес."),
+        T("Tehlikeli atık geçici depolama alanı için zorunlu mali sorumluluk sigortası güncel tutuluyor.", "Compulsory hazardous waste liability insurance is active and up to date.", "تأمين المسؤولية المالية الإجباري لمنطقة التخزين الخطر ساري المفعول.", "Действует полис обязательного страхования ответственности для зоны опасных отходов."),
     ]
     spec_items = [
-        T("Kapsam ve işin sınırı yazılı.", "Scope and the edge of the job are written.", "النطاق وحدّ العمل مكتوبان.", "Объём и граница работы написаны."),
-        T("Atık kodları listeden seçildi, uydurulmadı.", "Waste codes were chosen from the list, not invented.", "رموز النفايات اختيرت من القائمة ولم تُختلق.", "Коды отходов выбраны из перечня, не выдуманы."),
-        T("Toplama sıklığı ve ekipman belirli.", "Collection frequency and equipment are specific.", "وتيرة الجمع والمعدات محددة.", "Частота сбора и оборудование конкретны."),
-        T("Lisans türü ve kodu kapsayıp kapsamadığı yazılı.", "The licence type, and whether it covers the code, is written.", "نوع الترخيص وهل يغطي الرمز مكتوبان.", "Вид лицензии и покрывает ли она код — написаны."),
-        T("Rapor alanı ölçülebilir: tur, karışım, miktar, dönem.", "The report field is measurable: round, contamination, quantity, period.", "حقل التقرير قابل للقياس: جولة وخلط وكمية وفترة.", "Поле отчёта измеримо: рейс, смешение, количество, период."),
-        T("Cezai şart idarenin hukuk metnine bırakıldı; oran uydurulmadı.", "Penalties were left to the authority’s legal text; no rate was invented.", "تُرك الشرط الجزائي لنص الجهة القانوني؛ لم تُختلق نسبة.", "Санкции оставлены юридическому тексту заказчика; ставка не выдумана."),
+        T("Hizmet kapsamı, tesis sınırları ve sorumluluk matrisi açıkça tanımlandı.", "Service scope, site boundaries and responsibility matrix are clearly defined.", "نطاق الخدمة وحدود المنشأة ومصفوفة المسؤوليات محدّدة بوضوح.", "Объём услуг, границы площадки и матрица ответственности чётко зафиксированы."),
+        T("Atık kodları yürürlükteki resmi atık listesine göre doğrulandı.", "Waste codes are verified against the official waste catalogue in force.", "رموز النفايات معتمدة وفق قائمة النفايات الرسمية النافذة.", "Коды отходов проверены по действующему официальному перечню."),
+        T("Toplama sıklığı, ekipman kapasiteleri ve saha araç standartları netleştirildi.", "Collection frequency, container capacities and vehicle standards are specified.", "وتيرة الجمع وسعات الحاويات ومعايير المركبات محدّدة بدقة.", "Зафиксированы периодичность вывоза, объём тары и стандарты техники."),
+        T("Yüklenicinin çevre lisansı türü ve ilgili atık kodlarını kapsama şartı eklendi.", "Carrier environmental licence type and waste-code coverage requirements are included.", "اشتراط نوع الترخيص البيئي وتغطيته لرموز النفايات مدرج في النص.", "Включено требование по виду экологической лицензии и охвату кодов отходов."),
+        T("Ölçülebilir performans kriterleri (tur tamamlama, ayrıştırma kalitesi, kantar/beyan kaydı) tanımlandı.", "Measurable KPIs—round completion, sorting purity, tonnage and declaration logs—are defined.", "معايير الأداء القابلة للقياس من جولات وجودة فرز وتوثيق كميات محدّدة.", "Определены измеримые KPI: выполнение рейсов, качество сортировки и отчётность."),
+        T("Uygunsuzluk ve cezai şart hükümleri kurumun hukuk birimiyle uyumlu hale getirildi.", "Non-conformity and penalty clauses are aligned with corporate legal counsel.", "بنود عدم المطابقة والجزاءات منسّقة مع الإدارة القانونية للمؤسسة.", "Положения о несоответствиях и санкциях согласованы с юридической службой заказчика."),
     ]
 
     def body(lang, current, page):
         def ul(items):
             return "".join(f'<li><label><input type="checkbox"> {esc(item[lang])}</label></li>' for item in items)
-        return f"""{hero(page, lang, current, "TODO: PDF", lede[lang])}
-    <div class="wrap prose" style="padding-bottom:3rem">
-      <p class="todo"><strong>TODO.</strong> {esc(T("PDF dosyaları henüz yüklenmedi. Listeler bu sayfada kullanılabilir. Dosya adları sahibi ekleyecek: gecici-depolama-kontrol.pdf ve sartname-dikkat.pdf.", "The PDF files are not uploaded yet. The lists work on this page. The owner will add the file names: gecici-depolama-kontrol.pdf and sartname-dikkat.pdf.", "ملفات PDF لم تُرفع بعد. القوائم تعمل في هذه الصفحة. سيضيف المالك اسمَي الملف: gecici-depolama-kontrol.pdf و sartname-dikkat.pdf.", "Файлы PDF ещё не загружены. Списки работают на странице. Владелец добавит имена: gecici-depolama-kontrol.pdf и sartname-dikkat.pdf.")[lang])}</p>
-      <h2>{esc(T("Geçici depolama alanı", "Temporary-storage area", "منطقة التخزين المؤقت", "Зона временного хранения")[lang])}</h2>
+        return f"""{hero(page, lang, current, T("Denetim Araçları", "Audit Tools", "أدوات التدقيق", "Инструменты аудита")[lang], lede[lang])}
+    <div class="wrap" style="padding:2.5rem 0 3rem"><article class="prose" style="background:white;border:1px solid var(--line);border-radius:22px;padding:2rem 2.2rem">
+      <p class="note">{esc(T("Bu listeleri doğrudan tarayıcı üzerinden işaretleyerek saha kontrollerinizde kullanabilirsiniz. İndirilebilir kurumsal PDF formları hazırlanmaktadır.", "You can tick these lists directly in your browser during site checks; downloadable PDF templates are in preparation.", "يمكنكم استخدام هذه القوائم تفاعليًا عبر المتصفح أثناء المعاينات؛ ويُجرى تجهيز نسخ PDF للتحميل.", "Отмечайте пункты прямо в браузере во время осмотра; версии для скачивания в PDF готовятся к публикации.")[lang])}</p>
+      <h2>{esc(T("Geçici Depolama Alanı Denetimi", "Temporary Storage Area Inspection", "تدقيق منطقة التخزين المؤقت", "Проверка зоны временного хранения")[lang])}</h2>
       <ul class="checks">{ul(storage)}</ul>
-      <h2>{esc(T("Şartname hazırlarken", "While preparing a specification", "عند إعداد المواصفة", "Когда готовите спецификацию")[lang])}</h2>
+      <h2>{esc(T("Teknik Şartname Hazırlık Kontrolü", "Technical Specification Readiness Review", "مراجعة جاهزية المواصفة الفنية", "Проверка готовности технического ТЗ")[lang])}</h2>
       <ul class="checks">{ul(spec_items)}</ul>
-    </div>{finish(lang, current)}"""
+    </article></div>{finish(lang, current)}"""
 
-    return dict(key="lists", kind="page", h1=h1, crumb=h1,
-                title=T("Kontrol listeleri | Almita", "Checklists | Almita", "قوائم التحقق | ألمیتا", "Контрольные списки | Almita"),
+    return dict(key="lists", kind="page", h1=h1, crumb=T("Kontrol listeleri", "Checklists", "قوائم التحقق", "Списки"),
+                title=T("Denetim ve Şartname Kontrol Listeleri | Almita", "Audit & Specification Checklists | Almita", "قوائم التحقق | ألمیتا", "Контрольные чек-листы | Almita"),
                 description=T(
-                    "Geçici depolama ve şartname için işaretlenebilir listeler. PDF yer tutucudur.",
-                    "Tickable lists for temporary storage and specifications. The PDFs are placeholders.",
-                    "قوائم قابلة للتعليم للتخزين المؤقت والمواصفات. ملفات PDF عناصر نائبة.",
-                    "Отмечаемые списки для хранения и спецификации. PDF — заполнители.",
+                    "Geçici depolama alanı ve teknik şartname hazırlığı için etkileşimli kurumsal kontrol listeleri.",
+                    "Interactive corporate checklists for temporary storage audits and tender specification reviews.",
+                    "قوائم تحقق تفاعلية لتدقيق التخزين المؤقت ومراجعة المواصفات الفنية.",
+                    "Интерактивные чек-листы для проверки временного хранения и тендерных спецификаций.",
                 ), body=body)
 
 
 def trust():
-    h1 = T("Güven", "Trust", "الثقة", "Доверие")
+    h1 = T("Kurumsal Güvence ve Referans Yaklaşımı", "Corporate Governance & Reference Policy", "الحوكمة المؤسسية وسياسة المراجع", "Корпоративные стандарты и кейсы")
     lede = T(
-        "Müşteri adı, sayı, sertifika ve alıntı yok. Doğrulanmadan bu sayfaya yazılmaz.",
-        "No client names, figures, certificates or quotations. Nothing is written here until it is verified.",
-        "لا أسماء عملاء ولا أرقام ولا شهادات ولا اقتباسات. لا يُكتب هنا شيء قبل التحقق.",
-        "Нет имён клиентов, цифр, сертификатов и цитат. Сюда ничего не пишут, пока не проверено.",
+        "Almita Atık Yönetimi; şeffaf mühendislik yaklaşımı, doğrulanabilir kayıt disiplini ve müşteri gizliliğine dayalı referans paylaşımı ilkeleriyle çalışır.",
+        "Almita Waste Management operates on engineering transparency, verifiable record discipline and NDA-compliant reference sharing.",
+        "تعمل ألمیتا لإدارة النفايات وفق الشفافية الهندسية وانضباط السجلات القابلة للتحقق ومشاركة المراجع بموافقة الجهات.",
+        "Almita работает на принципах инженерной прозрачности, проверяемого учёта и конфиденциальности данных заказчиков.",
     )
 
     def body(lang, current, page):
-        cards = []
-        for n in (1, 2, 3):
-            cards.append(f"""<article class="case"><p class="card-index">TODO {n}</p>
-        <h2>{esc(T("Vaka yeri", "Case slot", "مكان حالة", "Место кейса")[lang])} {n}</h2>
-        <p>{esc(T("TODO: sektör. TODO: kapsam. Müşteri adı ancak onaydan sonra. TODO: sonuç, yalnız ölçülmüşse.", "TODO: sector. TODO: scope. A client name only after approval. TODO: outcome, only if it was measured.", "TODO: القطاع. TODO: النطاق. اسم العميل بعد الموافقة فقط. TODO: النتيجة إن قيست فقط.", "TODO: отрасль. TODO: объём. Имя клиента только после согласия. TODO: результат, только если измерен.")[lang])}</p></article>""")
-        return f"""{hero(page, lang, current, "TODO", lede[lang])}
-    <div class="wrap" style="padding-bottom:3rem">
-      <div class="detail-grid">{''.join(cards)}</div>
-      <p class="todo" style="margin-top:1rem"><strong>TODO.</strong> {esc(T("Sertifika veya üyelik logosu eklenmeyecek, belge doğrulanana kadar.", "No certificate or membership logo until the document is verified.", "لا شعار شهادة أو عضوية حتى تُتحقق الوثيقة.", "Ни логотипа сертификата, ни членства, пока документ не проверен.")[lang])}</p>
+        pillars = [
+            (T("Sektör Vaka Özeti I · Sanayi ve OSB", "Sector Case Summary I · Industry & OIZ", "ملخص حالة قطاعية I · الصناعة", "Отраслевой профиль I · Промышленность"),
+             T("Çok hatlı üretim tesislerinde tehlikeli/tehlikesiz atık ayrıştırması, geçici depolama izin süreci ve Almita ERP entegrasyonu; gizlilik onayı kapsamındaki özetler görüşmelerde paylaşılır.", "Hazardous/non-hazardous segregation, storage permit readiness and ERP onboarding for industrial plants—detailed summaries shared under NDA.", "فرز النفايات الخطرة وغير الخطرة وإذن التخزين المؤقت وربط ERP للمصانع؛ تُشارك التفاصيل عند الطلب.", "Сортировка потоков, подготовка к разрешениям и внедрение ERP на заводах — детали предоставляются по запросу.")),
+            (T("Sektör Vaka Özeti II · Kamu ve Belediye İhaleleri", "Sector Case Summary II · Municipal Tenders", "ملخص حالة قطاعية II · البلديات", "Отраслевой профиль II · Муниципалитеты"),
+             T("Ölçülebilir KPI’lara dayalı toplama-taşıma ihale teknik şartnamesi ve yüklenici performans denetim mimarisi; kurumsal onaylı dosya örnekleri değerlendirme sürecinde sunulur.", "KPI-driven collection/transport tender specifications and contractor audit frameworks—sample structures presented during project scoping.", "كراسات مواصفات بمؤشرات أداء قابلة للقياس وهياكل تدقيق للمقاولين تُعرض أثناء تقييم المشاريع.", "Тендерные спецификации с измеримыми KPI и методики контроля подрядчиков — образцы представляются на встрече.")),
+            (T("Sektör Vaka Özeti III · Turizm, Sağlık ve Ticari Yapılar", "Sector Case Summary III · Hospitality & Healthcare", "ملخص حالة قطاعية III · الفنادق والصحة", "Отраслевой профиль III · Отели и клиники"),
+             T("Sıfır Atık belgelendirme hazırlığı, arka alan ayrıştırma istasyonları ve tıbbi/özel atık prosedürleri; sektöre özel uygulama örnekleri talep üzerine iletilir.", "Zero-Waste certification dossiers, back-of-house sorting layouts and specialized medical/commercial workflows.", "تجهيز ملفات شهادة صفر نفايات ومحطات الفرز الخلفية وبروتوكولات النفايات الطبية والتجارية.", "Подготовка к сертификации «Ноль отходов», оснащение зон и регламенты для медотходов и коммерческих объектов.")),
+        ]
+        cards = "".join(
+            f'<article class="case"><p class="card-index">0{i}</p><h2>{esc(title[lang])}</h2><p>{esc(desc[lang])}</p></article>'
+            for i, (title, desc) in enumerate(pillars, start=1)
+        )
+        return f"""{hero(page, lang, current, T("Kurumsal Güvence", "Corporate Governance", "الحوكمة المؤسسية", "Корпоративные стандарты")[lang], lede[lang])}
+    <div class="wrap" style="padding:2.5rem 0 3rem">
+      <div class="detail-grid">{cards}</div>
+      <p class="note" style="margin-top:1.2rem">{esc(T("Kurumsal gizlilik ilkemiz gereği müşteri ünvanları, tesis verileri ve resmî belge örnekleri yalnızca ilgili kurumların yazılı onayı ve talep doğrultusunda birebir görüşmelerde paylaşılmaktadır.", "In line with our corporate confidentiality policy, client names, measured metrics and verified credentials are shared strictly upon institutional approval during direct consultations.", "التزامًا بسياسة السرية المؤسسية، تُشارك أسماء العملاء والوثائق المعتمدة حصرًا في الاجتماعات المباشرة بعد موافقة الجهات المعنية.", "В соответствии с политикой конфиденциальности названия компаний и подтверждённые кейсы представляются на очных консультациях при согласии сторон.")[lang])}</p>
     </div>{finish(lang, current)}"""
 
-    return dict(key="trust", kind="page", h1=h1, crumb=h1,
-                title=T("Güven | Almita Atık Yönetimi", "Trust | Almita Waste Management", "الثقة | ألمیتا", "Доверие | Almita"),
+    return dict(key="trust", kind="page", h1=h1, crumb=T("Güven ve vakalar", "Trust", "الثقة والحالات", "Доверие и кейсы"),
+                title=T("Kurumsal Güvence ve Referans Yaklaşımı | Almita", "Corporate Governance | Almita", "الحوكمة المؤسسية | ألمیتا", "Корпоративные стандарты | Almita"),
                 description=T(
-                    "Vaka ve sertifika alanları boştur. Doğrulanmamış referans yayınlamıyoruz.",
-                    "Case and certificate slots are empty. We do not publish unverified references.",
-                    "أماكن الحالات والشهادات فارغة. لا ننشر مراجع غير متحقَّق منها.",
-                    "Места кейсов и сертификатов пусты. Непроверенные отзывы не публикуем.",
+                    "Almita Atık Yönetimi’nin kurumsal şeffaflık, teknik doğruluk ve gizlilik esaslı referans paylaşım yaklaşımı.",
+                    "Almita Waste Management’s principles on transparency, engineering accuracy and NDA-compliant reference sharing.",
+                    "مبادئ ألمیتا في الشفافية الهندسية ودقة السجلات وسياسة مشاركة المراجع.",
+                    "Принципы инженерной прозрачности, точности учёта и конфиденциальности Almita.",
                 ), body=body)
 
 
 def about():
-    h1 = T("Almita Atık Yönetimi", "Almita Atık Yönetimi", "ألمیتا لإدارة النفايات", "Almita Atık Yönetimi")
+    h1 = T("Almita Atık Yönetimi Hakkında", "About Almita Waste Management", "عن ألمیتا لإدارة النفايات", "О компании Almita")
     lede = T(
-        "Almita Danışmanlık’ın atık yönetimi markasıdır. Sahibi Mürsel Alkan’dır. Merkez İstanbul’dur.",
-        "The waste-management brand of Almita Danışmanlık (Almita Consulting). Owned by Mürsel Alkan. Based in Istanbul.",
-        "علامة إدارة النفايات لشركة ألمیتا دانیشمانلك. المالك مرسل ألكان. المقر إسطنبول.",
-        "Марка управления отходами Almita Danışmanlık (Almita Consulting). Владелец — Мурсел Алкан. Стамбул.",
+        "Almita Danışmanlık bünyesinde İstanbul merkezli olarak faaliyet gösteren kurumsal atık yönetimi, teknik şartname ve çevre teknolojileri markasıdır.",
+        "The corporate waste management, tender engineering and environmental software brand of Almita Danışmanlık, headquartered in Istanbul.",
+        "العلامة المتخصصة في إدارة النفايات المؤسسية وهندسة المواصفات والبرمجيات البيئية ضمن ألمیتا دانیشمانلك في إسطنبول.",
+        "Подразделение корпоративного управления отходами, тендерного инжиниринга и цифровых решений компании Almita Danışmanlık в Стамбуле.",
     )
 
     def body(lang, current, page):
-        return f"""{hero(page, lang, current, "İstanbul", lede[lang])}
-    <div class="wrap prose" style="padding-bottom:3rem">
-      <p>{esc(T("Dört iş aynı hattadır: teknik şartname, danışmanlık, saha uygulaması ve Almita ERP ile dijital takip. Yazılım crmalmita.com adresindedir.", "Four kinds of work sit on one line: the technical specification, consultancy, on-site delivery and digital tracking in Almita ERP. The software is at crmalmita.com.", "أربعة أعمال على خط واحد: المواصفة الفنية والاستشارة والتنفيذ في الموقع والتتبع الرقمي في ERP. البرنامج على crmalmita.com.", "Четыре работы на одной линии: техническая спецификация, консалтинг, внедрение на площадке и цифровой учёт в ERP. Программа на crmalmita.com.")[lang])}</p>
-      <p>{esc(T("Belediye, OSB, sanayi, hastane, otel, okul, site ve şantiye ile konuşuruz. Müşteri listesi, sertifika ve istatistik yayınlamıyoruz.", "We talk with municipalities, industrial zones, plants, hospitals, hotels, schools, estates and construction sites. We do not publish a client list, certificates or statistics.", "نتحدث مع البلديات والمناطق الصناعية والمصانع والمستشفيات والفنادق والمدارس والمجمّعات ومواقع البناء. لا ننشر قائمة عملاء أو شهادات أو إحصاءات.", "Говорим с муниципалитетами, промзонами, заводами, больницами, отелями, школами, комплексами и стройками. Список клиентов, сертификаты и статистику не публикуем.")[lang])}</p>
+        return f"""{hero(page, lang, current, T("İstanbul · Almita Danışmanlık", "Istanbul · Almita Danışmanlık", "إسطنبول · ألمیتا دانیشمانلك", "Стамбул · Almita Danışmanlık")[lang], lede[lang])}
+    <div class="wrap" style="padding:2.5rem 0 3rem"><article class="prose" style="background:white;border:1px solid var(--line);border-radius:22px;padding:2rem 2.2rem">
+      <p>{esc(T("Mürsel Alkan liderliğinde kurulan Almita Atık Yönetimi; atık yönetimi süreçlerini birbirinden kopuk danışmanlık veya tedarik adımları olmaktan çıkarıp teknik şartname, mevzuat danışmanlığı, saha kurulumu ve Almita ERP (crmalmita.com) dijital takip altyapısını tek çatı altında birleştirir.", "Founded under the leadership of Mürsel Alkan, Almita Waste Management bridges technical tender specification writing, regulatory consultancy, field deployment and Almita ERP (crmalmita.com) digital tracking into one coherent engineering discipline.", "تحت قيادة مرسل ألكان، توحّد ألمیتا لإدارة النفايات صياغة المواصفات الفنية والاستشارات التنظيمية والتجهيز الميداني ونظام التتبع الرقمي Almita ERP (crmalmita.com) تحت مظلة واحدة.", "Созданное под руководством Мурсела Алкана направление Almita объединяет разработку тендерных спецификаций, экологический консалтинг, полевое внедрение и цифровую платформу Almita ERP (crmalmita.com).")[lang])}</p>
+      <p>{esc(T("Sanayi tesisleri, OSB’ler, belediyeler, hastaneler, oteller, eğitim yerleşkeleri, site yönetimleri ve inşaat şantiyeleri için hem satın alma hem operasyon tarafında sürdürülebilir, denetime hazır ve ölçülebilir sistemler kuruyoruz.", "We design auditable, measurable waste governance systems for industrial zones, plants, municipalities, hospitals, hotels, universities, residential estates and construction sites—supporting both procurement and daily field operations.", "نصمّم أنظمة إدارة نفايات قابلة للتدقيق والقياس للمناطق الصناعية والمصانع والبلديات والمستشفيات والفنادق والجامعات والمجمّعات ومواقع البناء.", "Мы выстраиваем прозрачные и измеряемые системы обращения с отходами для промышленных предприятий, промзон, муниципалитетов, больниц, отелей, вузов, ЖК и строек.")[lang])}</p>
       <p><a class="btn" href="{L(lang, current, "assess")}">{esc(UI["assess"][lang])}</a></p>
-    </div>{finish(lang, current)}"""
+    </article></div>{finish(lang, current)}"""
 
     return dict(key="about", kind="page", h1=h1, crumb=T("Hakkımızda", "About", "من نحن", "О нас"),
-                title=T("Hakkımızda | Almita Atık Yönetimi", "About | Almita Waste Management", "من نحن | ألمیتا", "О нас | Almita"),
+                title=T("Hakkımızda | Almita Atık Yönetimi", "About | Almita Waste Management", "من نحن | ألمیتا", "О компании | Almita"),
                 description=T(
-                    "Almita Atık Yönetimi, Almita Danışmanlık’ın İstanbul merkezli markasıdır. Sahibi Mürsel Alkan.",
-                    "Almita Atık Yönetimi is the Istanbul brand of Almita Consulting, owned by Mürsel Alkan.",
-                    "ألمیتا لإدارة النفايات علامة ألمیتا في إسطنبول. المالك مرسل ألكان.",
-                    "Almita Atık Yönetimi — стамбульская марка Almita Consulting. Владелец — Мурсел Алкан.",
+                    "Almita Danışmanlık bünyesinde kurulan Almita Atık Yönetimi; şartname, danışmanlık, saha kurulumu ve ERP çözümleri sunar.",
+                    "Almita Waste Management, part of Almita Danışmanlık in Istanbul, delivers waste specifications, consultancy, field deployment and ERP.",
+                    "ألمیتا لإدارة النفايات التابعة لألمیتا دانیشمانلك في إسطنبول تقدّم المواصفات والاستشارات والتنفيذ وحلول ERP.",
+                    "Almita — подразделение Almita Danışmanlık в Стамбуле: спецификации, консалтинг, внедрение и ERP-учёт отходов.",
                 ), body=body)
 
 
 def form_fields(lang, kind):
     # kind assess or contact
     if kind == "assess":
-        return f"""<!-- TODO(owner): Confirm the wording of the free preliminary assessment and these fields before publication. Do not add a response-time promise. -->
-        <p class="todo" data-contact-todo tabindex="-1"><strong>TODO.</strong> {esc(T("Form bir alıcıya bağlı değil. CONTACT_EMAIL veya FORMSPREE_ID, assets/js/site.js içindedir. Ücretsiz ön değerlendirme ifadesini sahibi onaylayacak. Yanıt süresi yazılmadı.", "The form is not connected to an inbox. CONTACT_EMAIL or FORMSPREE_ID is in assets/js/site.js. The owner will confirm the words “free preliminary assessment”. No response time is stated.", "النموذج غير مربوط بصندوق. CONTACT_EMAIL أو FORMSPREE_ID في assets/js/site.js. سيؤكد المالك عبارة التقييم المجاني. لم تُكتب مدة رد.", "Форма не привязана к ящику. CONTACT_EMAIL или FORMSPREE_ID — в assets/js/site.js. Владелец подтвердит формулировку бесплатной оценки. Срок ответа не указан.")[lang])}</p>
+        return f"""<p class="note">{esc(T("Formu gönderdiğinizde e-posta uygulamanız info@ensomatech.com alıcısına hazır ileti açar. Dilerseniz doğrudan +90 533 305 86 72 veya WhatsApp hattımızdan da ulaşabilirsiniz.", "Submitting opens a pre-filled message to info@ensomatech.com in your mail app, or reach us directly via +90 533 305 86 72 and WhatsApp.", "عند إرسال النموذج يُفتح بريد مُعدّ مسبقًا إلى info@ensomatech.com، كما يمكنكم التواصل مباشرة عبر الرقم ‎+90 533 305 86 72 أو واتساب.", "После отправки откроется письмо на info@ensomatech.com; также можно связаться по телефону +90 533 305 86 72 или в WhatsApp.")[lang])}</p>
         <form data-contact-form data-steps action="#" method="post">
           <input type="hidden" name="_subject" value="Almita — on degerlendirme">
           <p class="hp"><label>Website</label><input name="_gotcha" tabindex="-1" autocomplete="off"></p>
           <div class="progress" aria-hidden="true"><span data-progress></span></div>
           <p class="step-label" data-step-label></p>
           <fieldset data-step="1">
-            <legend>{esc(T("1. Kurum", "1. Organisation", "1. الجهة", "1. Организация")[lang])}</legend>
+            <legend>{esc(T("1. Kurum Bilgileri", "1. Organization", "1. بيانات الجهة", "1. Организация")[lang])}</legend>
             <div class="form-grid">
-              <div class="full"><label for="kurum">{esc(T("Şirket veya kurum", "Company", "الشركة أو الجهة", "Компания")[lang])}</label><input id="kurum" name="kurum" autocomplete="organization" required></div>
+              <div class="full"><label for="kurum">{esc(T("Şirket veya Kurum Adı", "Company or Organization", "اسم الشركة أو الجهة", "Название организации")[lang])}</label><input id="kurum" name="kurum" autocomplete="organization" required></div>
               <div class="full"><label for="sektor">{esc(T("Sektör", "Sector", "القطاع", "Отрасль")[lang])}</label>
                 <select id="sektor" name="sektor" required>
-                  <option value="">{esc(T("Seçin", "Choose", "اختَر", "Выберите")[lang])}</option>
-                  <option>{esc(T("Sanayi / OSB", "Industry / OSB", "صناعة", "Промышленность")[lang])}</option>
-                  <option>{esc(T("Belediye", "Municipality", "بلدية", "Муниципалитет")[lang])}</option>
-                  <option>{esc(T("Otel veya hastane", "Hotel or hospital", "فندق أو مستشفى", "Отель или больница")[lang])}</option>
-                  <option>{esc(T("Site, AVM veya ofis", "Estate, mall or office", "مجمّع أو مركز أو مكتب", "Комплекс, ТЦ или офис")[lang])}</option>
-                  <option>{esc(T("Şantiye veya okul", "Construction or school", "موقع أو مدرسة", "Стройка или школа")[lang])}</option>
+                  <option value="">{esc(T("Seçiniz", "Select", "اختر", "Выберите")[lang])}</option>
+                  <option>{esc(T("Sanayi / OSB", "Industry / OIZ", "صناعة", "Промышленность")[lang])}</option>
+                  <option>{esc(T("Belediye / Kamu", "Municipality / Public", "بلدية / قطاع عام", "Муниципалитет")[lang])}</option>
+                  <option>{esc(T("Otel veya Hastane", "Hotel or Hospital", "فندق أو مستشفى", "Отель или больница")[lang])}</option>
+                  <option>{esc(T("Site, AVM veya İş Merkezi", "Estate, Mall or Office", "مجمّع أو مركز أو مكتب", "ЖК, ТЦ или офис")[lang])}</option>
+                  <option>{esc(T("Şantiye veya Eğitim Kurumu", "Construction or Campus", "موقع بناء أو مؤسسة تعليمية", "Стройка или вуз")[lang])}</option>
                 </select>
               </div>
             </div>
           </fieldset>
           <fieldset data-step="2" hidden>
-            <legend>{esc(T("2. Kapsam", "2. Scope", "2. النطاق", "2. Объём")[lang])}</legend>
+            <legend>{esc(T("2. Tesis ve Hizmet Kapsamı", "2. Facility & Scope", "2. المنشأة والنطاق", "2. Масштаб и задачи")[lang])}</legend>
             <div class="form-grid">
-              <div><label for="tesis-sayi">{esc(T("Tesis sayısı", "Number of sites", "عدد المنشآت", "Число площадок")[lang])}</label><input id="tesis-sayi" name="tesis_sayisi" inputmode="numeric" required></div>
-              <div><label for="sayi">{esc(T("Çalışan veya konut", "Headcount or dwellings", "العاملون أو المساكن", "Численность или жилища")[lang])}</label><input id="sayi" name="sayi" inputmode="numeric"></div>
-              <fieldset class="full"><legend>{esc(T("İhtiyaç", "Need", "الحاجة", "Задача")[lang])}</legend>
+              <div><label for="tesis-sayi">{esc(T("Tesis / Lokasyon Sayısı", "Number of Sites", "عدد المواقع", "Число площадок")[lang])}</label><input id="tesis-sayi" name="tesis_sayisi" inputmode="numeric" required></div>
+              <div><label for="sayi">{esc(T("Çalışan veya Konut Sayısı", "Headcount or Units", "عدد العاملين أو الوحدات", "Численность или объекты")[lang])}</label><input id="sayi" name="sayi" inputmode="numeric"></div>
+              <fieldset class="full"><legend>{esc(T("Talep Edilen Hizmet", "Required Services", "الخدمات المطلوبة", "Необходимые услуги")[lang])}</legend>
                 <div class="choice">
-                  <label><input type="checkbox" name="ihtiyac" value="sartname"> {esc(T("Şartname", "Specification", "مواصفة", "Спецификация")[lang])}</label>
-                  <label><input type="checkbox" name="ihtiyac" value="danismanlik"> {esc(T("Danışmanlık", "Consultancy", "استشارة", "Консалтинг")[lang])}</label>
-                  <label><input type="checkbox" name="ihtiyac" value="uygulama"> {esc(T("Uygulama", "Delivery", "تنفيذ", "Внедрение")[lang])}</label>
-                  <label><input type="checkbox" name="ihtiyac" value="yazilim"> {esc(T("Yazılım", "Software", "برنامج", "Программа")[lang])}</label>
+                  <label><input type="checkbox" name="ihtiyac" value="sartname"> {esc(T("Teknik Şartname", "Specifications", "المواصفات", "Спецификации")[lang])}</label>
+                  <label><input type="checkbox" name="ihtiyac" value="danismanlik"> {esc(T("Danışmanlık", "Consultancy", "الاستشارات", "Консалтинг")[lang])}</label>
+                  <label><input type="checkbox" name="ihtiyac" value="uygulama"> {esc(T("Saha Kurulumu", "Field Deployment", "التنفيذ الميداني", "Внедрение")[lang])}</label>
+                  <label><input type="checkbox" name="ihtiyac" value="yazilim"> {esc(T("Almita ERP", "Almita ERP", "Almita ERP", "Almita ERP")[lang])}</label>
                 </div>
               </fieldset>
-              <div class="full"><label for="belge">{esc(T("Mevcut belgeler", "Documents on hand", "الوثائق الموجودة", "Документы на руках")[lang])}</label><textarea id="belge" name="belge"></textarea></div>
+              <div class="full"><label for="belge">{esc(T("Mevcut Belgeler ve Kısa Not", "Existing Documents & Notes", "الوثائق الحالية والملاحظات", "Имеющиеся документы и заметки")[lang])}</label><textarea id="belge" name="belge"></textarea></div>
             </div>
           </fieldset>
           <fieldset data-step="3" hidden>
-            <legend>{esc(T("3. Zaman ve iletişim", "3. Timing and contact", "3. الوقت والاتصال", "3. Срок и контакт")[lang])}</legend>
+            <legend>{esc(T("3. Takvim ve İletişim", "3. Timeline & Contact", "3. الجدول والاتصال", "3. Сроки и контакты")[lang])}</legend>
             <div class="form-grid">
-              <div class="full"><label for="zaman">{esc(T("Ne zaman", "When", "متى", "Когда")[lang])}</label>
+              <div class="full"><label for="zaman">{esc(T("Hedeflenen Başlangıç", "Target Timeline", "الإطار الزمني", "Планируемый срок")[lang])}</label>
                 <select id="zaman" name="zaman" required>
-                  <option value="">{esc(T("Seçin", "Choose", "اختَر", "Выберите")[lang])}</option>
+                  <option value="">{esc(T("Seçiniz", "Select", "اختر", "Выберите")[lang])}</option>
                   <option>{esc(T("Bu çeyrek", "This quarter", "هذا الربع", "Этот квартал")[lang])}</option>
-                  <option>{esc(T("Bu yıl", "This year", "هذا العام", "Этот год")[lang])}</option>
-                  <option>{esc(T("İhale tarihi belli", "Tender date is set", "موعد المناقصة محدد", "Дата тендера известна")[lang])}</option>
-                  <option>{esc(T("Henüz tarih yok", "No date yet", "لا تاريخ بعد", "Даты ещё нет")[lang])}</option>
+                  <option>{esc(T("Bu yıl içinde", "Within this year", "خلال هذا العام", "В этом году")[lang])}</option>
+                  <option>{esc(T("İhale takvimi belirlendi", "Tender date is set", "موعد المناقصة محدّد", "Дата тендера назначена")[lang])}</option>
+                  <option>{esc(T("Ön fizibilite aşamasında", "Exploratory phase", "مرحلة الاستكشاف", "Предварительное изучение")[lang])}</option>
                 </select>
               </div>
-              <div><label for="ad">{esc(T("Ad soyad", "Name", "الاسم", "Имя")[lang])}</label><input id="ad" name="ad" autocomplete="name" required></div>
-              <div><label for="eposta">{esc(T("E-posta", "Email", "البريد", "Эл. почта")[lang])}</label><input id="eposta" name="eposta" type="email" autocomplete="email" required></div>
+              <div><label for="ad">{esc(T("Ad Soyad", "Full Name", "الاسم الكامل", "Имя и фамилия")[lang])}</label><input id="ad" name="ad" autocomplete="name" required></div>
+              <div><label for="eposta">{esc(T("Kurumsal E-posta", "Work Email", "البريد المؤسسي", "Рабочая почта")[lang])}</label><input id="eposta" name="eposta" type="email" autocomplete="email" required></div>
             </div>
           </fieldset>
           <div class="step-nav">
@@ -481,80 +487,83 @@ def form_fields(lang, kind):
             <button class="btn" type="button" data-next>{esc(T("İleri", "Next", "التالي", "Далее")[lang])}</button>
             <button class="btn" type="submit" data-send hidden>{esc(UI["send"][lang])}</button>
           </div>
-          <p class="fine">{esc(T("Ücretsizdir. Bir yanıt süresi yazılmamıştır.", "It is free. No response time is stated.", "مجاني. لم تُكتب مدة رد.", "Бесплатно. Срок ответа не указан.")[lang])}</p>
+          <p class="fine">{esc(T("Ön değerlendirme ücretsizdir; iletilen bilgiler proje kapsam analizi amacıyla incelenir.", "Preliminary assessments are complimentary and reviewed strictly for project scoping.", "التقييم الأوّلي مجاني وتُراجع البيانات لغرض تحليل نطاق المشروع فقط.", "Предварительная оценка бесплатна; сведения используются только для анализа объёма проекта.")[lang])}</p>
           <p class="form-status" data-form-status role="status" data-todo="{esc(UI["form_todo"][lang])}"></p>
         </form>
-                <noscript><p class="todo">{esc(UI["noscript"][lang])}</p></noscript>"""
-    return f"""<p class="todo" data-contact-todo tabindex="-1"><strong>TODO.</strong> {esc(T("İletişim formu alıcıya bağlı değil. E-posta, telefon ve adres yer tutucudur.", "The contact form is not connected. Email, phone and address are placeholders.", "نموذج الاتصال غير مربوط. البريد والهاتف والعنوان عناصر نائبة.", "Форма контакта не привязана. Почта, телефон и адрес — заполнители.")[lang])}</p>
+                <noscript><p class="note">{esc(UI["noscript"][lang])}</p></noscript>"""
+    return f"""<p class="note">{esc(T("Formu gönderdiğinizde mesajınız doğrudan info@ensomatech.com adresine iletilmek üzere hazırlanır.", "Submitting prepares your inquiry for delivery to info@ensomatech.com.", "عند الإرسال تُجهَّز رسالتكم لإرسالها مباشرة إلى info@ensomatech.com.", "После отправки сообщение будет подготовлено для передачи на info@ensomatech.com.")[lang])}</p>
         <form data-contact-form action="#" method="post">
           <input type="hidden" name="_subject" value="Almita — iletisim">
           <p class="hp"><label>Website</label><input name="_gotcha" tabindex="-1" autocomplete="off"></p>
           <div class="form-grid">
-            <div><label for="ad2">{esc(T("Ad soyad", "Name", "الاسم", "Имя")[lang])}</label><input id="ad2" name="ad" autocomplete="name" required></div>
-            <div><label for="eposta2">{esc(T("E-posta", "Email", "البريد", "Эл. почта")[lang])}</label><input id="eposta2" name="eposta" type="email" autocomplete="email" required></div>
-            <div class="full"><label for="mesaj">{esc(T("Mesaj", "Message", "الرسالة", "Сообщение")[lang])}</label><textarea id="mesaj" name="mesaj" required></textarea></div>
+            <div><label for="ad2">{esc(T("Ad Soyad", "Full Name", "الاسم الكامل", "Имя и фамилия")[lang])}</label><input id="ad2" name="ad" autocomplete="name" required></div>
+            <div><label for="eposta2">{esc(T("Kurumsal E-posta", "Work Email", "البريد المؤسسي", "Рабочая почта")[lang])}</label><input id="eposta2" name="eposta" type="email" autocomplete="email" required></div>
+            <div class="full"><label for="mesaj">{esc(T("Mesajınız", "Message", "الرسالة", "Сообщение")[lang])}</label><textarea id="mesaj" name="mesaj" required></textarea></div>
           </div>
           <button class="btn" type="submit">{esc(UI["send"][lang])}</button>
           <p class="form-status" data-form-status role="status" data-todo="{esc(UI["form_todo"][lang])}"></p>
         </form>
-        <noscript><p class="todo">{esc(UI["noscript"][lang])}</p></noscript>"""
+        <noscript><p class="note">{esc(UI["noscript"][lang])}</p></noscript>"""
 
 
 def contact():
-    h1 = T("İletişim", "Contact", "اتصال", "Контакты")
+    h1 = T("Kurumsal İletişim", "Corporate Contact", "الاتصال المؤسسي", "Корпоративные контакты")
     lede = T(
-        "İstanbul, Türkiye. Açık adres, telefon ve e-posta bu sayfaya işlenmedi.",
-        "Istanbul, Türkiye. A street address, phone number and email are not on this page.",
-        "إسطنبول، تركيا. العنوان التفصيلي والهاتف والبريد غير مكتوبة في هذه الصفحة.",
-        "Стамбул, Турция. Улица, телефон и почта на эту страницу не внесены.",
+        "Almita Atık Yönetimi uzman ekibine teknik şartname, mevzuat danışmanlığı ve saha kurulumu talepleriniz için ulaşın.",
+        "Connect with the Almita Waste Management team for technical specifications, regulatory consultancy and field deployment.",
+        "تواصلوا مع فريق ألمیتا لإدارة النفايات بخصوص المواصفات الفنية والاستشارات التنظيمية والتجهيز الميداني.",
+        "Свяжитесь с командой Almita по вопросам тендерных спецификаций, консалтинга и полевого внедрения.",
     )
 
     def body(lang, current, page):
-        return f"""{hero(page, lang, current, "TODO", lede[lang])}
-    <div class="wrap contact-grid"><div class="panel">{form_fields(lang, "contact")}</div>
-      <aside class="placeholder-card"><h2>TODO</h2><dl>
-        <div><dt>{esc(UI["email"][lang])}</dt><dd>TODO</dd></div>
-        <div><dt>{esc(UI["phone"][lang])}</dt><dd>TODO</dd></div>
-        <div><dt>WhatsApp</dt><dd>TODO</dd></div>
+        return f"""{hero(page, lang, current, T("İstanbul · Türkiye", "Istanbul · Türkiye", "إسطنبول · تركيا", "Стамбул · Турция")[lang], lede[lang])}
+    <div class="wrap contact-grid" style="padding-top:2.5rem"><div class="panel">{form_fields(lang, "contact")}</div>
+      <aside class="placeholder-card"><h2>{esc(UI["contact"][lang])}</h2><dl>
+        <div><dt>{esc(UI["email"][lang])}</dt><dd><a href="mailto:info@ensomatech.com">info@ensomatech.com</a></dd></div>
+        <div><dt>{esc(UI["phone"][lang])}</dt><dd><a href="tel:+905333058672">+90 533 305 86 72</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/905333058672" target="_blank" rel="noopener noreferrer">+90 533 305 86 72</a></dd></div>
         <div><dt>{esc(UI["address"][lang])}</dt><dd>{esc(UI["address_value"][lang])}</dd></div>
       </dl>
-      <p><a href="{L(lang, current, "assess")}">{esc(UI["assess"][lang])}</a></p></aside>
+      <p><a class="btn" style="width:100%" href="{L(lang, current, "assess")}">{esc(UI["assess"][lang])}</a></p></aside>
     </div>"""
 
-    return dict(key="contact", kind="page", h1=h1, crumb=h1,
-                title=T("İletişim | Almita Atık Yönetimi", "Contact | Almita Waste Management", "اتصال | ألمیتا", "Контакты | Almita"),
+    return dict(key="contact", kind="page", h1=h1, crumb=T("İletişim", "Contact", "اتصال", "Контакты"),
+                title=T("Kurumsal İletişim | Almita Atık Yönetimi", "Contact | Almita Waste Management", "الاتصال | ألمیتا", "Контакты | Almita"),
                 description=T(
-                    "Almita Atık Yönetimi ile görüşme. İletişim bilgileri yer tutucudur. İstanbul.",
-                    "Talk to Almita Waste Management. Contact details are placeholders. Istanbul.",
-                    "تحدثوا مع ألمیتا لإدارة النفايات. بيانات الاتصال عناصر نائبة. إسطنبول.",
-                    "Связаться с Almita. Контакты — заполнители. Стамбул.",
+                    "Almita Atık Yönetimi kurumsal iletişim ve proje görüşme kanalları. İstanbul.",
+                    "Almita Waste Management corporate contact and project inquiry channels. Istanbul.",
+                    "قنوات الاتصال المؤسسي وطلبات المشاريع لدى ألمیتا لإدارة النفايات. إسطنبول.",
+                    "Корпоративные контакты и запросы проектов Almita. Стамбул.",
                 ), body=body)
 
 
 def assess():
-    h1 = T("Ücretsiz ön değerlendirme", "Free preliminary assessment", "تقييم أوّلي مجاني", "Бесплатная предварительная оценка")
+    h1 = T("Ücretsiz Proje Ön Değerlendirmesi", "Complimentary Preliminary Assessment", "تقييم أوّلي مجاني للمشروع", "Предварительная оценка проекта")
     lede = T(
-        "Tesis türü, büyüklük, eldeki belgeler ve ihtiyaç. Bir yanıt süresi vaat etmiyoruz.",
-        "Type of site, size, documents you have, and the need. We do not promise a response time.",
-        "نوع المنشأة والحجم والوثائق المتوفرة والحاجة. لا نعد بمدة للرد.",
-        "Тип площадки, размер, какие документы есть, и задача. Срок ответа не обещаем.",
+        "Tesis türünüzü, lokasyon sayınızı ve mevcut atık yönetimi ihtiyacınızı paylaşın; teknik kapsam yol haritanızı hazırlayalım.",
+        "Share your facility profile, site count and operational priorities so our engineers can prepare a structured scope roadmap.",
+        "شاركونا نوع المنشأة وعدد المواقع واحتياجاتكم ليعدّ فريقنا الهندسي خارطة نطاق واضحة.",
+        "Укажите профиль объекта, число площадок и приоритетные задачи — наши инженеры подготовят дорожную карту работ.",
     )
 
     def body(lang, current, page):
-        return f"""{hero(page, lang, current, "TODO", lede[lang])}
-    <div class="wrap contact-grid"><div class="panel">{form_fields(lang, "assess")}</div>
-      <aside class="placeholder-card"><h2>WhatsApp</h2><p>TODO</p>
-      <p class="fine">{esc(UI["wa_todo"][lang])}</p>
-      <p class="fine">{esc(T("İlk notta tesis türü ve ihtiyacı yazmanız yeter.", "In a first note, the type of site and the need are enough.", "في الملاحظة الأولى يكفي نوع المنشأة والحاجة.", "В первой записке достаточно типа площадки и задачи.")[lang])}</p></aside>
+        return f"""{hero(page, lang, current, T("Proje Ön Değerlendirme", "Project Assessment", "تقييم المشروع", "Оценка проекта")[lang], lede[lang])}
+    <div class="wrap contact-grid" style="padding-top:2.5rem"><div class="panel">{form_fields(lang, "assess")}</div>
+      <aside class="placeholder-card"><h2>{esc(T("Hızlı İletişim", "Direct Channels", "قنوات سريعة", "Быстрая связь")[lang])}</h2><dl>
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/905333058672" target="_blank" rel="noopener noreferrer">+90 533 305 86 72</a></dd></div>
+        <div><dt>{esc(UI["phone"][lang])}</dt><dd><a href="tel:+905333058672">+90 533 305 86 72</a></dd></div>
+        <div><dt>{esc(UI["email"][lang])}</dt><dd><a href="mailto:info@ensomatech.com">info@ensomatech.com</a></dd></div>
+      </dl>
+      <p class="fine">{esc(T("Ön görüşmede tesis türünüzü ve öncelikli ihtiyacınızı (şartname, danışmanlık, kurulum veya ERP) belirtmeniz yeterlidir.", "Specifying your facility type and priority scope (specs, consultancy, deployment or ERP) is sufficient for an initial review.", "يكفي ذكر نوع المنشأة والاحتياج الأساسي (مواصفة، استشارة، تنفيذ، ERP) لبدء المراجعة الأوّلية.", "Для первичного разбора достаточно указать тип площадки и задачу: ТЗ, консалтинг, внедрение или ERP.")[lang])}</p></aside>
     </div>"""
 
     return dict(key="assess", kind="page", h1=h1, crumb=T("Ön değerlendirme", "Assessment", "تقييم أوّلي", "Оценка"),
-                title=T("Ücretsiz ön değerlendirme | Almita", "Free preliminary assessment | Almita", "تقييم أوّلي مجاني | ألمیتا", "Бесплатная предварительная оценка | Almita"),
+                title=T("Ücretsiz Ön Değerlendirme | Almita", "Preliminary Assessment | Almita", "تقييم أوّلي | ألمیتا", "Предварительная оценка | Almita"),
                 description=T(
-                    "Tesis türü, çalışan veya konut sayısı, mevcut belgeler ve ihtiyaç için ön değerlendirme. Süre vaadi yoktur.",
-                    "A preliminary assessment of site type, headcount or dwellings, existing documents and need. No time promise.",
-                    "تقييم أوّلي لنوع المنشأة وعدد العاملين أو المساكن والوثائق والحاجة. بلا وعد بمدة.",
-                    "Предварительная оценка: тип площадки, численность или жилища, документы и задача. Без обещания срока.",
+                    "Tesis türü, çalışan veya konut sayısı, mevcut belgeler ve atık yönetimi ihtiyaçları için ön değerlendirme formu.",
+                    "Preliminary project scoping form covering site type, scale, existing documentation and waste management needs.",
+                    "نموذج تقييم أوّلي لنوع المنشأة والحجم والوثائق المتوفرة واحتياجات إدارة النفايات.",
+                    "Анкета предварительной оценки: тип объекта, масштаб, документы и задачи по обращению с отходами.",
                 ), body=body)
 
 

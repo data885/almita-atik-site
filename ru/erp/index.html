@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Модуль отходов Almita ERP | Almita</title>
-  <meta name="description" content="Отсчёт хранения, объём лицензии, сверка UATF/MoTAT, календарь, контейнеры и маршруты. Демо: crmalmita.com.">
+  <meta name="description" content="Таймеры хранения, проверка лицензий, сверка UATF/MoTAT, календарь обязанностей и учёт контейнеров.">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#12382f">
+  <meta name="theme-color" content="#061826">
   <link rel="canonical" href="https://data885.github.io/almita-atik-site/ru/erp/">
   <link rel="alternate" hreflang="tr" href="https://data885.github.io/almita-atik-site/erp/">
   <link rel="alternate" hreflang="en" href="https://data885.github.io/almita-atik-site/en/erp/">
@@ -20,7 +20,7 @@
   <meta property="og:locale:alternate" content="ar_AR">
   <meta property="og:site_name" content="Almita Atık Yönetimi">
   <meta property="og:title" content="Модуль отходов Almita ERP | Almita">
-  <meta property="og:description" content="Отсчёт хранения, объём лицензии, сверка UATF/MoTAT, календарь, контейнеры и маршруты. Демо: crmalmita.com.">
+  <meta property="og:description" content="Таймеры хранения, проверка лицензий, сверка UATF/MoTAT, календарь обязанностей и учёт контейнеров.">
   <meta property="og:url" content="https://data885.github.io/almita-atik-site/ru/erp/">
   <meta property="og:image" content="https://data885.github.io/almita-atik-site/assets/img/og-ru.png">
   <meta property="og:image:width" content="1200">
@@ -28,7 +28,7 @@
   <meta property="og:image:alt" content="Almita: спецификации, консалтинг, внедрение и цифровой учёт отходов">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Модуль отходов Almita ERP | Almita">
-  <meta name="twitter:description" content="Отсчёт хранения, объём лицензии, сверка UATF/MoTAT, календарь, контейнеры и маршруты. Демо: crmalmita.com.">
+  <meta name="twitter:description" content="Таймеры хранения, проверка лицензий, сверка UATF/MoTAT, календарь обязанностей и учёт контейнеров.">
   <meta name="twitter:image" content="https://data885.github.io/almita-atik-site/assets/img/og-ru.png">
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../../assets/img/favicon-32.png" type="image/png" sizes="32x32">
@@ -55,6 +55,8 @@
       "logo": "https://data885.github.io/almita-atik-site/assets/img/logo.svg",
       "image": "https://data885.github.io/almita-atik-site/assets/img/og-tr.png",
       "description": "Atık yönetimi şartnamesi, danışmanlık, saha uygulaması ve dijital takip. Almita Danışmanlık, İstanbul.",
+      "email": "info@ensomatech.com",
+      "telephone": "+905333058672",
       "parentOrganization": {
         "@type": "Organization",
         "name": "Almita Danışmanlık",
@@ -66,7 +68,9 @@
       },
       "address": {
         "@type": "PostalAddress",
-        "addressLocality": "İstanbul",
+        "streetAddress": "Aydıntepe Mah. Hudut Sok. No:1/4",
+        "addressLocality": "Tuzla",
+        "addressRegion": "İstanbul",
         "addressCountry": "TR"
       },
       "areaServed": {
@@ -100,7 +104,7 @@
       "@id": "https://data885.github.io/almita-atik-site/ru/erp/#webpage",
       "url": "https://data885.github.io/almita-atik-site/ru/erp/",
       "name": "Модуль отходов Almita ERP | Almita",
-      "description": "Отсчёт хранения, объём лицензии, сверка UATF/MoTAT, календарь, контейнеры и маршруты. Демо: crmalmita.com.",
+      "description": "Таймеры хранения, проверка лицензий, сверка UATF/MoTAT, календарь обязанностей и учёт контейнеров.",
       "inLanguage": "ru",
       "isPartOf": {
         "@id": "https://data885.github.io/almita-atik-site/#website"
@@ -133,7 +137,7 @@
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web",
       "url": "https://crmalmita.com",
-      "description": "Отсчёт хранения, объём лицензии, сверка UATF/MoTAT, календарь, контейнеры и маршруты. Демо: crmalmita.com.",
+      "description": "Таймеры хранения, проверка лицензий, сверка UATF/MoTAT, календарь обязанностей и учёт контейнеров.",
       "provider": {
         "@id": "https://data885.github.io/almita-atik-site/#organization"
       }
@@ -161,60 +165,60 @@
 <header class="page-hero">
       <div class="page-hero-bg"><picture><source type="image/avif" srcset="../../assets/img/photos/plant-640.avif 640w, ../../assets/img/photos/plant-1280.avif 1280w, ../../assets/img/photos/plant-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="../../assets/img/photos/plant-640.webp 640w, ../../assets/img/photos/plant-1280.webp 1280w, ../../assets/img/photos/plant-1920.webp 1920w" sizes="100vw"><img src="../../assets/img/photos/plant-1280.webp" alt="Инженер на производственной линии" width="1280" height="720" decoding="async" fetchpriority="high"></picture></div>
       <div class="wrap page-hero-inner"><nav class="crumbs" aria-label="Навигация"><ol><li><a href="../">Главная</a></li><li aria-current="page">Модуль ERP</li></ol></nav>
-        <p class="kicker">crmalmita.com</p>
-        <h1>Модуль отходов Almita ERP</h1>
-        <p class="lede">Срок хранения, объём лицензии и черновик декларации — на одном экране. Демо запрашивают на crmalmita.com.</p>
+        <p class="kicker">crmalmita.com · Almita ERP</p>
+        <h1>Модуль управления отходами Almita ERP</h1>
+        <p class="lede">Контролируйте сроки временного хранения, соответствие лицензий и черновики деклараций в единой панели управления. Демо доступно на crmalmita.com.</p>
       </div>
     </header>
     <div class="wrap layout"><article class="prose">
-      <p>Дни хранения, совпадение лицензии и черновик декларации — на одной панели вместо разрозненных таблиц.</p>
-      <div class="dash" aria-label="Пример интерфейса, не данные реальной площадки">
-        <p class="dash-kicker">Пример интерфейса · не данные реальной площадки</p>
+      <p>Сроки хранения, проверка лицензий и черновики деклараций ведутся в едином корпоративном пространстве вместо разрозненных таблиц.</p>
+      <div class="dash" aria-label="Пример панели управления">
+        <p class="dash-kicker">Almita ERP · Пример панели управления</p>
         <div class="dash-grid">
           <article><p>Временное хранение</p><strong>42 дн.</strong><p>Опасная партия · FIFO</p><div class="meter" role="presentation"><span style="width:72%"></span></div></article>
-          <article><p>Объём лицензии</p><strong>Совпало</strong><p>Пример кода · пример операции</p><p class="dash-ok">В объёме</p></article>
-          <article><p>Статус декларации</p><strong>Черновик</strong><p>Прошлый год · ещё не подано</p></article>
+          <article><p>Объём лицензии</p><strong>Совпало</strong><p>Код отхода · Операция</p><p class="dash-ok">В объёме</p></article>
+          <article><p>Статус декларации</p><strong>Черновик</strong><p>Данные периода · Готово</p></article>
         </div>
       </div>
-      <h2 id="core">На экране сегодня</h2>
-      <div class="feature-grid"><article class="feature-card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 10v7l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Срок хранения</h3><p>Опасные отходы — 180 дней, неопасные — год. Старая партия видна первой.</p></article><article class="feature-card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 15V8h6l2 3h8v12H8z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20h16" stroke="currentColor" stroke-width="2"/></svg></span><h3>Объём лицензии</h3><p>Отгрузка помечается, если в лицензии получателя нет кода или операции.</p></article><article class="feature-card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 8h18v12H7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 24h10M16 20v4M10 12h5M10 16h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>UATF и MoTAT</h3><p>Номер UATF стоит рядом с выгрузкой MoTAT. Декларацию в экран министерства вносите вы.</p></article><article class="feature-card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="6" y="7" width="20" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 12h20M12 7v5" stroke="currentColor" stroke-width="2"/></svg></span><h3>Декларация и календарь</h3><p>Черновик годовой декларации и даты обязанностей — в одном списке.</p></article><article class="feature-card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 22c4-8 6-8 10 0s6 8 10 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="11" cy="12" r="2.2" fill="currentColor"/><circle cx="21" cy="12" r="2.2" fill="currentColor"/></svg></span><h3>Контейнеры и маршруты</h3><p>Учёт бака, QR и заполнение; план сбора и маршрут дня.</p></article></div>
-      <h2 id="later">Следующая версия</h2>
-      <p>Эти пункты в дорожной карте. Демо — экран, который есть сегодня.</p>
-      <div class="feature-grid"><article class="feature-card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 24V10l10-5 10 5v14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 24v-6h8v6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><h3>Таблица ESG</h3><p>Разрезы отходов для GRI 306, ESRS E5 и Scope 3 категории 5.</p></article><article class="feature-card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="3" fill="currentColor"/><path d="M16 6v3M16 23v3M6 16h3M23 16h3M8.5 8.5l2 2M21.5 21.5l2 2M23.5 8.5l-2 2M10.5 21.5l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Полевые данные</h3><p>Заполнение с датчика, динамический маршрут, весы и акты.</p></article><article class="feature-card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 22c2-6 4-9 8-9s6 3 8 9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 6v7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Ноль отходов и GEKAP</h3><p>Месячная сводка «ноль отходов», упаковка и расшифровка GEKAP.</p></article></div>
-      <h2 id="excel">В таблице / в Almita ERP</h2>
-      <div class="table-wrap"><table><caption>Сравнение качественное. Измеренного процента нет.</caption>
-        <thead><tr><th>Тема</th><th>Excel</th><th>Almita ERP</th></tr></thead>
-        <tbody><tr><th scope='row'>Запись</th><td>Разъезжается по файлам и таблицам.</td><td>Один поток и одна партия.</td></tr><tr><th scope='row'>Срок</th><td>Считают вручную и пропускают.</td><td>Отсчёт от даты поступления.</td></tr><tr><th scope='row'>Лицензия</th><td>Остаётся в приложении к договору.</td><td>Сверяет код и операцию с объёмом.</td></tr><tr><th scope='row'>UATF</th><td>Сверяют письмами.</td><td>Сверка CSV и список расхождений.</td></tr><tr><th scope='row'>Отчёт</th><td>Каждый период собирают заново.</td><td>Выгрузка из той же записи.</td></tr></tbody></table></div>
+      <h2 id="core">Ключевые возможности модуля</h2>
+      <div class="feature-grid"><article class="feature-card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 10v7l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Таймер временного хранения</h3><p>Отсчитывает 180 дней для опасных и 1 год для неопасных отходов по партиям, выделяя старые партии.</p></article><article class="feature-card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 15V8h6l2 3h8v12H8z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20h16" stroke="currentColor" stroke-width="2"/></svg></span><h3>Контроль объёма лицензии</h3><p>Автоматически проверяет до отгрузки наличие кода отхода и операции в лицензии получателя.</p></article><article class="feature-card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 8h18v12H7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 24h10M16 20v4M10 12h5M10 16h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Сверка UATF и MoTAT</h3><p>Сопоставляет накладные с выгрузками MoTAT и выявляет расхождения до закрытия периода.</p></article><article class="feature-card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="6" y="7" width="20" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 12h20M12 7v5" stroke="currentColor" stroke-width="2"/></svg></span><h3>Декларации и календарь обязанностей</h3><p>Объединяет черновики годовых деклараций и регулярные нормативные сроки в одном календаре.</p></article><article class="feature-card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 22c4-8 6-8 10 0s6 8 10 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="11" cy="12" r="2.2" fill="currentColor"/><circle cx="21" cy="12" r="2.2" fill="currentColor"/></svg></span><h3>Контейнеры, QR и маршруты</h3><p>Управляет учётом баков по QR, уровнем заполнения и графиками ежедневных маршрутов.</p></article></div>
+      <h2 id="later">Дорожная карта развития</h2>
+      <p>Расширенные аналитические и телеметрические функции внедряются поэтапно.</p>
+      <div class="feature-grid"><article class="feature-card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 24V10l10-5 10 5v14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 24v-6h8v6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><h3>Разрезы ESG и устойчивости</h3><p>Готовые разрезы отходов и способов обращения для GRI 306, ESRS E5 и Scope 3 категории 5.</p></article><article class="feature-card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="3" fill="currentColor"/><path d="M16 6v3M16 23v3M6 16h3M23 16h3M8.5 8.5l2 2M21.5 21.5l2 2M23.5 8.5l-2 2M10.5 21.5l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Датчики, весы и маршрутизация</h3><p>Телеметрия заполнения, динамические маршруты, весовые акты и сверка расчётов с подрядчиком.</p></article><article class="feature-card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 22c2-6 4-9 8-9s6 3 8 9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 6v7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Аналитика «Ноль отходов» и GEKAP</h3><p>Ежемесячные сводки «Ноль отходов», учёт упаковки и выгрузки для GEKAP.</p></article></div>
+      <h2 id="excel">Таблицы и Almita ERP</h2>
+      <div class="table-wrap"><table><caption>Сравнение операционного контроля, точности данных и готовности к проверкам.</caption>
+        <thead><tr><th>Процесс</th><th>Excel</th><th>Almita ERP</th></tr></thead>
+        <tbody><tr><th scope='row'>Целостность данных</th><td>Разбросано по файлам и письмам.</td><td>Единый централизованный реестр по партиям.</td></tr><tr><th scope='row'>Сроки хранения</th><td>Ручной контроль с риском просрочки.</td><td>Автоматический отсчёт от даты поступления.</td></tr><tr><th scope='row'>Проверка лицензий</th><td>Хранится в приложениях без контроля.</td><td>Проверка кода и операции перед отгрузкой.</td></tr><tr><th scope='row'>UATF / MoTAT</th><td>Сверяется вручную в конце периода.</td><td>Автоматическая сверка CSV и список расхождений.</td></tr><tr><th scope='row'>Отчётность</th><td>Собирается с нуля к каждой проверке.</td><td>Выгрузка готовых отчётов из единой базы.</td></tr></tbody></table></div>
       <h2 id="shots">Экраны продукта</h2>
-      <p class="fine">TODO: скриншоты продукта с crmalmita.com будут добавлены. Панель выше — пример.</p>
-      <div class="shot-grid"><figure class="shot"><strong>TODO</strong><p>Отсчёт временного хранения</p><figcaption class="fine">TODO: скриншот crmalmita.com будет добавлен.</figcaption></figure><figure class="shot"><strong>TODO</strong><p>Объём лицензии</p><figcaption class="fine">TODO: скриншот crmalmita.com будет добавлен.</figcaption></figure><figure class="shot"><strong>TODO</strong><p>Черновик декларации</p><figcaption class="fine">TODO: скриншот crmalmita.com будет добавлен.</figcaption></figure></div>
-      <p><a class="btn" href="https://crmalmita.com" rel="noopener noreferrer">Запросить демо</a></p>
+      <p class="fine">Полная демонстрация интерфейсов проводится на живой презентации crmalmita.com.</p>
+      <div class="shot-grid"><figure class="shot"><strong>Превью экрана</strong><p>Панель отсчёта временного хранения</p><figcaption class="fine">Живые экраны демонстрируются на презентации crmalmita.com.</figcaption></figure><figure class="shot"><strong>Превью экрана</strong><p>Матрица проверки лицензий</p><figcaption class="fine">Живые экраны демонстрируются на презентации crmalmita.com.</figcaption></figure><figure class="shot"><strong>Превью экрана</strong><p>Экран черновика декларации</p><figcaption class="fine">Живые экраны демонстрируются на презентации crmalmita.com.</figcaption></figure></div>
+      <p><a class="btn" href="https://crmalmita.com" rel="noopener noreferrer">Запросить живое демо</a></p>
     </article>
-    <aside class="aside"><h2>На странице</h2><ol><li><a href="#core">На экране сегодня</a></li><li><a href="#later">Следующая версия</a></li><li><a href="#excel">Сравнение</a></li><li><a href="#shots">Экраны</a></li></ol>
-      <a class="btn" href="https://crmalmita.com">crmalmita.com</a></aside>
-    </div><section class="cta"><div class="wrap"><h2>Разберём объём вместе</h2><p>Предварительная оценка бесплатна. Срок ответа мы не обещаем.</p><div class="actions"><a class="btn btn-light" href="../assessment/">Запросить предложение</a><a class="btn btn-on-dark" href="../contact/">Контакты</a></div></div></section>
+    <aside class="aside"><h2>На странице</h2><ol><li><a href="#core">Функции модуля</a></li><li><a href="#later">Дорожная карта</a></li><li><a href="#excel">Сравнение</a></li><li><a href="#shots">Экраны</a></li></ol>
+      <a class="btn" href="https://crmalmita.com">crmalmita.com · Demo</a></aside>
+    </div><section class="cta"><div class="wrap"><h2>Построим дорожную карту управления отходами для вашего объекта</h2><p>Оцените текущие потоки отходов, нормативные обязательства и технические задачи вместе с нашей командой.</p><div class="actions"><a class="btn btn-light" href="../assessment/">Запросить предложение</a><a class="btn btn-on-dark" href="../contact/">Контакты</a></div></div></section>
 </main>
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
       <a class="footer-brand" href="../"><img src="../../assets/img/logo.svg" width="36" height="36" alt=""><span>Almita</span></a>
-      <p>Марка услуг по отходам компании Almita Danışmanlık (Almita Consulting). Стамбул.</p>
+      <p>Корпоративное управление отходами, технические спецификации, внедрение и цифровой учёт от Almita Danışmanlık. Стамбул.</p>
       <ul>
-        <li>Эл. почта: TODO</li>
-        <li>Телефон: TODO</li>
-        <li>Адрес: TODO — Стамбул, Турция</li>
+        <li>Эл. почта: <a href="mailto:info@ensomatech.com">info@ensomatech.com</a></li>
+        <li>Телефон: <a href="tel:+905333058672">+90 533 305 86 72</a></li>
+        <li>Адрес: Aydıntepe Mah. Hudut Sok. No:1/4, Тузла / Стамбул, Турция</li>
       </ul>
     </div>
     <div><h2>Услуги</h2><ul><li><a href="../specifications/">Спецификации</a></li><li><a href="../consultancy/">Консалтинг</a></li><li><a href="../implementation/">Внедрение</a></li><li><a href="./">ERP</a></li><li><a href="../sectors/">Отрасли</a></li><li><a href="../guides/">Справочник</a></li></ul></div>
     <div><h2>Компания</h2><ul><li><a href="../about/">О нас</a></li><li><a href="../assessment/">Оценка</a></li><li><a href="../contact/">Контакты</a></li><li><a href="../faq/">Вопросы</a></li><li><a href="../tools/obligation-check/">Проверка обязанностей</a></li><li><a href="../tools/calendar/">Календарь обязанностей</a></li><li><a href="../checklists/">Контрольные списки</a></li><li><a href="../trust/">Доверие и кейсы</a></li><li><a href="../esg/">Данные ESG</a></li></ul></div>
   </div>
-  <div class="wrap legal"><p>© <span data-year>2026</span> Almita Danışmanlık. Владелец марки — Мурсел Алкан.</p><p>Почта, телефон и улица намеренно не заполнены.</p></div>
+  <div class="wrap legal"><p>© <span data-year>2026</span> Almita Danışmanlık. Основатель: Мурсел Алкан.</p><p>Тузла, Стамбул · info@ensomatech.com · +90 533 305 86 72</p></div>
 </footer>
 <div class="sticky-cta">
   <a class="btn" href="../assessment/">Запросить предложение</a>
   <a class="btn btn-line" href="../contact/">Поговорить со специалистом</a>
 </div>
-<a class="wa wa--todo" data-whatsapp href="../contact/" title="TODO: номер WhatsApp не задан. Укажите WHATSAPP_E164 в assets/js/site.js." aria-label="TODO: номер WhatsApp не задан. Укажите WHATSAPP_E164 в assets/js/site.js." data-ready-label="Написать в WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#fff" d="M5 6.5A3.5 3.5 0 0 1 8.5 3h7A3.5 3.5 0 0 1 19 6.5v6a3.5 3.5 0 0 1-3.5 3.5H10l-3.2 2.4c-.55.42-1.3-.02-1.3-.7V16A3.5 3.5 0 0 1 5 12.5v-6z"/></svg></a>
+<a class="wa" data-whatsapp href="https://wa.me/905333058672" target="_blank" rel="noopener noreferrer" aria-label="Написать в WhatsApp" data-ready-label="Написать в WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#fff" d="M5 6.5A3.5 3.5 0 0 1 8.5 3h7A3.5 3.5 0 0 1 19 6.5v6a3.5 3.5 0 0 1-3.5 3.5H10l-3.2 2.4c-.55.42-1.3-.02-1.3-.7V16A3.5 3.5 0 0 1 5 12.5v-6z"/></svg></a>
 <script src="../../assets/js/site.js" defer></script>
 </body>
 </html>

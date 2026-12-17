@@ -156,37 +156,43 @@ UI = {
     "crumb": T("Konum", "Breadcrumb", "مسار الصفحة", "Навигация"),
     "brand_sub": T("Atık Yönetimi", "Waste Management", "إدارة النفايات", "Управление отходами"),
     "footer": T(
-        "Almita Danışmanlık’ın atık yönetimi hizmet markası. İstanbul.",
-        "The waste-management brand of Almita Danışmanlık (Almita Consulting). Istanbul.",
-        "العلامة التجارية لإدارة النفايات التابعة لاستشارات ألمیتا. إسطنبول.",
-        "Марка услуг по отходам компании Almita Danışmanlık (Almita Consulting). Стамбул.",
+        "Almita Danışmanlık bünyesinde kurumsal atık yönetimi, teknik şartname, saha kurulumu ve dijital takip hizmetleri. İstanbul.",
+        "Corporate waste management, technical specifications, on-site setup and digital tracking by Almita Danışmanlık. Istanbul.",
+        "خدمات مؤسسية لإدارة النفايات والمواصفات الفنية والتجهيز الميداني والتتبع الرقمي ضمن ألمیتا دانیشمانلك. إسطنبول.",
+        "Корпоративное управление отходами, технические спецификации, внедрение и цифровой учёт от Almita Danışmanlık. Стамбул.",
     ),
     "email": T("E-posta", "Email", "البريد", "Эл. почта"),
     "phone": T("Telefon", "Phone", "الهاتف", "Телефон"),
     "address": T("Adres", "Address", "العنوان", "Адрес"),
-    "address_value": T("TODO — İstanbul, Türkiye", "TODO — Istanbul, Türkiye", "TODO — إسطنبول، تركيا", "TODO — Стамбул, Турция"),
+    "address_value": T(
+        "Aydıntepe Mah. Hudut Sok. No:1/4, Tuzla / İstanbul",
+        "Aydıntepe Mah. Hudut Sok. No:1/4, Tuzla / Istanbul, Türkiye",
+        "Aydıntepe Mah. Hudut Sok. No:1/4، توزلا / إسطنبول، تركيا",
+        "Aydıntepe Mah. Hudut Sok. No:1/4, Тузла / Стамбул, Турция",
+    ),
     "rights": T(
-        "Almita Danışmanlık. Markanın sahibi Mürsel Alkan.",
-        "Almita Danışmanlık. The brand is owned by Mürsel Alkan.",
-        "ألمیتا دانیشمانلك. مالك العلامة مرسل ألكان.",
-        "Almita Danışmanlık. Владелец марки — Мурсел Алкан.",
+        "Almita Danışmanlık. Kurucu: Mürsel Alkan.",
+        "Almita Danışmanlık. Founder: Mürsel Alkan.",
+        "ألمیتا دانیشمانلك. المؤسس: مرسل ألكان.",
+        "Almita Danışmanlık. Основатель: Мурсел Алкан.",
     ),
     "placeholder_note": T(
-        "E-posta, telefon ve açık adres kasıtlı olarak boş bırakıldı.",
-        "Email, phone and street address are intentionally blank.",
-        "تُرك البريد والهاتف والعنوان التفصيلي فارغًا عمدًا.",
-        "Почта, телефон и улица намеренно не заполнены.",
+        "Tuzla, İstanbul · info@ensomatech.com · +90 533 305 86 72",
+        "Tuzla, Istanbul · info@ensomatech.com · +90 533 305 86 72",
+        "توزلا، إسطنبول · info@ensomatech.com · +90 533 305 86 72",
+        "Тузла, Стамбул · info@ensomatech.com · +90 533 305 86 72",
     ),
     "wa_todo": T(
-        "TODO: WhatsApp numarası tanımlı değil. Numara assets/js/site.js içindeki WHATSAPP_E164 alanına yazılacak.",
-        "TODO: WhatsApp number is not set. Add WHATSAPP_E164 in assets/js/site.js.",
-        "TODO: رقم واتساب غير مضبوط. يُضاف في WHATSAPP_E164 داخل assets/js/site.js.",
-        "TODO: номер WhatsApp не задан. Укажите WHATSAPP_E164 в assets/js/site.js.",
+        "WhatsApp iletişim hattı tanımlama aşamasındadır; iletişim sayfasından bize ulaşabilirsiniz.",
+        "The WhatsApp business line is being configured; you can reach us via the contact page.",
+        "خط واتساب قيد الإعداد حاليًا؛ يمكنكم التواصل معنا عبر صفحة الاتصال.",
+        "Линия WhatsApp настраивается; вы можете связаться с нами через страницу контактов.",
     ),
     "wa_ready": T("WhatsApp ile yazın", "Message us on WhatsApp", "راسلنا عبر واتساب", "Написать в WhatsApp"),
     "on_this": T("Bu sayfada", "On this page", "في هذه الصفحة", "На странице"),
     "related": T("İlgili sayfalar", "Related", "صفحات ذات صلة", "Связанные страницы"),
     "read": T("Yazıyı oku", "Read the article", "اقرأ المقال", "Читать"),
+    "coming_soon": T("Yakında paylaşılacaktır", "Available soon", "سيتوفر قريبًا", "Скоро будет доступно"),
     "nav_labels": {
         "spec": T("Şartname", "Specifications", "المواصفات", "Спецификации"),
         "consult": T("Danışmanlık", "Consultancy", "الاستشارات", "Консалтинг"),
@@ -203,17 +209,17 @@ UI = {
     ),
     "locale": {"tr": "tr_TR", "en": "en_US", "ar": "ar_AR", "ru": "ru_RU"},
     "form_todo": T(
-        "Form henüz bir e-posta adresine veya Formspree formuna bağlı değil. assets/js/site.js dosyasındaki TODO alanlarını doldurun.",
-        "The form is not connected to an email address or a Formspree form yet. Fill in the TODO values in assets/js/site.js.",
-        "النموذج غير مربوط ببريد أو بنموذج Formspree بعد. أكمل حقول TODO في assets/js/site.js.",
-        "Форма ещё не привязана к почте или Formspree. Заполните TODO в assets/js/site.js.",
+        "Form yönlendirmesi yapılandırma aşamasındadır; kurumsal iletişim bilgileri tanımlandığında aktif olacaktır.",
+        "Form routing is currently being configured and will become active once corporate contact details are published.",
+        "توجيه النموذج قيد الإعداد حاليًا وسيتفعّل عند نشر بيانات الاتصال المؤسسية.",
+        "Маршрутизация формы находится на этапе настройки и заработает после публикации контактов.",
     ),
     "send": T("Gönder", "Send", "إرسال", "Отправить"),
     "noscript": T(
-        "TODO: Form için JavaScript gerekir. E-posta adresi de henüz tanımlı değildir.",
-        "TODO: The form needs JavaScript. An email address is not published yet either.",
-        "TODO: النموذج يحتاج إلى جافاسكربت. عنوان البريد غير منشور بعد.",
-        "TODO: форме нужен JavaScript. Адрес почты тоже ещё не опубликован.",
+        "Form gönderimi için tarayıcınızda JavaScript etkinleştirilmelidir.",
+        "JavaScript must be enabled in your browser to submit this form.",
+        "يجب تفعيل جافاسكربت في متصفحكم لإرسال هذا النموذج.",
+        "Для отправки формы в браузере должен быть включён JavaScript.",
     ),
 }
 
@@ -228,9 +234,17 @@ def org_node() -> dict:
         "logo": SITE + "/assets/img/logo.svg",
         "image": SITE + "/assets/img/og-tr.png",
         "description": "Atık yönetimi şartnamesi, danışmanlık, saha uygulaması ve dijital takip. Almita Danışmanlık, İstanbul.",
+        "email": "info@ensomatech.com",
+        "telephone": "+905333058672",
         "parentOrganization": {"@type": "Organization", "name": "Almita Danışmanlık", "alternateName": "Almita Consulting"},
         "founder": {"@type": "Person", "name": "Mürsel Alkan"},
-        "address": {"@type": "PostalAddress", "addressLocality": "İstanbul", "addressCountry": "TR"},
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Aydıntepe Mah. Hudut Sok. No:1/4",
+            "addressLocality": "Tuzla",
+            "addressRegion": "İstanbul",
+            "addressCountry": "TR",
+        },
         "areaServed": {"@type": "Country", "name": "Türkiye"},
         "knowsLanguage": ["tr", "en", "ar", "ru"],
     }
@@ -372,8 +386,8 @@ def footer(lang, current) -> str:
       <a class="footer-brand" href="{esc(rel_link(current, path(lang, "home")))}"><img src="{esc(pre)}assets/img/logo.svg" width="36" height="36" alt=""><span>Almita</span></a>
       <p>{esc(UI["footer"][lang])}</p>
       <ul>
-        <li>{esc(UI["email"][lang])}: TODO</li>
-        <li>{esc(UI["phone"][lang])}: TODO</li>
+        <li>{esc(UI["email"][lang])}: <a href="mailto:info@ensomatech.com">info@ensomatech.com</a></li>
+        <li>{esc(UI["phone"][lang])}: <a href="tel:+905333058672">+90 533 305 86 72</a></li>
         <li>{esc(UI["address"][lang])}: {esc(UI["address_value"][lang])}</li>
       </ul>
     </div>
@@ -389,8 +403,7 @@ def footer(lang, current) -> str:
 
 
 def whatsapp(lang, current) -> str:
-    href = rel_link(current, path(lang, "contact"))
-    return f'<a class="wa wa--todo" data-whatsapp href="{esc(href)}" title="{esc(UI["wa_todo"][lang])}" aria-label="{esc(UI["wa_todo"][lang])}" data-ready-label="{esc(UI["wa_ready"][lang])}">{WA}</a>'
+    return f'<a class="wa" data-whatsapp href="https://wa.me/905333058672" target="_blank" rel="noopener noreferrer" aria-label="{esc(UI["wa_ready"][lang])}" data-ready-label="{esc(UI["wa_ready"][lang])}">{WA}</a>'
 
 
 def head(page, lang, current) -> str:
@@ -409,7 +422,7 @@ def head(page, lang, current) -> str:
   <title>{esc(page["title"][lang])}</title>
   <meta name="description" content="{esc(page["description"][lang])}">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#12382f">
+  <meta name="theme-color" content="#061826">
   <link rel="canonical" href="{esc(canonical)}">
   {alternates}
   <link rel="alternate" hreflang="x-default" href="{esc(abs_url(path("tr", page["key"])))}">
@@ -501,8 +514,8 @@ def write_support() -> None:
         "start_url": "./",
         "scope": "./",
         "display": "browser",
-        "background_color": "#f4f1e8",
-        "theme_color": "#12382f",
+        "background_color": "#f5f8fb",
+        "theme_color": "#061826",
         "icons": [
             {"src": "assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
             {"src": "assets/img/favicon-32.png", "sizes": "32x32", "type": "image/png"},
@@ -526,13 +539,14 @@ PAGE_404 = """<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sayfa bulunamadı | Almita Atık Yönetimi</title>
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#12382f">
+  <meta name="theme-color" content="#061826">
   <style>
-    body{margin:0;background:#f4f1e8;color:#14211c;font-family:Georgia,"Times New Roman",serif}
-    main{max-width:40rem;margin:0 auto;padding:4rem 1.25rem}
-    h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.15;color:#0c2822}
-    p{font-family:"Segoe UI",sans-serif;color:#3d5148;font-size:1.05rem}
-    a{display:inline-flex;min-height:48px;align-items:center;margin:0.35rem 0.5rem 0.35rem 0;padding:0.6rem 0.9rem;background:#12382f;color:#fffcf6;text-decoration:none;font-family:"Segoe UI",sans-serif;font-weight:650}
+    body{margin:0;background:#f5f8fb;color:#122033;font-family:Inter,"Segoe UI",sans-serif;line-height:1.6}
+    main{max-width:42rem;margin:0 auto;padding:4.5rem 1.25rem}
+    h1{font-size:clamp(2.1rem,5vw,3.2rem);line-height:1.12;color:#061523;letter-spacing:-0.03em}
+    p{color:#4d5f73;font-size:1.05rem}
+    a{display:inline-flex;min-height:48px;align-items:center;margin:0.35rem 0.5rem 0.35rem 0;padding:0.65rem 1.1rem;border-radius:999px;background:#05824e;color:#fff;text-decoration:none;font-weight:700}
+    a:hover{background:#04643c}
   </style>
 </head>
 <body>
@@ -577,7 +591,7 @@ def check(pages) -> None:
                 assert word not in low, (word, page["key"], lang)
             refs = re.findall(r'(?:href|src)="([^"#]+)', text)
             for ref in refs:
-                if ref.startswith(("mailto:", "https://", "http://")):
+                if ref.startswith(("mailto:", "tel:", "https://", "http://")):
                     continue
                 resolved = (file_for(path(lang, page["key"])).parent / ref).resolve()
                 assert resolved.exists(), (page["key"], lang, ref, resolved)

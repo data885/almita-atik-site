@@ -3,16 +3,16 @@
 from engine import T, UI, cta, crumbs_html, esc, path, prefix, rel_link
 
 CTA_TITLE = T(
-    "Kapsamı birlikte ayıralım",
-    "Let us separate the scope",
-    "لنحدّد النطاق معًا",
-    "Разберём объём вместе",
+    "Tesisiniz İçin Doğru Atık Yönetimi Yol Haritasını Oluşturalım",
+    "Build the Right Waste Management Roadmap for Your Facility",
+    "لنصمّم خارطة الطريق المناسبة لإدارة النفايات في منشأتكم",
+    "Построим дорожную карту управления отходами для вашего объекта",
 )
 CTA_TEXT = T(
-    "Ön değerlendirme ücretsizdir. Bir yanıt süresi vaat etmiyoruz.",
-    "The preliminary assessment is free. We do not promise a response time.",
-    "التقييم الأوّلي مجاني. لا نعد بمدة للرد.",
-    "Предварительная оценка бесплатна. Срок ответа мы не обещаем.",
+    "Mevcut atık akışınızı, mevzuat yükümlülüklerinizi ve teknik ihtiyaçlarınızı uzman ekibimizle birlikte değerlendirelim.",
+    "Evaluate your current waste streams, regulatory obligations and technical requirements together with our specialist team.",
+    "لنقّم معًا تدفّقات النفايات الحالية والتزاماتكم النظامية واحتياجاتكم الفنية مع فريقنا المختص.",
+    "Оцените текущие потоки отходов, нормативные обязательства и технические задачи вместе с нашей командой.",
 )
 
 WIDTHS = (640, 1280, 1920)
@@ -21,7 +21,7 @@ PHOTO_ALT = {
     "sort": T("Geri dönüşüm hattında ayrıştırılan ambalajlar", "Packaging sorted on a recycling line", "تغليف يُفرز على خط إعادة التدوير", "Упаковка на линии сортировки"),
     "bales": T("Geri kazanım tesisinde balyalanmış karton", "Baled cardboard at a recovery facility", "كرتون مكبوس في منشأة استرجاع", "Кипы картона на установке переработки"),
     "plant": T("Üretim hattında çalışan mühendis", "An engineer on a production line", "مهندسة على خط إنتاج", "Инженер на производственной линии"),
-    "facility": T("Geri kazanım tesisi iç görünümü", "Inside a recovery facility", "داخل منشأة استرجاع", "Внутри установки переработки"),
+    "facility": T("Modern atık yönetimi ve geri kazanım tesisi yerleşkesi", "Modern waste management and recovery facility campus", "مجمع حديث لإدارة النفايات والاسترجاع", "Современный комплекс управления и переработки отходов"),
     "city": T("Yeşil dokusu olan kent silüeti", "A city skyline with trees", "أفق مدينة مع أشجار", "Городской силуэт с деревьями"),
     "industry": T("Endüstriyel tesis ve boru hatları", "Industrial plant and pipework", "منشأة صناعية وخطوط أنابيب", "Промышленная установка и трубопроводы"),
     "construction": T("İnşaat şantiyesi", "A construction site", "موقع بناء", "Строительная площадка"),
@@ -71,11 +71,16 @@ def finish(lang, current):
     return cta(lang, current, CTA_TITLE[lang], CTA_TEXT[lang])
 
 
-def picture(current, name, alt, sizes="100vw", eager=False):
+def picture(current, name, alt, sizes="100vw", eager=False, low_priority=False):
     pre = prefix(current)
     def srcset(ext):
         return ", ".join(f"{pre}assets/img/photos/{name}-{w}.{ext} {w}w" for w in WIDTHS)
-    priority = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    if eager:
+        priority = 'fetchpriority="high"'
+    elif low_priority:
+        priority = 'fetchpriority="low" loading="lazy"'
+    else:
+        priority = 'loading="lazy"'
     return (
         f'<picture>'
         f'<source type="image/avif" srcset="{srcset("avif")}" sizes="{esc(sizes)}">'

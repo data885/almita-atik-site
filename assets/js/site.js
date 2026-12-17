@@ -4,9 +4,9 @@
    TODO: WHATSAPP_E164 — digits only, country code, no plus. Example shape: 90XXXXXXXXXX
 */
 (function () {
-  var CONTACT_EMAIL = "";
+  var CONTACT_EMAIL = "info@ensomatech.com";
   var FORMSPREE_ID = "";
-  var WHATSAPP_E164 = "";
+  var WHATSAPP_E164 = "905333058672";
 
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("site-nav");
@@ -245,5 +245,27 @@
       list.appendChild(art);
     });
     calRoot.appendChild(list);
+  }
+
+  var tickerRoot = document.querySelector("[data-sector-ticker]");
+  if (tickerRoot) {
+    var tickerBtn = tickerRoot.querySelector("[data-ticker-toggle]");
+    var tickerPaused = false;
+    function syncTicker() {
+      tickerRoot.classList.toggle("is-paused", tickerPaused);
+      if (!tickerBtn) return;
+      var pIcon = tickerBtn.querySelector("[data-icon-pause]");
+      var rIcon = tickerBtn.querySelector("[data-icon-play]");
+      if (pIcon) pIcon.hidden = tickerPaused;
+      if (rIcon) rIcon.hidden = !tickerPaused;
+      var lbl = tickerBtn.getAttribute(tickerPaused ? "data-play-label" : "data-pause-label");
+      if (lbl) tickerBtn.setAttribute("aria-label", lbl);
+    }
+    if (tickerBtn) {
+      tickerBtn.addEventListener("click", function () {
+        tickerPaused = !tickerPaused;
+        syncTicker();
+      });
+    }
   }
 })();
