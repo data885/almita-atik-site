@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://data885.github.io/almita-atik-site/sitemap.xml

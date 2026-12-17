@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sayfa bulunamadı | Almita Atık Yönetimi</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#061826">
+  <style>
+    body{margin:0;background:#f5f8fb;color:#122033;font-family:Inter,"Segoe UI",sans-serif;line-height:1.6}
+    main{max-width:42rem;margin:0 auto;padding:4.5rem 1.25rem}
+    h1{font-size:clamp(2.1rem,5vw,3.2rem);line-height:1.12;color:#061523;letter-spacing:-0.03em}
+    p{color:#4d5f73;font-size:1.05rem}
+    a{display:inline-flex;min-height:48px;align-items:center;margin:0.35rem 0.5rem 0.35rem 0;padding:0.65rem 1.1rem;border-radius:999px;background:#05824e;color:#fff;text-decoration:none;font-weight:700}
+    a:hover{background:#04643c}
+  </style>
+</head>
+<body>
+  <main>
+    <p>404</p>
+    <h1>Bu adres sitede yok.</h1>
+    <p>The address is not on this site. / Этот адрес не найден. / <span dir="rtl" lang="ar">هذا العنوان غير موجود في الموقع.</span></p>
+    <p>
+      <a id="home-tr" href="/almita-atik-site/">Türkçe</a>
+      <a id="home-en" href="/almita-atik-site/en/">English</a>
+      <a id="home-ar" href="/almita-atik-site/ar/">العربية</a>
+      <a id="home-ru" href="/almita-atik-site/ru/">Русский</a>
+    </p>
+  </main>
+  <script>
+    (function () {
+      var base = location.hostname.endsWith("github.io") ? "/almita-atik-site/" : "/";
+      document.getElementById("home-tr").href = base;
+      document.getElementById("home-en").href = base + "en/";
+      document.getElementById("home-ar").href = base + "ar/";
+      document.getElementById("home-ru").href = base + "ru/";
+    })();
+  </script>
+</body>
+</html>
